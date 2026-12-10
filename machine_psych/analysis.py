@@ -46,7 +46,7 @@ TIER1 = [
     "record_id", "investigation", "provider", "model", "served_model",
     "study", "probe", "probe_hash", "path", "rep", "turn", "conversation",
     "n_turns", "condition", "status", "conversation_status", "error",
-    "attempts", "latency", "prompt", "prompt_hash", "answer_text",
+    "http_status", "attempts", "latency", "prompt", "prompt_hash", "answer_text",
     "answer_chars", "answer_extraction", "config_passed", "config_resolved",
     "intent_unmet",
 ]

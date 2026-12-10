@@ -66,8 +66,10 @@ level without reading `reasoning_levels`.
 
 **`run_investigation(run, ...)`** — sixteen documented ordering rules, all
 load-bearing. 238 lines. **The known debt.**
-**`load_corpus(investigation, run)`** — side tables re-derived from raw on every
-load, so a parser fix repairs old corpora. 2.1 ms/record.
+**`load_corpus(investigation, run)`** — every parsed column, the status, the
+integrity flags and the side tables re-derived from raw on every load, so a
+parser fix repairs old corpora; `corpus.attrs["reparsed"]` counts what changed.
+2.1 ms/record before this was widened (2026-12-09); not re-measured.
 **`normalize(corpus)`** — returns a view AND a report of what it set aside. If a
 Tier 3 finding cannot be reached after this, the whole design has failed.
 

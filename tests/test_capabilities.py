@@ -894,3 +894,16 @@ def test_inherited_evidence_names_its_sibling_and_is_provisional():
         assert all(ev[f] == f"inherited:{sibling}" for f in inherited)
         assert inherited <= set(provisional(model)), (
             "an inherited field is not reported as provisional")
+
+
+def test_a_model_never_measured_itself_reports_every_field_as_inherited():
+    """A model built from a family block kept the family's evidence labels, so
+    `provisional()` reported gpt-5.6-luna, never characterised, exactly like
+    gpt-5.6-sol, which was. Its values are a family default and must say so."""
+    from machine_psych.capabilities import provisional
+    never = provisional("openai/gpt-5.6-luna")
+    measured = provisional("openai/gpt-5.6-sol")
+    assert len(never) > len(measured)
+    assert caps_for("openai/gpt-5.6-luna").evidence["search_conditional"].startswith(
+        "inherited:openai-family")
+    assert caps_for("openai/gpt-5.6-sol").evidence["search_conditional"] == "swept"

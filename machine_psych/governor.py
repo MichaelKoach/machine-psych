@@ -343,7 +343,10 @@ class Governor:
         tz = today.tzinfo
         spent: dict[str, int] = {}
         grounded: dict[str, int] = {}
-        for f in pathlib.Path(run_dir).glob("[0-9]*.json"):
+        # Superseded attempts spent quota too, even though the corpus omits them.
+        run_dir = pathlib.Path(run_dir)
+        for f in [*run_dir.glob("[0-9]*.json"),
+                  *run_dir.glob("_superseded/*/[0-9]*.json")]:
             try:
                 when = datetime.fromtimestamp(f.stat().st_mtime, tz).date()
                 if when != today.date():

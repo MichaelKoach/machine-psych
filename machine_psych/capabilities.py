@@ -938,6 +938,36 @@ def _validate_capabilities() -> None:
                 f"capability question becomes a silent assumption.")
 
 
+
+def _mark_family_inherited() -> None:
+    """Say so when a model's values are its family's, not its own.
+
+    A model built from a family block (`**_OPENAI_COMMON`) that kept the
+    family's date was never measured itself — but it also kept the family's
+    EVIDENCE, which says "swept" and "structural". So `provisional()` reported
+    gpt-5.6-luna, never characterised, exactly as it reported gpt-5.6-sol, which
+    was. The family block was a default wearing a measurement's label, which is
+    the thing this table exists to rule out.
+
+    Such a model now reports every field as inherited from the family. A model
+    re-measured on its own carries its own `measured_on` and is left alone.
+    """
+    import dataclasses
+    families = {"anthropic": _ANTHROPIC_COMMON, "openai": _OPENAI_COMMON,
+                "gemini": _GEMINI_COMMON}
+    measured = [f for f in REQUIRED_FIELDS
+                if f not in ("evidence", "measured_on", "notes")]
+    for key, caps in list(CAPABILITIES.items()):
+        provider = key.split("/", 1)[0]
+        family = families.get(provider)
+        if (family is not None and caps.evidence is EVIDENCE
+                and caps.measured_on == family["measured_on"]):
+            label = f"inherited:{provider}-family-{family['measured_on']}"
+            CAPABILITIES[key] = dataclasses.replace(
+                caps, evidence=dict.fromkeys(measured, label))
+
+
+_mark_family_inherited()
 _validate_capabilities()
 
 

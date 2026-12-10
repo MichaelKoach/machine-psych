@@ -186,7 +186,7 @@ Measuring a model is easy to do badly in ways that look fine. Most of this harne
 
 - `concurrency="auto"` keeps a token bucket per rate-limit pool, learned from the rate-limit headers each response carries. For providers that send none, you declare the limits from the provider console. Daily caps are tracked too, and reaching one stops the run cleanly.
 - A dropped connection pauses the affected provider, or every provider if the network itself is down, and the run continues when it returns.
-- `resume=True` reads the records already on disk, skips them, and finishes the rest in the same folder. OpenAI calls carry an idempotency key, so a retry after a lost response returns the original instead of paying twice.
+- `resume=True` reads the records already on disk, skips the conversations that finished, and redoes the rest in the same folder: anything cut off or failed on infrastructure, never a model outcome. It refuses a changed spec. OpenAI calls carry an idempotency key, so a retry after a lost response returns the original instead of paying twice.
 - Progress shows as a bar, with a live count of records that need attention.
 
 ## Watching the providers

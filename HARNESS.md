@@ -713,10 +713,18 @@ mp.run_investigation(run, concurrency="auto", resume=True)  # only after that
 ```
 
 Strict on purpose: a typo in the investigation id would otherwise start a fresh
-battery silently and pay for everything again. It skips records already on disk
-and writes into the same directory. `True` takes the most recent run of that
-investigation; a timestamp string names one. A four-day battery will be
+battery silently and pay for everything again. It skips conversations that
+finished and writes into the same directory. `True` takes the most recent run of
+that investigation; a timestamp string names one. A four-day battery will be
 interrupted, and without this the next attempt re-sends everything.
+
+What it redoes: conversations that were cut off, and calls that failed on
+infrastructure (`unavailable`, `error`). Their old files move to
+`_superseded/<timestamp>/` in the run folder, outside the corpus but kept. What
+it never redoes: model outcomes (`ok`, `truncated`, `incomplete`) — retrying an
+empty answer until it succeeds would bias the sample. It refuses to resume if
+the spec has changed since the run started, and it appends each resume to
+`_run.json` rather than overwriting it.
 
 **Interruptions are handled in three layers**, none of which needs configuring:
 retries absorb blips of seconds; an outage latch holds every worker while the

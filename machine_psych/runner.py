@@ -375,6 +375,69 @@ def completed_keys(run_dir: pathlib.Path) -> set[str]:
     return done
 
 
+# Statuses that describe what the MODEL did. They are data: a resume keeps them,
+# because redoing them until they come out differently would resample the
+# outcome and bias the corpus toward answers. `unavailable` and `error` describe
+# the infrastructure instead, and a resume redoes them.
+_OUTCOME_STATUSES = ("ok", "truncated", "incomplete")
+
+
+def _conversation_id(provider, model, study, probe, path, rep, condition) -> tuple:
+    """Every identity field of a conversation except the turn."""
+    return (provider, model, study, probe, path, rep, condition or "base")
+
+
+def _scan_run_dir(run_dir: pathlib.Path) -> dict[tuple, list[tuple]]:
+    """Records on disk, grouped by conversation: {id: [(path, record), ...]}.
+
+    A torn write (unreadable JSON) is skipped, which makes its conversation
+    look unfinished, so it is redone.
+    """
+    out: dict[tuple, list[tuple]] = {}
+    if not run_dir.exists():
+        return out
+    for f in sorted(run_dir.glob("[0-9]*.json")):
+        try:
+            rec = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        cid = _conversation_id(rec.get("provider"), rec.get("model"),
+                               rec.get("study"), rec.get("probe"),
+                               rec.get("path"), rec.get("rep"),
+                               rec.get("condition"))
+        out.setdefault(cid, []).append((f, rec))
+    return out
+
+
+def _conversation_done(records: list[dict], n_turns: int) -> bool:
+    """Is this conversation finished on disk, so a resume can skip it.
+
+    Finished means every turn is present with an outcome status, or the
+    conversation ended early because the MODEL produced no answer (`incomplete`
+    on its last turn). Anything else is redone: a turn missing, a record that was
+    in flight (no `conversation_status`), or an infrastructure failure
+    (`unavailable`, `error`) on any turn.
+    """
+    if any(rec.get("conversation_status") is None for rec in records):
+        return False
+    by_turn = {rec.get("turn"): rec for rec in records}
+    for t in range(n_turns):
+        rec = by_turn.get(t)
+        if rec is None:
+            return False
+        status = rec.get("status")
+        if status in ("ok", "truncated"):
+            continue
+        # An empty answer ends the conversation by design, and it is a finding.
+        return status == "incomplete"
+    return True
+
+
+def _canonical(obj) -> str:
+    """JSON text that compares equal for equal content, whatever the key order."""
+    return json.dumps(json.loads(json.dumps(obj, default=str)), sort_keys=True)
+
+
 def _run_conversation(r, *, provider, send, seq_base, n_records, retries, backoff,
                       persist, run_dir, inv, verbose, failures, raw_out,
                       conv_rows, print_lock=None, latch=None,
@@ -447,6 +510,9 @@ def _run_conversation(r, *, provider, send, seq_base, n_records, retries, backof
         # the record is built after the loop ends and a dispatch that raised on
         # its first attempt would otherwise leave this unbound.
         limits = RateLimits(source=r.provider)
+        # The HTTP code of the last attempt, where the transport reports one —
+        # None for a call that raised, or for a test stub.
+        http_status = None
         for attempt in range(1, retries + 1):
             # (4c) HOLD IF THE WORLD IS DOWN. Returns instantly when it is not.
             #      Placed before the clock so an outage does not inflate
@@ -495,18 +561,19 @@ def _run_conversation(r, *, provider, send, seq_base, n_records, retries, backof
                     # than regenerating and billing again. Derived from the
                     # record's identity, never generated, because a key that
                     # changes between attempts is not a key.
-                    _http, body, limits = bound.dispatch_full(
+                    http_status, body, limits = bound.dispatch_full(
                         config,
                         idempotency_key=ledger_key(
                             r.provider, r.model, r.study, r.probe, r.path,
                             r.rep, turn_i, r.condition))
                 else:
+                    http_status = None
                     body = send(config)
                 exc = None
             # (5) Exception, NOT BaseException — an interrupt must reach
             #     the outer handler rather than being caught here.
             except Exception as e:
-                body, exc = None, e
+                body, exc, http_status = None, e, None
             finally:
                 latency = time.perf_counter() - t0
                 if governor is not None:
@@ -526,7 +593,9 @@ def _run_conversation(r, *, provider, send, seq_base, n_records, retries, backof
                         isinstance(exc, (_rq.exceptions.ConnectionError,
                                          _rq.exceptions.Timeout)))
             else:
-                status, error = provider.status(body)
+                # `classify`, not `status`: the HTTP code catches a gateway's
+                # HTML error page, which the body alone reads as permanent.
+                status, error = provider.classify(body, http_status)
                 if governor is not None:
                     governor.observe(pool_key(r.provider, r.model), limits)
                 if latch is not None:
@@ -576,6 +645,7 @@ def _run_conversation(r, *, provider, send, seq_base, n_records, retries, backof
             #      the conversation ends.
             "conversation_status": None,
             "error": error, "attempts": attempt,
+            "http_status": http_status,
             "latency": round(latency, 2),
             "prompt": prompt, "prompt_hash": prompt_hash(prompt),
             "answer_text": parsed.answer_text,
@@ -787,15 +857,19 @@ def run_investigation(run: pd.DataFrame, persist: bool = True,
     records ARE the ledger**: an in-memory set dies with the process, and a file
     on disk does not.
 
-    A record still missing `conversation_status` was in flight when the run
-    stopped and is redone. It may have been billed with no answer returned, which
-    is the ambiguous case no client can resolve — so the cost is accepted rather
-    than a hole left in the corpus.
+    A conversation is skipped only if it finished. One that was cut off, or that
+    failed on infrastructure (`unavailable`, `error`), is redone from turn 0, and
+    its old files move to `_superseded/`. A record in flight when the run stopped
+    may have been billed with no answer returned, which is the ambiguous case no
+    client can resolve — so the cost is accepted rather than a hole left in the
+    corpus. Model outcomes (`ok`, `truncated`, `incomplete`) are never redone:
+    retrying them until they succeed would bias the sample.
+
+    The spec must be unchanged: a resume under an edited spec is refused.
     """
     inv = run.attrs.get("investigation_id", "unnamed")
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H-%M-%S")
     run_dir = paths.RECORDS_DIR / inv / stamp
-    already: set[str] = set()
 
     if resume:
         # Continue INTO the existing directory rather than beside it. A resume
@@ -812,9 +886,27 @@ def run_investigation(run: pd.DataFrame, persist: bool = True,
                 + (f" named {resume!r}" if resume is not True else "")
                 + f". Runs present: {[d.name for d in prior] or 'none'}")
         run_dir = prior[-1]
-        already = completed_keys(run_dir)
-        print(f"  resuming {run_dir.name} — {len(already)} records already on "
-              f"disk, not re-sent")
+
+        # THE SAME SPEC, OR NO RESUME. A resume under an edited spec would put
+        # records from two designs in one directory under one `_spec.json`, and
+        # the earlier records would lose the provenance that says what produced
+        # them. Nothing downstream could tell.
+        stored_spec = run_dir / "_spec.json"
+        if stored_spec.exists():
+            before = json.loads(stored_spec.read_text(encoding="utf-8"))
+            if _canonical(before) != _canonical(run.attrs.get("spec", {})):
+                raise InvestigationError(
+                    f"the spec has changed since {run_dir.name} started, so it "
+                    f"cannot be resumed — its records would mix two designs. "
+                    f"Restore the spec that produced it (saved at {stored_spec}), "
+                    f"or start a new run without `resume`.")
+        else:
+            print(f"  WARNING: {run_dir.name} has no _spec.json, so this resume "
+                  f"cannot check that the spec is unchanged")
+
+        on_disk = _scan_run_dir(run_dir)
+        print(f"  resuming {run_dir.name} — "
+              f"{sum(len(v) for v in on_disk.values())} records on disk")
 
     if persist:
         if not resume:
@@ -823,6 +915,20 @@ def run_investigation(run: pd.DataFrame, persist: bool = True,
                 run_dir = paths.RECORDS_DIR / inv / f"{stamp}_{n}"
                 n += 1
         run_dir.mkdir(parents=True, exist_ok=True)
+    if persist and resume:
+        # Keep the ORIGINAL `_spec.json` and `_run.json`. Each resume is appended
+        # to `_run.json`, with the harness commit it ran on, so a corpus
+        # collected across code changes says so.
+        meta_path = run_dir / "_run.json"
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            meta = {"investigation_id": inv}
+        meta.setdefault("resumes", []).append(
+            {"started_at": stamp, "harness": paths.provenance()})
+        meta_path.write_text(json.dumps(meta, indent=2, default=str),
+                             encoding="utf-8")
+    elif persist:
         (run_dir / "_spec.json").write_text(
             json.dumps(run.attrs.get("spec", {}), indent=2, ensure_ascii=False), encoding="utf-8")
         (run_dir / "_run.json").write_text(json.dumps({
@@ -870,25 +976,50 @@ def run_investigation(run: pd.DataFrame, persist: bool = True,
     #       over the WHOLE plan. Renumbering after the skip would give a resumed
     #       record a different filename from the one it would have had, and the
     #       directory would no longer read in plan order.
-    if already:
+    #
+    #       A conversation is skipped only if it FINISHED (`_conversation_done`).
+    #       One that failed on infrastructure, or was cut off, is run again from
+    #       turn 0 — a later turn needs the earlier ones passed back — and its old
+    #       files move to `_superseded/<this attempt>/`, so the failure stays on
+    #       record without being read as part of the corpus.
+    resumed_rows: list[dict] = []
+    if resume:
         keep = []
+        stale: list[pathlib.Path] = []
         for i, r in enumerate(plan):
-            keys = [ledger_key(r.provider, r.model, r.study, r.probe, r.path,
-                               r.rep, t, r.condition) for t in range(len(r.turns))]
-            if all(k in already for k in keys):
-                continue          # every turn of this conversation is recorded
+            found = on_disk.get(_conversation_id(r.provider, r.model, r.study,
+                                                 r.probe, r.path, r.rep,
+                                                 r.condition), [])
+            if found and _conversation_done([rec for _, rec in found],
+                                            len(r.turns)):
+                for f, rec in found:
+                    rec.pop("config", None)
+                    rec.pop("response", None)
+                    rec["path_on_disk"] = str(f)
+                    resumed_rows.append(rec)
+                continue
+            stale.extend(f for f, _ in found)
             keep.append((i, r))
-        skipped = len(plan) - len(keep)
+        if stale and persist:
+            dest = run_dir / "_superseded" / stamp
+            dest.mkdir(parents=True, exist_ok=True)
+            for f in stale:
+                f.rename(dest / f.name)
         plan_idx = keep
-        print(f"  {skipped} conversations already complete, "
-              f"{len(keep)} to run")
+        print(f"  {len(plan) - len(keep)} conversations already complete, "
+              f"{len(keep)} to run"
+              + (f" ({len(stale)} records from unfinished conversations moved "
+                 f"to _superseded/{stamp})" if stale and persist else ""))
     else:
         plan_idx = list(enumerate(plan))
 
     # (1c) IN FLIGHT, so the interrupt handler can still see partial work.
     #      Every worker appends to its own list; the handler walks all of them.
     #      `conv_rows` alone was enough while this was sequential and is not now.
-    in_flight: list[list[dict]] = []
+    #      Keyed by `id`, not compared by value: two empty lists are EQUAL, so
+    #      removing by value could drop another conversation's list and lose its
+    #      partial records on interrupt. Dict operations are atomic under the GIL.
+    in_flight: dict[int, list[dict]] = {}
     print_lock = threading.Lock()
 
     # (1f) ONE LATCH PER RUN, shared by every worker. Before this, an outage
@@ -931,7 +1062,7 @@ def run_investigation(run: pd.DataFrame, persist: bool = True,
 
     def _one(i, r):
         mine: list[dict] = []
-        in_flight.append(mine)
+        in_flight[id(mine)] = mine
         _run_conversation(
             r, provider=providers[r.provider],
             send=dispatch or providers[r.provider].dispatch,
@@ -953,7 +1084,7 @@ def run_investigation(run: pd.DataFrame, persist: bool = True,
         if _max_conc <= 1 and not isinstance(concurrency, dict) and not _auto:
             for i, r in plan_idx:
                 conv_rows = []
-                in_flight.append(conv_rows)
+                in_flight[id(conv_rows)] = conv_rows
                 _run_conversation(
                     r, provider=providers[r.provider],
                     send=dispatch or providers[r.provider].dispatch,
@@ -964,7 +1095,7 @@ def run_investigation(run: pd.DataFrame, persist: bool = True,
                     conv_rows=conv_rows, print_lock=print_lock, latch=latch,
                     governor=governor)
                 rows.extend(conv_rows)
-                in_flight.remove(conv_rows)
+                in_flight.pop(id(conv_rows), None)
                 conv_rows = []
         else:
             # (1d) A BARRIER AT EVERY REPETITION. Parallel inside one rep,
@@ -1004,8 +1135,7 @@ def run_investigation(run: pd.DataFrame, persist: bool = True,
                         for f in as_completed(futures):
                             done = f.result()
                             rows.extend(done)
-                            if done in in_flight:
-                                in_flight.remove(done)
+                            in_flight.pop(id(done), None)
                     except BaseException:
                         # (1e) STOP SUBMITTING, then let the outer handler write
                         #      whatever is still in flight. Without this the pool
@@ -1017,18 +1147,18 @@ def run_investigation(run: pd.DataFrame, persist: bool = True,
     # (13) BaseException, not Exception — a notebook stop is KeyboardInterrupt.
     except BaseException as e:
         interrupted = e
-        # A COPY, deliberately. Workers may still be appending when the handler
-        # runs, and iterating a list that is being mutated raises "list changed
-        # size during iteration" — which would lose exactly the partial records
-        # this handler exists to save. Ruff's PERF101 flags the cast as
-        # unnecessary; it is not, and the rule is disabled for this line.
-        for pending in list(in_flight):  # noqa: PERF101
+        # A COPY, deliberately. Workers may still be adding when the handler
+        # runs, and iterating a dict that is being mutated raises "changed size
+        # during iteration" — which would lose exactly the partial records this
+        # handler exists to save.
+        for pending in list(in_flight.values()):
             for rec in pending:
                 if rec.get("conversation_status") is None:
                     rec["conversation_status"] = "incomplete"
                     if persist and rec.get("path_on_disk"):
                         _write_record(pathlib.Path(rec["path_on_disk"]), rec)
-            rows.extend(rec for rec in pending if rec not in rows)
+            seen = {id(rec) for rec in rows}
+            rows.extend(rec for rec in pending if id(rec) not in seen)
 
         # (13b) SAVE, THEN RE-RAISE ANYTHING THAT IS NOT AN INTERRUPT.
         #
@@ -1056,20 +1186,10 @@ def run_investigation(run: pd.DataFrame, persist: bool = True,
     # (13b) A RESUMED RUN RETURNS THE WHOLE CORPUS, not only what this attempt
     #       collected. Returning the increment would make every analysis after a
     #       resume silently partial, which is worse than the interruption.
-    if already:
-        for f in sorted(run_dir.glob("[0-9]*.json")):
-            try:
-                rec = json.loads(f.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                continue
-            if rec.get("conversation_status") is None:
-                continue
-            k = ledger_key(rec.get("provider"), rec.get("model"), rec.get("study"),
-                           rec.get("probe"), rec.get("path"), rec.get("rep"),
-                           rec.get("turn"), rec.get("condition"))
-            if k in already:
-                rec["path_on_disk"] = str(f)
-                rows.append(rec)
+    #       Only the conversations SKIPPED on this resume come from disk; every
+    #       other record is in `rows` already. Re-reading the whole directory
+    #       instead counted a rerun conversation twice.
+    rows.extend(resumed_rows)
 
     # (13c) SORT BY PLAN POSITION. Under concurrency rows arrive in COMPLETION
     #       order, which varies run to run — so a corpus would not be

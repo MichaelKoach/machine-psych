@@ -1031,3 +1031,134 @@ def test_the_run_result_is_still_the_tuple_it_was(tmp_path):
     assert isinstance(out, tuple) and len(out) == 2
     assert out[0] is results and out.results is results and out.raw is raw
     assert len(copy.deepcopy(out)[0]) == len(results)
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Resume — the three defects found in the 2026-12-09 audit
+# ═══════════════════════════════════════════════════════════════════════════════
+
+def _overloaded_on_anthropic(cfg):
+    if not cfg.get("generation_config"):
+        return {"type": "error",
+                "error": {"type": "overloaded_error", "message": "Overloaded"}}
+    return _ok_body(cfg, 1)
+
+
+def test_resume_redoes_infrastructure_failures_on_single_turn_probes(loaded):
+    """A single-turn call that failed on infrastructure was marked complete and
+    never retried, while a failed multi-turn conversation was rerun. After an
+    outage, a resume left holes in exactly the single-turn probes."""
+    first = _run(loaded, _overloaded_on_anthropic, retries=1)[0]
+    assert (first[first.provider == "anthropic"].status == "unavailable").any()
+
+    second = _run(loaded, lambda c: _ok_body(c, 2), retries=1, resume=True)[0]
+    assert set(second.status) == {"ok"}, second[["probe", "turn", "status"]]
+
+
+def test_resume_never_returns_a_record_twice(loaded):
+    """A conversation cut off after turn 0 was rerun, and the reload after the
+    run returned its turn 0 a second time."""
+    n = {"c": 0}
+
+    def die_on_second_call(cfg):
+        n["c"] += 1
+        if n["c"] == 2:
+            raise KeyboardInterrupt
+        return _ok_body(cfg, n["c"])
+
+    _run(loaded, die_on_second_call)
+    second = _run(loaded, lambda c: _ok_body(c, 9), resume=True)[0]
+    assert not second.duplicated(["conversation", "turn"]).any()
+    assert len(second) == sum(len(t) for t in loaded.turns)
+
+
+def test_resume_keeps_the_failed_attempt_outside_the_corpus(loaded, tmp_path):
+    """The redone attempt replaces the failure in the corpus, and the failure is
+    kept under `_superseded/` rather than deleted — how often calls failed is
+    itself worth knowing."""
+    _run(loaded, _overloaded_on_anthropic, retries=1)
+    _run(loaded, lambda c: _ok_body(c, 2), retries=1, resume=True)
+    run_dir = next(d for d in (tmp_path / "Output Log" / "t").iterdir())
+    kept = list(run_dir.glob("_superseded/*/[0-9]*.json"))
+    assert kept and all(json.loads(f.read_text())["status"] == "unavailable"
+                        for f in kept)
+
+
+def test_resume_does_not_resample_model_outcomes(loaded):
+    """`incomplete` is something the MODEL did. Redoing it until it comes out
+    differently would bias the corpus toward answers."""
+    def empty_on_anthropic(cfg):
+        if not cfg.get("generation_config"):
+            return {"model": "claude-sonnet-5", "id": "m", "type": "message",
+                    "role": "assistant", "content": [], "stop_reason": "end_turn",
+                    "usage": {"input_tokens": 1, "output_tokens": 0}}
+        return _ok_body(cfg, 1)
+
+    _run(loaded, empty_on_anthropic)
+    sent = []
+    _run(loaded, lambda c: (sent.append(c), _ok_body(c, 2))[1], resume=True)
+    assert not sent, f"resume re-sent {len(sent)} calls with model outcomes on disk"
+
+
+def test_resume_refuses_a_changed_spec(tmp_path):
+    """Resuming under an edited spec mixed two designs in one directory and
+    overwrote `_spec.json`, so the earlier records lost their provenance."""
+    R.set_base(tmp_path)
+
+    def die(cfg):
+        raise KeyboardInterrupt
+
+    with contextlib.redirect_stdout(io.StringIO()):
+        R.run_investigation(R.load_investigation(SPEC), dispatch=die,
+                            verbose=False, export=False)
+        changed = json.loads(json.dumps(SPEC))
+        changed["studies"][0]["probes"][1]["prompt_paths"] = [["another question"]]
+        with pytest.raises(R.InvestigationError, match="spec has changed"):
+            R.run_investigation(R.load_investigation(changed),
+                                dispatch=lambda c: _ok_body(c, 0),
+                                verbose=False, export=False, resume=True)
+
+
+def test_resume_keeps_the_original_provenance(loaded, tmp_path):
+    """`_run.json` is the record of what produced the first records. A resume
+    appends itself to it rather than overwriting it."""
+    n = {"c": 0}
+
+    def die_on_second(cfg):
+        n["c"] += 1
+        if n["c"] == 2:
+            raise KeyboardInterrupt
+        return _ok_body(cfg, 1)
+
+    _run(loaded, die_on_second)
+    run_dir = next(d for d in (tmp_path / "Output Log" / "t").iterdir())
+    started = json.loads((run_dir / "_run.json").read_text())["started_at"]
+    _run(loaded, lambda c: _ok_body(c, 2), resume=True)
+    meta = json.loads((run_dir / "_run.json").read_text())
+    assert meta["started_at"] == started
+    assert len(meta["resumes"]) == 1
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# HTTP status — a gateway's error page is an outage, not a rejection
+# ═══════════════════════════════════════════════════════════════════════════════
+
+@pytest.mark.parametrize("name", ["anthropic", "openai", "gemini"])
+def test_a_gateway_5xx_is_retried_on_every_provider(name):
+    """`dispatch_full` turns a non-JSON body into an error with no type. Read
+    from the body alone, Anthropic and OpenAI called that permanent."""
+    from machine_psych.providers import get_provider
+    provider = get_provider(name)
+    def page(code):
+        return {"error": {"message": f"non-JSON body: <html>{code}</html>",
+                          "code": code}}
+    assert provider.classify(page(502), 502)[0] == "unavailable"
+    assert provider.classify(page(501), 501)[0] == "error"
+
+
+def test_an_exhausted_balance_is_still_not_retried():
+    """429 is deliberately not upgraded: OpenAI's `insufficient_quota` arrives
+    as a 429 and retrying it never succeeds."""
+    from machine_psych.providers import get_provider
+    body = {"error": {"type": "insufficient_quota", "message": "balance"}}
+    assert get_provider("openai").classify(body, 429)[0] == "error"
