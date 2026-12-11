@@ -44,24 +44,31 @@ LONG = ("Compare six qualitative research platforms in detail: pricing, "
 NEEDS_SEARCH = ("What did Anthropic announce this month? Cite your sources.")
 
 
-def characterise(model: str) -> dict:
+def characterise(model: str, dispatch=None) -> dict:
     """Probe a model and return measured capability values.
 
     Every value is either measured or `None`. Nothing is inferred from a sibling
     model, because a family is not a guarantee — one Anthropic model cannot
     disable thinking while its siblings can, and that is exactly the kind of
     difference an inherited default would erase.
+
+    `dispatch(provider, body) -> (http_status, response)` replaces the live call,
+    for tests.
     """
     provider, short = model.split("/", 1)
-    if not paths.api_key(provider):
-        raise SystemExit(f"no API key set for {provider}")
+    if dispatch is None:
+        if not paths.api_key(provider):
+            raise SystemExit(f"no API key set for {provider}")
+        dispatch = _dispatch
 
     found: dict[str, object] = {}
     notes: list[str] = []
+    statuses: list[int] = []
 
     def send(body):
-        status, response = _dispatch(provider, body)
-        time.sleep(0.5)
+        status, response = dispatch(provider, body)
+        statuses.append(status)
+        time.sleep(0.5 if dispatch is _dispatch else 0)
         return status, response
 
     def base(prompt=PROBE, **extra):
@@ -168,7 +175,8 @@ def characterise(model: str) -> dict:
             enums[parameter] = values
     found["_enums"] = enums
 
-    return {"model": model, "measured": found, "notes": notes}
+    return {"model": model, "measured": found, "notes": notes,
+            "statuses": statuses}
 
 
 

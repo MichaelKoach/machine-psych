@@ -842,6 +842,13 @@ def caps_for(model: str) -> ModelCaps:
     try:
         return CAPABILITIES[model]
     except KeyError:
+        # A model registered in an earlier session is in the registry file
+        # beside the runs, not in this table. Imported here, not at the top:
+        # the registry builds on this module.
+        from .registry import load_registered
+        saved = load_registered(model) if "/" in model else None
+        if saved is not None:
+            return saved
         prov = model.split("/", 1)[0] if "/" in model else None
         siblings = known_models(prov)
         # Two branches, because one message for both cases lied. With an UNKNOWN
@@ -858,12 +865,14 @@ def caps_for(model: str) -> ModelCaps:
         raise UnknownModelError(
             f"{model!r} is not in CAPABILITIES.\n"
             + known
-            + "  Adding one is deliberate, not automatic. Four probes establish "
+            + "  Four probes establish "
               "an entry: reasoning off, a sampling parameter, a grounded call, "
               "and a small max_tokens on a long prompt — plus a bogus value per "
               "enumerated parameter to record the enums. See drift/README.md; "
               "measure it with `python drift/characterise.py provider/model`, which\n"
               "prints a PARTIAL entry — see HARNESS.md, 'Qualifying a new model'.\n"
+              "  Or register it automatically: `load_investigation(spec, "
+              "register=True)` or `mp.ensure_registered(model)`.\n"
               "  A defaulted capability would produce an arm whose condition is "
               "a guess, which is worse than this error because it looks like "
               "data."

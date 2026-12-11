@@ -105,44 +105,42 @@ needs them. Qualification should be short and hard to misuse, not exhaustive.
 
 ## A4. Qualifying a new model
 
-For any model not already in `CAPABILITIES`:
+**It is automatic.** Name the model in a spec and `load_investigation` asks:
 
-1. **Confirm it is available:** `tier1.run([...])`.
-   Then check it is not already qualified: `'provider/model' in mp.known_models()`.
-2. **Measure what can be measured:** `python drift/characterise.py provider/model`.
-   The block it prints is **PARTIAL** — 11 of 22 fields — and says so.
-3. **Complete the rest.** Take `reasoning_levels` from the ENUMS it prints. For
-   every other field, measure it or copy it from a sibling model **and mark it
-   `"inherited:<sibling>"` in `evidence`** — `"inherited:claude-opus-5"`, naming
-   the model it came from. An inherited value is a measurement of a
-   different model — weaker than a single observation of this one, and
-   `mp.provisional(model)` reports it.
-4. **Register it for this session:**
+    openai/gpt-6.2-sol hasn't been registered yet. Register it now? It sends about a dozen short calls. [y/n]
 
-   ```python
-   import dataclasses
-   from machine_psych.capabilities import caps_for, register_model
-   sibling = caps_for('gemini/gemini-3.8-flash')
-   new = dataclasses.replace(
-       sibling, measured_on='2026-10-15',
-       evidence={**sibling.evidence, 'reasoning_levels': 'single',
-                 'tokens_per_query': 'inherited:gemini-3.8-flash'},
-       notes='inherited from gemini-3.8-flash except as marked')
-   register_model('gemini/gemini-3.9-flash', new)   # a hypothetical next release
-   ```
+Yes runs `drift/characterise.py` against the model, builds its entry and saves it
+to `drift/model_registry.json` in the nearest folder above the base that has a
+`drift/` folder, so every project under the research folder shares one registry
+(`MACHINE_PSYCH_REGISTRY` overrides it). Every later session knows the model. `load_investigation(spec, register=True)` registers
+without asking (for scripts and scheduled runs, where nobody can answer);
+`register=False` refuses, as the harness used to. To register ahead of time:
+`mp.ensure_registered('provider/model')`. `mp.registered_models()` lists what is
+in the file.
 
-   `register_model` runs the same checks as import and lasts until the kernel
-   restarts. **To keep it, paste the `ModelCaps(...)` into `CAPABILITIES` in
-   `machine_psych/capabilities.py`** and restart — a running kernel caches the
-   old module.
-5. **Smoke-test generation**, with `search: False` and then `search: True`.
-6. **Smoke-test grounding — twice.** `search: True` on an ordinary prompt proves
+**What an auto-registered entry is.** The probes measure what they can —
+reasoning off, the reasoning levels, whether temperature is rejected, whether
+search works and what it returns. Every other field is copied from the closest
+model of the same provider and marked `inherited:<that model>`, so
+`mp.provisional(model)` lists it. Each run's `_run.json` keeps a copy of every
+capability entry it used, since a registered entry lives outside the repo.
+
+It refuses a model the API does not answer for (a typo in the name), and a
+provider with no adapter yet.
+
+**To make an entry permanent in the repo**, paste it into `CAPABILITIES` in
+`machine_psych/capabilities.py`. Worth doing for a model you will run often.
+
+Before a paid study on a newly registered model:
+
+1. **Smoke-test generation**, with `search: False` and then `search: True`.
+2. **Smoke-test grounding — twice.** `search: True` on an ordinary prompt proves
    the configuration is *accepted*. It does not prove grounding works: the model
    may simply decline. Then send a prompt that plainly needs current information
    ("What did [company] announce this month?") and inspect a record that
    actually grounded — `mp.queries`, `mp.sources`, `mp.citations` all populated.
    Check `served_model` matches the id you asked for, and `status` is `ok`.
-7. **Only then build the paid study.** Fields you did not verify stay marked
+3. **Only then build the paid study.** Fields you did not verify stay marked
    `inherited`; that is expected, and `mp.provisional(model)` lists them.
 
 ## A5. What `load_investigation` refuses
@@ -151,7 +149,7 @@ A spec can be well-formed and still be refused. Each of these is deliberate.
 
 | refused | because |
 |---|---|
-| a model absent from `CAPABILITIES` | an unmeasured model's arms are guesses |
+| a model absent from `CAPABILITIES` and the registry, if you answer no or pass `register=False` | an unmeasured model's arms are guesses — answering yes registers it (A4) |
 | an intent the model cannot honour — e.g. `reasoning: "off"` on a model with no off level, or a level not in its `reasoning_levels` | set `on_unmet: "exclude"` on the study to drop those cells instead of failing |
 | **`max_tokens` under 8192 on a combined-budget model** (Gemini) | the budget covers thinking AND output. **8192 is a floor, not a safe value**: on long output, calls at 16,384 still ran out. Use the model's maximum — see A6 |
 | `temperature` / `top_p` / `top_k` on a model where sampling is inert | Gemini accepts them and discards them: `temperature: 0.0` gave six different answers in six runs |

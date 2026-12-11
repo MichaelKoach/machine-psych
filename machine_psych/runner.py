@@ -177,8 +177,35 @@ def estimate(rows: list[dict]) -> dict:
 # Loading
 # ═══════════════════════════════════════════════════════════════════════════════
 
-def load_investigation(path_or_spec) -> pd.DataFrame:
-    """Spec -> one row per conversation. Sends nothing.
+def _capabilities_used(run: pd.DataFrame) -> dict:
+    """{model: its capability entry} for every model in the plan."""
+    import dataclasses
+    return {m: dataclasses.asdict(caps_for(m)) for m in sorted(run.model.unique())}
+
+
+def _register_unknown_models(spec: dict, register) -> None:
+    """Register any model the spec names that the table does not know.
+
+    Only for providers the harness has an adapter for; anything else is left to
+    `validate_investigation`, whose error says what a new provider needs.
+    """
+    from .capabilities import CAPABILITIES, known_providers
+    from .registry import ensure_registered
+    for study in spec.get("studies") or []:
+        for key in study.get("providers") or {}:
+            if (isinstance(key, str) and "/" in key and key not in CAPABILITIES
+                    and key.split("/", 1)[0] in known_providers()):
+                ensure_registered(key, register=register)
+
+
+def load_investigation(path_or_spec, *, register="ask") -> pd.DataFrame:
+    """Spec -> one row per conversation. Sends nothing — unless a model needs
+    registering.
+
+    A model the capability table does not know is registered first
+    (`registry.ensure_registered`): `register="ask"` asks, `True` registers
+    without asking, `False` refuses as before. Registering sends about a dozen
+    short calls and saves the entry, so it happens once per model.
 
     Every call the run will make is decided here, so a mistake in the design
     costs a read rather than a battery.
@@ -197,6 +224,7 @@ def load_investigation(path_or_spec) -> pd.DataFrame:
         raw = p.read_bytes()
         spec = json.loads(raw)
         sha = hashlib.sha256(raw).hexdigest()
+    _register_unknown_models(spec, register)
     validate_investigation(spec)
 
     rows: list[dict] = []
@@ -925,7 +953,8 @@ def run_investigation(run: pd.DataFrame, persist: bool = True,
         except (OSError, json.JSONDecodeError):
             meta = {"investigation_id": inv}
         meta.setdefault("resumes", []).append(
-            {"started_at": stamp, "harness": paths.provenance()})
+            {"started_at": stamp, "harness": paths.provenance(),
+             "capabilities": _capabilities_used(run)})
         meta_path.write_text(json.dumps(meta, indent=2, default=str),
                              encoding="utf-8")
     elif persist:
@@ -942,6 +971,10 @@ def run_investigation(run: pd.DataFrame, persist: bool = True,
             "probe_hashes": {r.probe: r.probe_hash
                              for r in run.itertuples(index=False)},
             "providers": sorted(run.provider.unique()),
+            # The capability entries the run was built from. An auto-registered
+            # model's entry lives outside the repo, so the commit alone would
+            # not say what the harness believed about it.
+            "capabilities": _capabilities_used(run),
         }, indent=2, default=str), encoding="utf-8")
 
     providers = {p: get_provider(p, api_key=paths.api_key(p))
