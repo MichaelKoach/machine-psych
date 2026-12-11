@@ -30,4 +30,4 @@ drift/baseline.json
 
 # Registered models — written at run time, never committed. A checkout used as
 # the base (no set_base) would otherwise put it here.
-drift/model_registry.json
+Models/

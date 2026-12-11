@@ -50,6 +50,9 @@ _LEVEL_PARAMETER = {"openai": "reasoning.effort",
                     "gemini": "generation_config.thinking_level"}
 
 
+REGISTRY_FOLDER = "Models"
+
+
 def registry_file() -> pathlib.Path:
     """Where registered models are saved: ONE file, whichever base is active.
 
@@ -58,22 +61,30 @@ def registry_file() -> pathlib.Path:
     while working on one project would be unknown in the next. Instead:
 
     1. `MACHINE_PSYCH_REGISTRY`, if set — a full path to the file.
-    2. Otherwise `drift/model_registry.json` in the nearest folder, starting at
-       the base and walking up, that has a `drift/` folder. On a research
+    2. Otherwise `Models/model_registry.json` in the nearest folder, starting at
+       the base and walking up, that has a `Models/` folder. On a research
        folder with projects under it, every project finds the same one.
-    3. Otherwise `<base>/drift/model_registry.json`.
+    3. Otherwise `<base>/Models/model_registry.json` — or beside the checkout,
+       if the base is the checkout.
 
-    Not in the repo: a Colab checkout is cloned fresh each session, so a file
-    there would be lost.
+    The walk never stops inside the code checkout, so a session that never
+    called `set_base` (base = the checkout) cannot write it into the code. And
+    not in the repo at all: a Colab checkout is cloned fresh each session, so a
+    file there would be lost.
     """
     override = os.environ.get("MACHINE_PSYCH_REGISTRY")
     if override:
         return pathlib.Path(override)
-    base = pathlib.Path(paths.BASE)
+    checkout = pathlib.Path(__file__).resolve().parents[1]
+    base = pathlib.Path(paths.BASE).resolve()
     for folder in (base, *base.parents):
-        if (folder / "drift").is_dir():
-            return folder / "drift" / "model_registry.json"
-    return base / "drift" / "model_registry.json"
+        if folder == checkout or checkout in folder.parents:
+            continue
+        if (folder / REGISTRY_FOLDER).is_dir():
+            return folder / REGISTRY_FOLDER / "model_registry.json"
+    if base == checkout or checkout in base.parents:
+        base = checkout.parent
+    return base / REGISTRY_FOLDER / "model_registry.json"
 
 
 def registered_models() -> dict:

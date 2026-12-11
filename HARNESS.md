@@ -110,8 +110,8 @@ needs them. Qualification should be short and hard to misuse, not exhaustive.
     openai/gpt-6.2-sol hasn't been registered yet. Register it now? It sends about a dozen short calls. [y/n]
 
 Yes runs `drift/characterise.py` against the model, builds its entry and saves it
-to `drift/model_registry.json` in the nearest folder above the base that has a
-`drift/` folder, so every project under the research folder shares one registry
+to `Models/model_registry.json` in the nearest folder above the base that has a
+`Models/` folder, so every project under the research folder shares one registry
 (`MACHINE_PSYCH_REGISTRY` overrides it). Every later session knows the model. `load_investigation(spec, register=True)` registers
 without asking (for scripts and scheduled runs, where nobody can answer);
 `register=False` refuses, as the harness used to. To register ahead of time:

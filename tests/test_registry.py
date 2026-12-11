@@ -3,6 +3,7 @@
 import contextlib
 import io
 import json
+import pathlib
 
 import pytest
 
@@ -60,7 +61,7 @@ def test_registering_measures_what_it_can_and_labels_the_rest_borrowed(base):
 
 def test_a_registered_model_is_known_in_the_next_session(base):
     _quiet(mp.ensure_registered, NEW, register=True, dispatch=_fake_openai)
-    saved = json.loads((base / "drift" / "model_registry.json").read_text())
+    saved = json.loads((base / "Models" / "model_registry.json").read_text())
     assert saved[NEW]["registration"]["inherited_from"].startswith("openai/")
 
     capabilities.CAPABILITIES.pop(NEW)            # a fresh kernel
@@ -139,13 +140,13 @@ def test_the_run_records_the_capability_entries_it_used(base, monkeypatch):
 def test_one_registry_serves_every_project_under_the_research_folder(tmp_path):
     """A project with its own base must find the shared registry, not start one."""
     research = tmp_path / "Research"
-    (research / "drift").mkdir(parents=True)
+    (research / "Models").mkdir(parents=True)
     project = research / "Projects" / "Some project"
     project.mkdir(parents=True)
     before = paths.BASE
     try:
         paths.set_base(project)
-        assert reg.registry_file() == research / "drift" / "model_registry.json"
+        assert reg.registry_file() == research / "Models" / "model_registry.json"
     finally:
         paths.set_base(before)
 
@@ -153,3 +154,16 @@ def test_one_registry_serves_every_project_under_the_research_folder(tmp_path):
 def test_the_environment_can_name_the_registry(tmp_path, monkeypatch):
     monkeypatch.setenv("MACHINE_PSYCH_REGISTRY", str(tmp_path / "r.json"))
     assert reg.registry_file() == tmp_path / "r.json"
+
+
+def test_the_registry_is_never_written_into_the_code_checkout(monkeypatch):
+    """With no `set_base`, the base is the checkout. The registry must still
+    land outside the code."""
+    monkeypatch.delenv("MACHINE_PSYCH_REGISTRY", raising=False)
+    checkout = pathlib.Path(reg.__file__).resolve().parents[1]
+    before = paths.BASE
+    try:
+        paths.set_base(checkout)
+        assert checkout not in reg.registry_file().resolve().parents
+    finally:
+        paths.set_base(before)
