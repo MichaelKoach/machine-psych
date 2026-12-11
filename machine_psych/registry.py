@@ -117,7 +117,13 @@ def _closest(model: str) -> str | None:
         return None
 
     def shared(other: str) -> int:
-        return len(os.path.commonprefix([short, other.split("/", 1)[1]]))
+        """Characters in common at the start of the two names."""
+        n = 0
+        for a, b in zip(short, other.split("/", 1)[1], strict=False):
+            if a != b:
+                break
+            n += 1
+        return n
 
     return max(siblings, key=lambda m: (shared(m), CAPABILITIES[m].measured_on))
 
