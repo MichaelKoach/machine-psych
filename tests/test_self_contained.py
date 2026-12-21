@@ -74,7 +74,7 @@ def _source_files() -> list[pathlib.Path]:
 RUNTIME_ARTIFACTS = {
     "_corpus.json", "_run.json", "_spec.json",
     "roster.json", "current.json", "baseline.json", "absent.json",
-    "direct_url.json", "pyproject.toml", "setup.py",
+    "direct_url.json", "pyproject.toml", "setup.py", "model_registry.json",
 }
 
 # A repo must be able to DISCUSS its own history — "X was removed", "Y named a

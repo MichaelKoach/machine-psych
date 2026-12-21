@@ -437,3 +437,30 @@ def test_side_table_token_survives_a_deep_copy(corpus):
     after = copy.deepcopy(corpus.attrs)["side_tables"]
     assert after.token == before.token
     assert after == before
+
+
+def test_every_parsed_column_is_rederived_not_only_the_side_tables(corpus, tmp_path):
+    """Only the side tables were re-derived, so after a parser fix `n_citations`
+    and `answer_text` kept their collection-time values and could contradict the
+    citations table. Every parsed column now comes from the raw response, and the
+    load reports which ones changed."""
+    from machine_psych.corpus import load_corpus
+    f = pathlib.Path(corpus.file.iloc[0])
+    rec = json.loads(f.read_text())
+    truth = {k: rec[k] for k in ("answer_text", "n_citations", "status")}
+    rec.update(answer_text="stale", n_citations=999, status="error")
+    f.write_text(json.dumps(rec))
+
+    with contextlib.redirect_stdout(io.StringIO()):
+        again = load_corpus(corpus.attrs["investigation"])
+    row = again[again.file == str(f)].iloc[0]
+    for key, value in truth.items():
+        assert row[key] == value, key
+    assert again.attrs["reparsed"] == {"answer_text": 1, "n_citations": 1,
+                                       "status": 1}
+
+
+def test_a_fresh_corpus_reparses_to_what_was_recorded(corpus):
+    """The runner and the loader share one column mapping, so on a corpus
+    collected by the current parser nothing should differ."""
+    assert corpus.attrs["reparsed"] == {}

@@ -90,6 +90,32 @@ class ParsedResponse:
     anything numeric that lands here must be listed in DELIBERATELY_UNREAD with a
     reason, and a test enforces it."""
 
+    def columns(self) -> dict:
+        """The record columns this parse produces.
+
+        One definition, used by the runner when it writes a record and by
+        `load_corpus` when it re-derives one, so the two cannot disagree about
+        which fields come from the parser.
+        """
+        return {
+            "served_model": self.served_model,
+            "answer_text": self.answer_text,
+            "answer_chars": self.answer_chars,
+            "answer_extraction": self.answer_extraction,
+            "in_tok_billed": self.in_tok_billed,
+            "in_tok_processed": self.in_tok_processed,
+            "out_tok_reported": self.out_tok_reported,
+            "thinking_tok": self.thinking_tok,
+            "n_queries": self.n_queries,
+            "n_citations": len(self.citations),
+            "thought_text": self.thought_text,
+            "n_thought_steps": self.n_thought_steps,
+            "n_sources_retrieved": self.n_sources_retrieved,
+            "n_answer_blocks": self.n_answer_blocks,
+            "n_process_blocks": self.n_process_blocks,
+            "grounded": self.grounded,
+        }
+
 
 class Provider(ABC):
     """One provider's request-building, dispatch, status and parsing.
@@ -321,6 +347,28 @@ class Provider(ABC):
         used a single small max_tokens value, too small to produce partial text
         by construction, so their predicates are provisional.
         """
+
+    def classify(self, body: dict,
+                 http_status: int | None = None) -> tuple[str, str | None]:
+        """`status`, corrected by the HTTP code where there is one.
+
+        `status` reads the body, and a body is not always the provider's: a
+        gateway in front of the API answers an outage with an HTML page, which
+        arrives here as a synthetic error with no error type. Read from the body
+        alone, that is a permanent `error` on Anthropic and OpenAI — no retry,
+        and the record is lost to a blip. A 5xx is the server's fault by
+        definition, so it is `unavailable` whatever the body says. (501, "not
+        implemented", is the exception: it will not change on retry.)
+
+        429 is NOT upgraded. OpenAI answers an exhausted credit balance with
+        429 and `insufficient_quota`, which retrying cannot fix; the body's
+        error type already separates that from a real rate limit.
+        """
+        state, message = self.status(body)
+        if (state == "error" and isinstance(http_status, int)
+                and http_status >= 500 and http_status != 501):
+            return "unavailable", f"HTTP {http_status}: {message}"
+        return state, message
 
     @abstractmethod
     def parse(self, body: dict) -> ParsedResponse:

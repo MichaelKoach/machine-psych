@@ -842,6 +842,13 @@ def caps_for(model: str) -> ModelCaps:
     try:
         return CAPABILITIES[model]
     except KeyError:
+        # A model registered in an earlier session is in the registry file
+        # beside the runs, not in this table. Imported here, not at the top:
+        # the registry builds on this module.
+        from .registry import load_registered
+        saved = load_registered(model) if "/" in model else None
+        if saved is not None:
+            return saved
         prov = model.split("/", 1)[0] if "/" in model else None
         siblings = known_models(prov)
         # Two branches, because one message for both cases lied. With an UNKNOWN
@@ -858,12 +865,14 @@ def caps_for(model: str) -> ModelCaps:
         raise UnknownModelError(
             f"{model!r} is not in CAPABILITIES.\n"
             + known
-            + "  Adding one is deliberate, not automatic. Four probes establish "
+            + "  Four probes establish "
               "an entry: reasoning off, a sampling parameter, a grounded call, "
               "and a small max_tokens on a long prompt — plus a bogus value per "
               "enumerated parameter to record the enums. See drift/README.md; "
               "measure it with `python drift/characterise.py provider/model`, which\n"
               "prints a PARTIAL entry — see HARNESS.md, 'Qualifying a new model'.\n"
+              "  Or register it automatically: `load_investigation(spec, "
+              "register=True)` or `mp.ensure_registered(model)`.\n"
               "  A defaulted capability would produce an arm whose condition is "
               "a guess, which is worse than this error because it looks like "
               "data."
@@ -938,6 +947,36 @@ def _validate_capabilities() -> None:
                 f"capability question becomes a silent assumption.")
 
 
+
+def _mark_family_inherited() -> None:
+    """Say so when a model's values are its family's, not its own.
+
+    A model built from a family block (`**_OPENAI_COMMON`) that kept the
+    family's date was never measured itself — but it also kept the family's
+    EVIDENCE, which says "swept" and "structural". So `provisional()` reported
+    gpt-5.6-luna, never characterised, exactly as it reported gpt-5.6-sol, which
+    was. The family block was a default wearing a measurement's label, which is
+    the thing this table exists to rule out.
+
+    Such a model now reports every field as inherited from the family. A model
+    re-measured on its own carries its own `measured_on` and is left alone.
+    """
+    import dataclasses
+    families = {"anthropic": _ANTHROPIC_COMMON, "openai": _OPENAI_COMMON,
+                "gemini": _GEMINI_COMMON}
+    measured = [f for f in REQUIRED_FIELDS
+                if f not in ("evidence", "measured_on", "notes")]
+    for key, caps in list(CAPABILITIES.items()):
+        provider = key.split("/", 1)[0]
+        family = families.get(provider)
+        if (family is not None and caps.evidence is EVIDENCE
+                and caps.measured_on == family["measured_on"]):
+            label = f"inherited:{provider}-family-{family['measured_on']}"
+            CAPABILITIES[key] = dataclasses.replace(
+                caps, evidence=dict.fromkeys(measured, label))
+
+
+_mark_family_inherited()
 _validate_capabilities()
 
 

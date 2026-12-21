@@ -4,13 +4,13 @@
 column. The side tables — citations, sources, queries, thoughts, units — hang off
 it and carry the identity columns, so they group without a merge.
 
-Two things here are easy to get wrong and were, in the modules this replaces:
+Everything the parser produces is re-derived from the raw response on every
+load — the columns, the status, the integrity flags and the side tables — so a
+parser fix applies to corpora collected before it. `corpus.attrs["reparsed"]`
+counts the fields where that changed a value.
 
-**Side tables do not live in `corpus.attrs`.** That is the obvious place and it
-fails: `attrs` does not survive `concat`, filtering, or most DataFrame
-operations, so `sources(corpus[corpus.rep == 0])` raised. They live in a
-module-level dict keyed by `investigation/run`, with only the KEY in `attrs` —
-which survives because it is read, never propagated.
+The side tables live in `corpus.attrs`, which carries them through filtering,
+column selection, copying and sorting.
 
 **Absence and unavailability are different, and a side table must say which.**
 `citations(corpus)` returning no rows for a provider can mean it cited nothing or
@@ -28,7 +28,8 @@ from urllib.parse import urlparse
 import pandas as pd
 
 from . import paths
-from .capabilities import caps_for
+from .capabilities import UnknownModelError, caps_for
+from .integrity import check_record
 from .providers import get_provider
 
 __all__ = [
@@ -42,8 +43,6 @@ __all__ = [
     "units",
 ]
 
-# Bounded so a session loading many corpora does not accumulate indefinitely.
-# **A soft guard, not a tuned figure.** Eight is more corpora than anyone has open
 IDENTITY = ["record_id", "investigation", "provider", "model", "study", "probe",
             "path", "rep", "turn", "conversation", "condition"]
 
@@ -146,6 +145,7 @@ def load_corpus(investigation: str, run: str | None = None,
     qs: list[dict] = []
     ths: list[dict] = []
     uns: list[dict] = []
+    changed: dict[str, int] = {}
 
     for rec_id, path in enumerate(files):
         d = load_record(path)
@@ -159,12 +159,38 @@ def load_corpus(investigation: str, run: str | None = None,
         response = d.get("response") or {}
         prov = d.get("provider")
         if prov and response:
-            # Side tables are re-derived from the raw response rather than read
-            # from whatever the runner wrote. If the two ever disagree, trusting
-            # the stored value silently propagates the stale one — and a parser
-            # improving after a corpus was collected is the normal case, not an
-            # edge one.
-            parsed = get_provider(prov).parse(response)
+            # EVERYTHING the parser produces is re-derived from the raw response
+            # rather than read from whatever the runner wrote: the columns, the
+            # status, the integrity flags and the side tables. If they ever
+            # disagree, trusting the stored value silently propagates the stale
+            # one — and a parser improving after a corpus was collected is the
+            # normal case, not an edge one. Re-deriving only the side tables let
+            # `n_citations` contradict the citations table after a parser fix.
+            #
+            # A record whose call raised has no response, so it keeps what the
+            # runner wrote. `conversation_status` is never re-derived: it says
+            # which turns RAN, which no parser can change.
+            provider_obj = get_provider(prov)
+            parsed = provider_obj.parse(response)
+            fresh = parsed.columns()
+            fresh["status"], fresh["error"] = provider_obj.classify(
+                response, d.get("http_status"))
+            try:
+                caps = caps_for(d.get("model"))
+            except UnknownModelError:
+                # A model since removed from the capability table: keep the
+                # flags it was collected with rather than dropping the record.
+                caps = None
+            if caps is not None:
+                issues = check_record(parsed, fresh["status"],
+                                      d.get("config_resolved") or {}, caps)
+                fresh["integrity"] = [
+                    {"severity": i.severity, "code": i.code, "detail": i.detail}
+                    for i in issues] or None
+            for key, value in fresh.items():
+                if key in d and not _same(d.get(key), value):
+                    changed[key] = changed.get(key, 0) + 1
+                row[key] = value
             ident = {k: row.get(k) for k in IDENTITY if k != "record_id"}
             ident["record_id"] = rec_id
             for name, target in (("citations", cites), ("sources", srcs),
@@ -204,6 +230,9 @@ def load_corpus(investigation: str, run: str | None = None,
     corpus.attrs["investigation"] = investigation
     corpus.attrs["run"] = run_dir.name
     corpus.attrs["run_dir"] = str(run_dir)
+    # Fields whose re-derived value differs from what was written at collection,
+    # with a count of records each. Non-empty means the parser changed since.
+    corpus.attrs["reparsed"] = dict(sorted(changed.items()))
 
     _describe(corpus, investigation, run_dir)
     return corpus
@@ -243,6 +272,16 @@ def _domains(df: pd.DataFrame) -> list:
         else:
             out.append(title)
     return out
+
+
+def _same(a, b) -> bool:
+    """Equal, treating None and NaN as the same absence."""
+    if a is None or b is None:
+        return a is None and b is None
+    try:
+        return bool(a == b)
+    except (TypeError, ValueError):
+        return False
 
 
 def _frame(rows: list[dict]) -> pd.DataFrame:
@@ -320,6 +359,12 @@ def _describe(corpus: pd.DataFrame, investigation: str, run_dir) -> None:
             note.append(f"{retried} retried")
         print(f"    {prov:<12} {len(g):>4} records"
               + ("   " + " · ".join(note) if note else ""))
+
+    reparsed = corpus.attrs.get("reparsed") or {}
+    if reparsed:
+        print("  re-parsed with the current parser, and these differ from what "
+              "was recorded at collection:\n    "
+              + ", ".join(f"{k} ({n})" for k, n in reparsed.items()))
 
     statuses = corpus.status.value_counts().to_dict()
     if set(statuses) - {"ok"}:

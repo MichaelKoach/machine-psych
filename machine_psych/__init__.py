@@ -80,6 +80,7 @@ from .corpus import (
 from .export import export_corpus
 from .integrity import data_quality
 from .providers import PROVIDERS, ParsedResponse, Provider, get_provider
+from .registry import ensure_registered, registered_models
 from .runner import (
     estimate,
     list_investigations,
@@ -119,6 +120,7 @@ __all__ = [
     "caps_for",
     "citations",
     "data_quality",
+    "ensure_registered",
     # running
     "estimate",
     "expand_conditions",
@@ -144,6 +146,7 @@ __all__ = [
     "provisional",
     "queries",
     "read",
+    "registered_models",
     "require_commit",
     "resolve",
     "run_investigation",
