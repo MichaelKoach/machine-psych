@@ -289,8 +289,10 @@ def _body_with(provider: str, model: str, parameter: str, value):
     if provider == "anthropic":
         body = {"model": model, "max_tokens": 64,
                 "messages": [{"role": "user", "content": "hi"}]}
-    elif provider in ("openai", "xai"):     # xAI copies OpenAI's Responses API
-        body = {"model": model, "max_output_tokens": 64, "store": False, "input": "hi"}
+    elif provider in ("openai", "xai", "perplexity"):  # one Responses API shape
+        body = {"model": model, "max_output_tokens": 64, "input": "hi"}
+        if provider == "openai":
+            body["store"] = False
     else:
         body = {"model": model, "store": False, "input": "hi",
                 "generation_config": {"max_output_tokens": 64}}

@@ -116,7 +116,7 @@ def test_a_model_the_api_does_not_answer_for_is_not_saved(base):
 
 def test_a_provider_without_an_adapter_is_not_registered(base):
     with pytest.raises(RuntimeError, match="no models for provider"):
-        reg.qualify("perplexity/sonar", dispatch=_fake_openai)
+        reg.qualify("nobody/some-model", dispatch=_fake_openai)
 
 
 def test_the_closest_relative_is_the_longest_shared_name():

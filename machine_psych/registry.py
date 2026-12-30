@@ -14,13 +14,13 @@ known from then on, in every session (see `registry_file` for where).
 reasoning can be turned off, whether a sampling parameter is rejected, whether
 search works and what it returns, and the accepted reasoning levels. Every
 other field is copied from the closest model of the same provider already in
-the table, and its evidence says `inherited:<that model>`, so `provisional()`
+the table (or, for a provider's first model, from the entry its adapter wrote
+from the documentation), and its evidence says `inherited:<that model>`, so `provisional()`
 lists it. Nothing is guessed silently: a field is either measured on this model
 or labelled as borrowed.
 
 **What it will not do.** It will not register a model whose provider has no
-adapter (Perplexity before its adapter exists, say) — there is no sibling to
-borrow from and no code to call it with. And it will not register a model the
+adapter — there is no code to call it with, and nothing to borrow from. And it will not register a model the
 API does not answer for: a typo in the model name fails every probe, and that
 is refused rather than saved.
 """
@@ -47,6 +47,7 @@ _MEASURABLE = ("reasoning_off", "reasoning_levels", "sampling_meaningful",
 # The parameter whose accepted values ARE the model's reasoning levels.
 _LEVEL_PARAMETER = {"openai": "reasoning.effort",
                     "xai": "reasoning.effort",
+                    "perplexity": "reasoning.effort",
                     "anthropic": "output_config.effort",
                     "gemini": "generation_config.thinking_level"}
 

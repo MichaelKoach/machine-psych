@@ -71,8 +71,12 @@ def characterise(model: str, dispatch=None) -> dict:
         time.sleep(0.5 if dispatch is _dispatch else 0)
         return status, response
 
-    # xAI copies OpenAI's Responses API, so its probe bodies are OpenAI's.
-    shape = "openai" if provider == "xai" else provider
+    # xAI and Perplexity copy OpenAI's Responses API, so their probe bodies are
+    # OpenAI's — without `store`, which neither documents.
+    shape = "openai" if provider in ("xai", "perplexity") else provider
+    if provider == "perplexity":
+        from machine_psych.providers.perplexity import api_model
+        short = api_model(model)
 
     def base(prompt=PROBE, **extra):
         if shape == "anthropic":
@@ -85,6 +89,8 @@ def characterise(model: str, dispatch=None) -> dict:
             b = {"model": short, "store": False, "input": prompt,
                  "generation_config": {"max_output_tokens": 8192}}
         b.update(extra)
+        if provider in ("xai", "perplexity"):
+            b.pop("store", None)
         return b
 
     # ── 1. can reasoning be turned off ───────────────────────────────────────
@@ -153,8 +159,9 @@ def characterise(model: str, dispatch=None) -> dict:
         body = {"model": short, "max_tokens": 200,
                 "messages": [{"role": "user", "content": LONG}]}
     elif shape == "openai":
-        body = {"model": short, "max_output_tokens": 200, "store": False,
-                "input": LONG}
+        body = {"model": short, "max_output_tokens": 200, "input": LONG}
+        if provider == "openai":
+            body["store"] = False
     else:
         body = {"model": short, "store": False, "input": LONG,
                 "generation_config": {"max_output_tokens": 200}}
@@ -200,7 +207,8 @@ def _read_grounded(response: dict) -> dict:
 
     out["page_age"] = "page_age" in blob
     out["search"] = any(k in blob for k in
-                        ("server_tool_use", "web_search_call", "google_search_call"))
+                        ("server_tool_use", "web_search_call", "google_search_call",
+                         "search_results"))
     # A retrieval SET means URLs present that no citation references. Cannot be
     # read from one response without comparing the two lists, so it is left for
     # the caller rather than assumed False.

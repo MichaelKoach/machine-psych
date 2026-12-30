@@ -113,6 +113,9 @@ class XAI(OpenAI):
     def build(self, prompt, resolved: dict) -> dict:
         search = resolved.get("search")
         body = super().build(prompt, {**resolved, "search": None})
+        # Not documented for xAI, and an unknown field risks rejecting every
+        # call. xAI keeps responses server-side for a time regardless.
+        body.pop("store", None)
         if search:
             web = dict(WEB_SEARCH)
             with_x = True

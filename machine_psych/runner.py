@@ -715,7 +715,8 @@ def _run_conversation(r, *, provider, send, seq_base, n_records, retries, backof
             # distinguished only by their sequence prefix, so a human reading the
             # directory could not tell the arms apart — and a resume keyed on the
             # name would have merged them.
-            _m = str(r.model).split("/", 1)[-1]
+            # A slash would make a folder: perplexity/openai/gpt-6.2-sol.
+            _m = str(r.model).split("/", 1)[-1].replace("/", "_")
             name = (f"{seq_base + turn_i:04d}_{r.provider}_{_m}_{r.study}"
                     f"_{r.probe}_p{r.path}_r{r.rep}_t{turn_i}.json")
             safe = "".join(c if c.isalnum() or c in "-_." else "_"

@@ -9,6 +9,7 @@ from .anthropic import Anthropic
 from .base import ParsedResponse, Provider, get_provider
 from .gemini import Gemini
 from .openai import OpenAI
+from .perplexity import Perplexity
 from .xai import XAI
 
 PROVIDERS: dict[str, type[Provider]] = {
@@ -16,6 +17,7 @@ PROVIDERS: dict[str, type[Provider]] = {
     "openai": OpenAI,
     "gemini": Gemini,
     "xai": XAI,
+    "perplexity": Perplexity,
 }
 
 # `get_provider` looks the name up here.
@@ -30,6 +32,7 @@ __all__ = [
     "Gemini",
     "OpenAI",
     "ParsedResponse",
+    "Perplexity",
     "Provider",
     "get_provider",
 ]
