@@ -1,0 +1,124 @@
+{
+ "_why": "Search permitted, not used: no web_search_call or custom_tool_call items.",
+ "_collected": "2026-12-30",
+ "_request": {
+  "model": "grok-4.7",
+  "max_output_tokens": 16384,
+  "input": [
+   {
+    "role": "user",
+    "content": "In two sentences, what is a CRM?"
+   }
+  ],
+  "reasoning": {
+   "effort": "low"
+  },
+  "tools": [
+   {
+    "type": "web_search"
+   },
+   {
+    "type": "x_search"
+   }
+  ],
+  "include": [
+   "web_search_call.action.sources"
+  ]
+ },
+ "_http_status": 200,
+ "response": {
+  "created_at": 1798659311,
+  "completed_at": 1798659316,
+  "id": "11fb7297-d5be-9d1e-bdf9-eb9ebc315466",
+  "max_output_tokens": 16384,
+  "model": "grok-4.7",
+  "object": "response",
+  "output": [
+   {
+    "id": "rs_11fb7297-d5be-9d1e-bdf9-eb9ebc315466",
+    "summary": [
+     {
+      "text": "I need to explain what a CRM is in two sentences.\n\nCRM stands for Customer Relationship Management. It uses data analysis to improve business relationships and drive sales growth.",
+      "type": "summary_text"
+     }
+    ],
+    "type": "reasoning",
+    "status": "completed",
+    "encrypted_content": "XiRIELPL7/HO6vq8d719I/j4ze2y8wDSiWAyywK8gU6KVLbH2Pl+kO4sd10jwvbbEd0XgjdrNu5WlM8y7B//iEZ3wgvJyXMaHrvYzdjWpX6c6If9Dk0VDgyPsX4LRmmGY+aR9UDWjSwXUqjPMLqiKkJBRcRCMJvUIpsZUuk9TchAFzFGA5Aq+dOqprAStObxBPfbmUsQ+PbuJml9BbKlXjTEubbK5mK6ezwkasGMTQgulC/e55P6Rx/th9Qryio5iAn0/J1IRfbDVRHoJiWqL2D22WYYep4j5p62380iFJknkf+emA1lLQ8G/9KOsWHGCPJWsYIgx3QZ6Fox55HM+hzC5rulRfY3YhClS7znXntLeTYOdziVHgp2DBbCWsZjZQMF9jISD5PCwO8haiVZrMKRAUT2jeb5b9JdnMvEu6DDOJM+D62SaqvcWV7RHo3fklqyIugXzF3ojMPPwEF0RPn9AXckzA9uhjkUume105Y2cPGgl2hXEJbcrsnsDuvr3ucmPz+H6thT3942hGXMUIAJ8cdmlOTBs3b9uBEGoYE3Vz/aDRJ8uy42vkr6QJknUArttggIYz1EVJjr8PTR1hFiqTnBnqpz1/LDwIjGirvncnLZaJ4DB82oUZ9J8UtozVJdlrgaaM6W85LTUB9oZJISr1W/zMkoHkNmdsX4TjHdWSV9kenp/Hsm2wzGPLvI10T7PNTHTbu34e2QfTHKTuSeyRiPwSAyZx3nLdZJLKKdmJLLXR0GNlVDW/Na9lH0uL5caf4g/1VB06teQzUQTM1yVUmwbQo9"
+   },
+   {
+    "content": [
+     {
+      "type": "output_text",
+      "text": "A CRM (customer relationship management) system is software that helps businesses organize customer data, track interactions, and manage sales, marketing, and service activities in one place. It supports stronger customer relationships and more efficient operations by centralizing information and automating routine follow-up.",
+      "logprobs": [],
+      "annotations": []
+     }
+    ],
+    "id": "msg_11fb7297-d5be-9d1e-bdf9-eb9ebc315466",
+    "role": "assistant",
+    "type": "message",
+    "status": "completed"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "previous_response_id": null,
+  "reasoning": {
+   "effort": "low",
+   "summary": "detailed"
+  },
+  "temperature": 0.7,
+  "text": {
+   "format": {
+    "type": "text"
+   }
+  },
+  "tool_choice": "auto",
+  "tools": [
+   {
+    "type": "web_search",
+    "search_context_size": "medium"
+   },
+   {
+    "type": "x_search"
+   }
+  ],
+  "top_p": 0.95,
+  "usage": {
+   "input_tokens": 3334,
+   "input_tokens_details": {
+    "cached_tokens": 2816
+   },
+   "output_tokens": 229,
+   "output_tokens_details": {
+    "reasoning_tokens": 175
+   },
+   "total_tokens": 3563,
+   "num_sources_used": 0,
+   "num_server_side_tools_used": 0,
+   "cost_in_usd_ticks": 38180000,
+   "context_details": {
+    "input_tokens": 3334,
+    "output_tokens": 236
+   }
+  },
+  "user": null,
+  "incomplete_details": null,
+  "status": "completed",
+  "store": true,
+  "metadata": {
+   "system_fingerprint": "fp_f434a5e7933eba9f"
+  },
+  "background": false,
+  "service_tier": "default",
+  "truncation": "disabled",
+  "top_logprobs": 0,
+  "presence_penalty": 0.0,
+  "frequency_penalty": 0.0,
+  "prompt_cache_key": null,
+  "max_tool_calls": null,
+  "safety_identifier": null,
+  "error": null,
+  "instructions": null
+ }
+}

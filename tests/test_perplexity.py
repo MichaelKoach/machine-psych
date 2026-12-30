@@ -8,6 +8,7 @@ is the one to fix.
 import contextlib
 import io
 import json
+import pathlib
 
 import pytest
 
@@ -18,6 +19,8 @@ from machine_psych.providers.perplexity import api_model
 
 SONAR = "perplexity/sonar"
 GPT = "perplexity/openai/gpt-6.2-sol"
+# For the registration tests: a model the table does not hold.
+NEW = "perplexity/anthropic/claude-opus-5-6"
 ANSWER = "Acme leads the category [1], ahead of Beta [web:2]."
 
 
@@ -63,8 +66,7 @@ def base(tmp_path):
     paths.set_base(tmp_path)
     yield tmp_path
     paths.set_base(before)
-    for m in (SONAR, GPT):
-        capabilities.CAPABILITIES.pop(m, None)
+    capabilities.CAPABILITIES.pop(NEW, None)
 
 
 def _quiet(fn, *a, **kw):
@@ -109,16 +111,15 @@ def test_an_answer_without_search_is_ungrounded():
     assert parsed.n_sources_retrieved is None
 
 
-def test_sonar_registers_from_the_documented_entry(base):
-    caps = _quiet(mp.ensure_registered, SONAR, register=True, dispatch=_fake_api)
+def test_a_new_maker_model_registers_from_its_closest_perplexity_relative(base):
+    caps = _quiet(mp.ensure_registered, NEW, register=True, dispatch=_fake_api)
     assert caps.reasoning_off is False
     assert caps.evidence["reasoning_off"] == "single"
-    assert caps.evidence["retrieval_set"] == "inherited:perplexity-documented"
+    assert caps.evidence["retrieval_set"].startswith("inherited:perplexity/")
 
 
 def test_a_registered_sonar_runs_end_to_end_and_files_have_no_folders(base):
     import machine_psych.runner as R
-    _quiet(mp.ensure_registered, GPT, register=True, dispatch=_fake_api)
     spec = {"investigation_id": "pplx", "studies": [{
         "study_id": "s", "probes": [{"probe_id": "q", "prompt_paths": [["best crm?"]]}],
         "providers": {GPT: {"search": True}}}]}
@@ -133,3 +134,48 @@ def test_a_registered_sonar_runs_end_to_end_and_files_have_no_folders(base):
     assert corpus.status.tolist() == ["ok"]
     assert corpus.attrs["reparsed"] == {}
     assert json.loads((run_dir / names[0]).read_text())["n_citations"] == 2
+
+
+# ── recorded responses (2026-12-30) ──────────────────────────────────────────
+
+FIX = pathlib.Path(__file__).parent / "fixtures" / "perplexity"
+
+
+def _fixture(name):
+    return json.loads((FIX / f"{name}.json").read_text(encoding="utf-8"))["response"]
+
+
+def test_recorded_sonar_searches_and_cites_nothing():
+    """Raw Sonar with web_search and no instructions: 15 pages retrieved, and an
+    answer with no markers and no links. The app cites every claim."""
+    body = _fixture("sonar_grounded")
+    p = get_provider("perplexity")
+    assert p.status(body) == ("ok", None)
+    parsed = p.parse(body)
+    assert parsed.grounded is True
+    assert parsed.n_sources_retrieved == 15
+    assert parsed.citations == []
+    assert parsed.n_queries == 1
+    assert len(parsed.queries) == 3          # one search, three query strings
+
+
+def test_recorded_gpt_on_perplexity_cites_with_links():
+    parsed = get_provider("perplexity").parse(_fixture("gpt_grounded"))
+    assert parsed.n_sources_retrieved == 30
+    answer = parsed.answer_text
+    for c in parsed.citations:
+        assert answer[c["start"]:c["end"]].startswith("[" + c["quote"] + "](")
+    kinds = [c["type"] for c in parsed.citations]
+    # Four links name a retrieved page (one only after ignoring case), and one
+    # names a page the search never returned.
+    assert kinds.count("link") == 4 and kinds.count("link_not_retrieved") == 1
+    cited = {s["url"] for s in parsed.sources if s["cited"]}
+    assert "https://www.hubspot.com/PRICING/sales" in cited
+    assert "https://www.pipedrive.com/en/pricing" not in cited
+
+
+@pytest.mark.parametrize("name", ["sonar_ungrounded", "gpt_ungrounded"])
+def test_recorded_ungrounded_answers(name):
+    parsed = get_provider("perplexity").parse(_fixture(name))
+    assert parsed.grounded is False
+    assert parsed.answer_text

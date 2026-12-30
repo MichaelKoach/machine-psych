@@ -8,6 +8,8 @@ returns, and any test here that then disagrees is the one to fix.
 
 import contextlib
 import io
+import json
+import pathlib
 
 import pytest
 
@@ -16,6 +18,8 @@ from machine_psych import capabilities, paths
 from machine_psych.providers import get_provider
 
 MODEL = "xai/grok-4.7"
+# For the registration tests: a Grok model the table does not hold.
+NEW = "xai/grok-4.8"
 URL = "https://example.com/report"
 ANSWER = "Acme leads the category [[1]](https://example.com/report)."
 
@@ -74,7 +78,7 @@ def base(tmp_path):
     paths.set_base(tmp_path)
     yield tmp_path
     paths.set_base(before)
-    capabilities.CAPABILITIES.pop(MODEL, None)
+    capabilities.CAPABILITIES.pop(NEW, None)
 
 
 def _quiet(fn, *a, **kw):
@@ -138,29 +142,25 @@ def test_parse_reads_the_answer_citations_and_both_searches():
                                                      "x_search:x_keyword_search"}
 
 
-def test_the_retrieval_set_waits_for_a_measurement():
-    """`action.sources` is documented, not yet seen. Until the table says the
-    model reports it, the side table makes no claim and the count is in `extra`."""
+def test_the_retrieval_set_comes_from_action_sources():
     parsed = get_provider("xai").parse(_response())
-    assert parsed.n_sources_retrieved is None
-    assert [s["url"] for s in parsed.sources] == [URL]
-    assert parsed.extra["n_action_sources"] == 2
+    assert parsed.n_sources_retrieved == 2
+    assert [(s["url"], s["cited"]) for s in parsed.sources] == [
+        (URL, True), ("https://example.com/other", False)]
 
 
 # ── registration ─────────────────────────────────────────────────────────────
 
-def test_the_first_grok_model_registers_from_the_documented_entry(base):
-    caps = _quiet(mp.ensure_registered, MODEL, register=True, dispatch=_fake_api)
+def test_the_next_grok_model_registers_from_grok_4_7(base):
+    caps = _quiet(mp.ensure_registered, NEW, register=True, dispatch=_fake_api)
     assert caps.reasoning_off is False
     assert caps.evidence["reasoning_off"] == "single"
-    assert caps.sampling_meaningful is False
-    assert caps.evidence["cross_turn"] == "inherited:xai-documented"
-    assert "cross_turn" in mp.provisional(MODEL)
+    assert caps.evidence["cross_turn"] == "inherited:xai/grok-4.7"
+    assert "cross_turn" in mp.provisional(NEW)
 
 
 def test_a_registered_grok_runs_end_to_end(base):
     import machine_psych.runner as R
-    _quiet(mp.ensure_registered, MODEL, register=True, dispatch=_fake_api)
     spec = {"investigation_id": "grok", "studies": [{
         "study_id": "s", "probes": [{"probe_id": "q", "prompt_paths": [["best crm?"]]}],
         "providers": {MODEL: {"reasoning": "low", "search": True}}}]}
@@ -176,10 +176,43 @@ def test_a_registered_grok_runs_end_to_end(base):
 def test_reasoning_off_is_refused_before_any_call(base):
     """grok-4.7 has no off arm; the spec is refused at load, not at the API."""
     import machine_psych.runner as R
-    _quiet(mp.ensure_registered, MODEL, register=True, dispatch=_fake_api)
     spec = {"investigation_id": "grok", "studies": [{
         "study_id": "s", "probes": [{"probe_id": "q", "prompt_paths": [["hi"]]}],
         "providers": {MODEL: {"reasoning": "off"}}}]}
     with pytest.raises(Exception, match="reasoning"):
         _quiet(R.load_investigation, spec, register=False)
 
+
+
+# ── recorded responses (2026-12-30) ──────────────────────────────────────────
+
+FIX = pathlib.Path(__file__).parent / "fixtures" / "xai"
+
+
+def _fixture(name):
+    return json.loads((FIX / f"{name}.json").read_text(encoding="utf-8"))["response"]
+
+
+def test_recorded_grounded_answer_cites_nothing_inline_and_consulted_32_pages():
+    """The docs promise positioned citations; the API sent 32 annotations at
+    position 0 and no markers. Those are pages consulted, not citations."""
+    body = _fixture("grounded_ok")
+    xai = get_provider("xai")
+    assert xai.status(body) == ("ok", None)
+    parsed = xai.parse(body)
+    assert parsed.citations == []
+    assert parsed.extra["n_unpositioned_annotations"] == 32
+    assert parsed.n_sources_retrieved == 32
+    assert not any(s["cited"] for s in parsed.sources)
+    assert parsed.n_queries == 3
+    assert parsed.grounded is True
+    assert parsed.thought_text == "Evaluating CRM tools for a 20-person marketing agency."
+    assert parsed.extra["n_x_search_calls"] == 0
+    assert parsed.answer_text.startswith("For a 20-person marketing agency")
+
+
+def test_recorded_ungrounded_answer():
+    parsed = get_provider("xai").parse(_fixture("ungrounded_ok"))
+    assert parsed.grounded is False
+    assert parsed.answer_text
+    assert parsed.n_sources_retrieved is None

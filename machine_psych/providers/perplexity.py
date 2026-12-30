@@ -9,17 +9,18 @@ system from the model: the same model, two search stacks.
 The Agent API (`POST /v1/agent`) follows OpenAI's Responses format, so this is
 built on the OpenAI adapter. What differs:
 
-**Written from the documentation, not yet from a recorded response**, as of
-December 2026. The first registration is the first real call.
+Written from the documentation and checked against the first recorded
+responses (2026-12-30, `tests/fixtures/perplexity`).
 
 **Sources come in their own output items.** Each search the model runs adds a
 `search_results` item listing every page it returned (`id`, `url`, `title`,
 `snippet`, `date`, `last_updated`), all in one id space. That is a full
 retrieval set, which OpenAI does not report.
 
-**Citations are markers in the text**, `[3]` or `[web:3]`, each pointing at a
-result's `id`. There are no annotations, so this module finds the markers and
-records their character offsets itself.
+**Citations are in the text**, as `[3]` or `[web:3]` markers pointing at a
+result's `id`, or as markdown links to a result's URL (GPT 6.2 Sol, measured).
+There are no annotations, so this module finds both and records their character
+offsets itself. Sonar with no instructions cited nothing at all (measured).
 
 **Search must be asked for.** Sonar answers from search only when the
 `web_search` tool is in the request, and nothing can make the model use it.
@@ -44,6 +45,10 @@ SEARCH_TOOL = {"type": "web_search"}
 
 # `[3]` from the fast preset, `[web:3]` from others; both name a result id.
 MARKER = re.compile(r"\[(?:web:)?(\d+)\]")
+# A markdown link. MEASURED 2026-12-30: GPT 6.2 Sol on Perplexity's search
+# cited this way — `[Pipedrive](https://www.pipedrive.com/en/pricing)` — with
+# no [n] markers at all.
+LINK = re.compile(r"\[([^\]\n]{1,200})\]\((https?://[^)\s]+)\)")
 
 # What the documentation says about perplexity/sonar, as the entry the first
 # registration starts from (see `registry.qualify`). Not a model in the table:
@@ -78,6 +83,18 @@ DOCUMENTED = ModelCaps(
            "documented for Sonar. tokens_per_query is OpenAI's figure, a "
            "placeholder for the cost estimate only."),
 )
+
+
+def _same_page(url: str | None) -> str | None:
+    """A URL reduced to what decides whether two links name the same page.
+
+    Case, a trailing slash and a fragment do not. MEASURED 2026-12-30: the
+    answer linked `hubspot.com/pricing/sales` to the result
+    `hubspot.com/PRICING/sales`.
+    """
+    if not url:
+        return None
+    return url.split("#", 1)[0].rstrip("/").lower()
 
 
 def api_model(model: str) -> str:
@@ -138,7 +155,7 @@ class Perplexity(OpenAI):
         results = self._results(output)
         answer = parsed.answer_text or ""
         citations = self._marker_citations(answer, results, output)
-        cited = {c["url"] for c in citations}
+        cited = {c["url"] for c in citations if c["type"] != "link_not_retrieved"}
         sources = [{"url": r.get("url"), "title": r.get("title"),
                     "retrieved": True, "cited": r.get("url") in cited,
                     "is_redirect": False, "tool_use_id": r.get("id"),
@@ -196,4 +213,19 @@ class Perplexity(OpenAI):
                          "start": m.start(), "end": m.end(), "quote": m.group(0),
                          "url": result.get("url"), "title": result.get("title"),
                          "is_redirect": False})
-        return rows
+        # A link to a page the search returned is a citation (`link`). A link to
+        # any other page is kept too, as `link_not_retrieved`: the model
+        # attributing a claim to a page it did not read is worth seeing.
+        # MEASURED 2026-12-30: 2 of 5 links were that kind.
+        by_url = {_same_page(r.get("url")): r for r in results.values()
+                  if r.get("url")}
+        for m in LINK.finditer(answer):
+            result = by_url.get(_same_page(m.group(2)))
+            rows.append({"unit": unit,
+                         "type": "link" if result else "link_not_retrieved",
+                         "offset_unit": "char",
+                         "start": m.start(), "end": m.end(), "quote": m.group(1),
+                         "url": result.get("url") if result else m.group(2),
+                         "title": result.get("title") if result else None,
+                         "is_redirect": False})
+        return sorted(rows, key=lambda r: r["start"])

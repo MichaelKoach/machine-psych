@@ -1,0 +1,92 @@
+{
+ "_why": "Search permitted, not used: a message item only.",
+ "_collected": "2026-12-30",
+ "_request": {
+  "model": "perplexity/sonar",
+  "max_output_tokens": 8192,
+  "input": [
+   {
+    "role": "user",
+    "content": "In two sentences, what is a CRM?"
+   }
+  ],
+  "tools": [
+   {
+    "type": "web_search"
+   }
+  ]
+ },
+ "_http_status": 200,
+ "response": {
+  "background": false,
+  "completed_at": 1798659317,
+  "created_at": 1798659317,
+  "error": null,
+  "frequency_penalty": 0,
+  "id": "resp_7baaa024-aa42-46af-bda4-6dedd5097b07",
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": 8192,
+  "max_tool_calls": null,
+  "metadata": {},
+  "model": "perplexity/sonar",
+  "object": "response",
+  "output": [
+   {
+    "content": [
+     {
+      "annotations": [],
+      "text": "A CRM (customer relationship management) system helps a business keep track of its interactions with customers and potential customers. It can organize contact details, sales, and service history in one place.",
+      "type": "output_text"
+     }
+    ],
+    "id": "msg_2f3ed675-0604-4a32-a8c0-b43839e45897",
+    "role": "assistant",
+    "status": "completed",
+    "type": "message"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "reasoning": null,
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "store": true,
+  "temperature": 1,
+  "text": {
+   "format": {
+    "type": "text"
+   }
+  },
+  "tool_choice": "auto",
+  "tools": [
+   {
+    "type": "web_search"
+   }
+  ],
+  "top_logprobs": 0,
+  "top_p": 1,
+  "truncation": "",
+  "usage": {
+   "cost": {
+    "currency": "USD",
+    "input_cost": 0.00012,
+    "output_cost": 0.0001,
+    "total_cost": 0.00022
+   },
+   "input_tokens": 468,
+   "input_tokens_details": {
+    "cached_tokens": 0
+   },
+   "output_tokens": 41,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 509
+  },
+  "user": null
+ }
+}
