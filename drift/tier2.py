@@ -80,7 +80,9 @@ def _message(response: dict, limit: int = 600) -> str:
     boundary with an ellipsis so a reader can tell that something was dropped.
     A silent cut is indistinguishable from a message that simply ended.
     """
-    text = str((response.get("error") or {}).get("message") or "").strip()
+    err = response.get("error") if isinstance(response, dict) else None
+    # xAI sends `{"error": "message"}`; the others nest it in an object.
+    text = str(err if isinstance(err, str) else (err or {}).get("message") or "").strip()
     if len(text) <= limit:
         return text
     return text[:limit].rsplit(" ", 1)[0] + " […]"
@@ -133,7 +135,8 @@ def _values_in_error(body: dict) -> list[str]:
     ways and a strict parser would silently find nothing.
     """
     import re
-    message = str((body.get("error") or {}).get("message") or body)
+    err = body.get("error") if isinstance(body, dict) else None
+    message = str(err if isinstance(err, str) else (err or {}).get("message") or body)
     found = re.findall(r"'([a-z_][a-z0-9_]*)'", message)
     found += re.findall(r'"([a-z_][a-z0-9_]*)"', message)
 
@@ -286,7 +289,7 @@ def _body_with(provider: str, model: str, parameter: str, value):
     if provider == "anthropic":
         body = {"model": model, "max_tokens": 64,
                 "messages": [{"role": "user", "content": "hi"}]}
-    elif provider == "openai":
+    elif provider in ("openai", "xai"):     # xAI copies OpenAI's Responses API
         body = {"model": model, "max_output_tokens": 64, "store": False, "input": "hi"}
     else:
         body = {"model": model, "store": False, "input": "hi",

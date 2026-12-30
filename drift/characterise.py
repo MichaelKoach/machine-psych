@@ -71,11 +71,14 @@ def characterise(model: str, dispatch=None) -> dict:
         time.sleep(0.5 if dispatch is _dispatch else 0)
         return status, response
 
+    # xAI copies OpenAI's Responses API, so its probe bodies are OpenAI's.
+    shape = "openai" if provider == "xai" else provider
+
     def base(prompt=PROBE, **extra):
-        if provider == "anthropic":
+        if shape == "anthropic":
             b = {"model": short, "max_tokens": 2048,
                  "messages": [{"role": "user", "content": prompt}]}
-        elif provider == "openai":
+        elif shape == "openai":
             b = {"model": short, "max_output_tokens": 2048, "store": False,
                  "input": prompt}
         else:
@@ -86,9 +89,9 @@ def characterise(model: str, dispatch=None) -> dict:
 
     # ── 1. can reasoning be turned off ───────────────────────────────────────
     print("  [1/5] reasoning off …", flush=True)
-    if provider == "anthropic":
+    if shape == "anthropic":
         body = base(thinking={"type": "disabled"})
-    elif provider == "openai":
+    elif shape == "openai":
         body = base(reasoning={"effort": "none"})
     else:
         body = base()
@@ -125,7 +128,7 @@ def characterise(model: str, dispatch=None) -> dict:
     print("  [3/5] grounded …", flush=True)
     tools = {"anthropic": [{"type": "web_search_20250305", "name": "web_search"}],
              "openai": [{"type": "web_search"}],
-             "gemini": [{"type": "google_search"}]}[provider]
+             "gemini": [{"type": "google_search"}]}[shape]
     status, response = send(base(tools=tools, prompt=NEEDS_SEARCH))
     if status != 200:
         notes.append(f"grounded probe UNMEASURED — HTTP {status}")
@@ -146,10 +149,10 @@ def characterise(model: str, dispatch=None) -> dict:
 
     # ── 4. is the token budget combined with thinking ────────────────────────
     print("  [4/5] token budget …", flush=True)
-    if provider == "anthropic":
+    if shape == "anthropic":
         body = {"model": short, "max_tokens": 200,
                 "messages": [{"role": "user", "content": LONG}]}
-    elif provider == "openai":
+    elif shape == "openai":
         body = {"model": short, "max_output_tokens": 200, "store": False,
                 "input": LONG}
     else:
@@ -157,7 +160,7 @@ def characterise(model: str, dispatch=None) -> dict:
                 "generation_config": {"max_output_tokens": 200}}
     status, response = send(body)
     if status == 200:
-        found.update(_read_budget(response, provider))
+        found.update(_read_budget(response, shape))
     else:
         notes.append(f"budget probe UNMEASURED — HTTP {status}")
 

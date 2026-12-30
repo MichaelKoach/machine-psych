@@ -591,12 +591,13 @@ print("harness", mp.require_commit(HARNESS_COMMIT)[:12])   # stops if the LOADED
 
 # Secret names and the output path are per-person. These are the ones in use;
 # substitute whatever the Colab secrets panel actually holds.
-# Or set ANTHROPIC_API_KEY / OPENAI_API_KEY / GEMINI_API_KEY in the environment
-# and skip these three lines entirely — useful for a script left running for
-# days, where a pasted key is a key that gets committed.
+# Or set ANTHROPIC_API_KEY / OPENAI_API_KEY / GEMINI_API_KEY / XAI_API_KEY in
+# the environment and skip these lines entirely — useful for a script left
+# running for days, where a pasted key is a key that gets committed.
 paths.set_api_key("anthropic", userdata.get('Claude_AI_Research_API_Key'))
 paths.set_api_key("openai",    userdata.get('ChatGPT_AI_Research_API_Key'))
 paths.set_api_key("gemini",    userdata.get('Gemini-AI-Research-API-Key'))
+paths.set_api_key("xai",       userdata.get('Grok_AI_Research_API_Key'))
 
 # Anywhere on Drive. Records are written here as they arrive, so this must
 # survive a runtime reset — a path under /content does not.

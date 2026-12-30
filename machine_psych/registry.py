@@ -46,6 +46,7 @@ _MEASURABLE = ("reasoning_off", "reasoning_levels", "sampling_meaningful",
 
 # The parameter whose accepted values ARE the model's reasoning levels.
 _LEVEL_PARAMETER = {"openai": "reasoning.effort",
+                    "xai": "reasoning.effort",
                     "anthropic": "output_config.effort",
                     "gemini": "generation_config.thinking_level"}
 
@@ -165,11 +166,20 @@ def qualify(model: str, dispatch=None) -> tuple[ModelCaps, dict]:
         raise ValueError(f"{model!r} is not 'provider/model'")
     provider = model.split("/", 1)[0]
     sibling = _closest(model)
-    if sibling is None:
-        raise RuntimeError(
-            f"{model!r} cannot be registered automatically: the harness has no "
-            f"models for provider {provider!r} to borrow unmeasured fields from. "
-            f"A new provider needs an adapter and a first entry by hand.")
+    if sibling is not None:
+        base, source = CAPABILITIES[sibling], sibling
+    else:
+        # A provider's first model: no sibling to borrow from, so the adapter's
+        # entry written from the documentation stands in, labelled as such.
+        from .providers import PROVIDERS
+        adapter = PROVIDERS.get(provider)
+        base = getattr(adapter, "DOCUMENTED", None)
+        source = f"{provider}-documented"
+        if base is None:
+            raise RuntimeError(
+                f"{model!r} cannot be registered automatically: the harness has "
+                f"no models for provider {provider!r} to borrow unmeasured fields "
+                f"from, and no adapter entry written from its documentation.")
 
     result = _characterise()(model, dispatch=dispatch)
     statuses = result.get("statuses") or []
@@ -181,9 +191,8 @@ def qualify(model: str, dispatch=None) -> tuple[ModelCaps, dict]:
 
     measured = {k: v for k, v in result["measured"].items()
                 if not k.startswith("_")}
-    base = CAPABILITIES[sibling]
     values = {f.name: getattr(base, f.name) for f in dataclasses.fields(ModelCaps)}
-    evidence = {f: f"inherited:{sibling}" for f in values
+    evidence = {f: f"inherited:{source}" for f in values
                 if f not in ("evidence", "measured_on", "notes")}
 
     took: list[str] = []
@@ -221,11 +230,11 @@ def qualify(model: str, dispatch=None) -> tuple[ModelCaps, dict]:
     values["notes"] = (
         f"AUTO-REGISTERED {today}. Measured on this model: "
         f"{', '.join(took) or 'nothing beyond a successful call'}. Every other "
-        f"field is inherited from {sibling}. Probe notes: "
+        f"field is inherited from {source}. Probe notes: "
         + " ".join(result["notes"]))
     caps = ModelCaps(**values)
     record = {"registered_at": datetime.now(timezone.utc).isoformat(),
-              "inherited_from": sibling, "measured": took,
+              "inherited_from": source, "measured": took,
               "probe_notes": result["notes"], "harness": paths.provenance()}
     return caps, record
 

@@ -9,11 +9,13 @@ from .anthropic import Anthropic
 from .base import ParsedResponse, Provider, get_provider
 from .gemini import Gemini
 from .openai import OpenAI
+from .xai import XAI
 
 PROVIDERS: dict[str, type[Provider]] = {
     "anthropic": Anthropic,
     "openai": OpenAI,
     "gemini": Gemini,
+    "xai": XAI,
 }
 
 # `get_provider` looks the name up here.
@@ -23,6 +25,7 @@ _bind_registry(PROVIDERS)
 
 __all__ = [
     "PROVIDERS",
+    "XAI",
     "Anthropic",
     "Gemini",
     "OpenAI",
