@@ -1,0 +1,384 @@
+{
+ "_why": "GPT 6.2 Sol on Perplexity's search: two search_results items (30 results, one id space) and an answer that cites with markdown links to result URLs, not [n] markers.",
+ "_collected": "2026-12-30",
+ "_request": {
+  "model": "openai/gpt-6.2-sol",
+  "max_output_tokens": 16384,
+  "input": [
+   {
+    "role": "user",
+    "content": "What are the best CRM tools for a 20-person marketing agency right now?"
+   }
+  ],
+  "tools": [
+   {
+    "type": "web_search"
+   }
+  ]
+ },
+ "_http_status": 200,
+ "response": {
+  "background": false,
+  "completed_at": 1798659311,
+  "created_at": 1798659311,
+  "error": null,
+  "frequency_penalty": 0,
+  "id": "resp_e5de5843-1f29-4330-9bdd-59b9bd06fc22",
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": 16384,
+  "max_tool_calls": null,
+  "metadata": {},
+  "model": "openai/gpt-6.2-sol",
+  "object": "response",
+  "output": [
+   {
+    "queries": [
+     "HubSpot Sales Hub pricing Starter Professional 2026 official",
+     "Pipedrive pricing Lite Growth Premium official December 2026",
+     "Zoho CRM pricing Standard Professional official USD 2026"
+    ],
+    "results": [
+     {
+      "id": 1,
+      "last_updated": "2026-12-05",
+      "snippet": "# Sales Hub\n## Professional\nComprehensive sales software to automate and scale your sales processes\nStarts at\n$90/mo/seat\n$100/mo/seat\nBilling period\nPay Monthly\nCommit annually\nPay Annually\nBest Value\nBuy now\nLoading\nTalk to Sales\n3,000 HubSpot Credits\nSee Details\n*Cost shown does not include the required, one-time Professional Onboarding for a fee of $1,500.\nLearn more",
+      "source": "web",
+      "title": "Sales Software Pricing | HubSpot",
+      "url": "https://www.hubspot.com/PRICING/sales"
+     },
+     {
+      "date": "2026-12-01",
+      "id": 2,
+      "last_updated": "2026-12-02",
+      "snippet": "### Sales Hub Pricing\n|Feature|**Sales Hub Starter** Starts at $20/month per Core Seat Get a demo of Starter|**Sales Hub Professional** Starts at $100/month per Sales Seat Get a demo of Sales Hub Professional|**Sales Hub Enterprise** Starts at $150/month per Sales Seat (billed annually) Get a demo of Sales Hub Enterprise|\n|--|--|--|--|\n|Included seats|1 Core Seat|1 Sales Seat|1 Sales Seat|\n|Additional seats|$20/month per Core Seat|$100/month per Sales Seat$50/month per Core Seat|$150/month per Sales Seat$75/month per Core Seat|\n|Included HubSpot Credits|500 credits per month|3,000 credits per month|5,000 credits per month|\n|Required onboarding(Fee is an additional cost)|—|$1,500 one-time required onboarding|$3,500 one-time required onboarding|\n|Included 1-to-1 technical support|Email and in-app chat|Email, in-app chat, and phone|Email, in-app chat, and phone|\n|Other included products|Smart CRM StarterFree tools, with HubSpot branding removed|Smart CRM ProfessionalFree tools, with HubSpot branding removed|Smart CRM EnterpriseFree tools, with HubSpot branding removed|",
+      "source": "web",
+      "title": "HubSpot Products & Services Catalog | Product Features",
+      "url": "https://legal.hubspot.com/hubspot-product-and-services-catalog/products"
+     },
+     {
+      "date": "2026-12-01",
+      "id": 3,
+      "last_updated": "2026-12-08",
+      "snippet": "|Feature|STARTER|PROFESSIONAL|ENTERPRISE|\n|--|--|--|--|\n|**Core Seat** Grants core access to all purchased products, built-in AI with Breeze Assistant, enriched data, and Smart CRM.|Access the features available in Starter subscriptions$20/month per seat|Access the features available in Professional subscriptions*$50/month per seat|Access the features available in Enterprise subscriptions*$75/month per seat|\n|**Sales Seat** Grants complete access to Sales Hub Professional or Enterprise, including advanced features built for sellers. Sales Seat functionality also includes Core Seat access.|Not available|Full Sales Hub Professional functionality$100/month per seat|Full Sales Hub Enterprise functionality$150/month per seat|\n|**Service Seat** Grants complete access to Service Hub Professional or Enterprise, including advanced features built for service teams. Service Seat functionality also includes Core Seat access.|Not available|Full Service Hub Professional functionality$100/month per seat|Full Service Hub Enterprise functionality$150/month per seat|\n|**Revenue Seat** Grants complete access to Revenue Hub Professional or Enterprise, including advanced CPQ tools. Revenue Seat functionality also includes Core Seat access.|Not available|Full Revenue Hub Professional functionality$95/month per seat|Full Revenue Hub Enterprise functionality$140/month per seat|\n|**View-Only Seat** Allows a user to view the subscription services without making any changes to their account.|Available at no additional cost|Available at no additional cost|Available at no additional cost|\n|**Partner Seats** Allows a user to view the subscription services without making any changes to their account. You agree to grant or confirm a Partner Seat exclusively for HubSpot Solutions Partners you’re actively working with and who need this access to perform services in your subscription services; HubSpot will confirm, deny, or remove Partner Seats in our sole, reasonable discretion.|Available at no additional cost|Available at no additional cost|Available at no additional cost|\n|**Sales Seat** Grants complete access to Sales Hub Professional or Enterprise, including advanced features built for sellers.",
+      "source": "web",
+      "title": "HubSpot Products & Services Catalog | Pricing Overview",
+      "url": "https://legal.hubspot.com/hubspot-product-and-services-catalog"
+     },
+     {
+      "id": 4,
+      "last_updated": "2026-12-18",
+      "snippet": "Zoho CRM Pricing & Editions | Forever Free for 3 Users\n# Close more. Pay less.\n...\n## Zoho CRM\n...\nStandard\nSmall team, getting started- Email integration & mass emailsSend emails via Gmail, Outlook, Zoho Mail, and other popular email services, directly from Zoho CRM.\n...\nProfessional\nGrowing team, needs automation- AI agents Build and deploy AI agents that execute tasks on your behalf for any business use case.\n...\n## Zoho One\n...\nAll Employee PricingMust purchase license for ALL employees*~~₹1800~~~~US$37~~/employee/monthFirst year only\nFlexible User PricingPurchase license for any no. of users~~US$90~~/user/month\n...\n## Zoho CRM Plus\nZoho CRM Plus brings everything your sales, marketing, customer service, and every customer-facing team needs onto one platform.One platform for every customer-facing team.\nStarter\nFeatures ListFeatures List\nKey Features- CRM A single record for leads, deals, contacts, and accounts.\n...\nEverything in Starter Edition +- Marketing automationMultistep customer journeys, behavioral triggers, and lead scoring at scale.\n...\nZoho CRM is a pay-as-you-go service (monthly or yearly), so you can make changes to your plan whenever you need to.",
+      "source": "web",
+      "title": "Zoho CRM Pricing & Editions | Forever Free for 3 Users",
+      "url": "https://www.zoho.com/en-us/crm/zohocrm-pricing.html"
+     },
+     {
+      "date": "2020-11-04",
+      "id": 5,
+      "last_updated": "2026-12-23",
+      "snippet": "How does pricing work in Pipedrive?\n- Knowledge Base | Pipedrive\n...\n## How does pricing work in Pipedrive?\nJT\nJenny Takahara\nLast updated: December 23, 2026\n...\nPipedrive offers four pricing plans to fit teams of any size: **Lite**, **Growth**, **Premium** and **Ultimate**.\n...\n|Billing cycle|Description|\n|--|--|\n|Monthly|You’ll pay on the same day each month|\n|Annual|You’ll pay upfront for the entire year and receive a discount|\n...\nAdd-ons are billed according to the billing cycle of your selected plan.\n**Note:** Only Premium and Ultimate plans include some add-ons at no additional cost.\n|Add-on|Lite|Growth|Premium|Ultimate|\n|--|--|--|--|--|\n|LeadBooster|Add-on|Add-on|Included|Included|\n|Projects|Add-on|Add-on|Included|Included|\n|Smart Docs|Add-on|Add-on|Included|Included|\n|Campaigns|Add-on|Add-on|Add-on|Add-on|\n|Web Visitors|Add-on|Add-on|Add-on|Add-on|\n...\n|Top-up type|Top-up quantity|Maximum|Available from|\n|--|--|--|--|\n|**API tokens** (max. 100 million per company)|+250,000|10|Lite plan|\n|**Leads + Deals** (max. 300,000 per company)|+25,000|10|Lite plan|\n|**Custom fields**|+50|5|Growth plan|\n|**Reports**|+50|10|Growth plan|\n|**Automations**|+50|10|Growth plan|\n|**Data enrichment** credits|+100|10,000|Premium plan|\n|**Prospector** credits|+10|1000|Premium plan|\n|**Teams**|+10|10|Premium plan|\n|**Custom visibility groups**|+10|10|Premium plan|\n|**Custom permission sets**|+10|10|Premium plan|\n...\n## What affects your total subscription cost\nYour total cost depends on a few key factors:\n- **Selected plan** – Each plan (Lite, Growth, Premium, Ultimate) has its own base price per seat\n- **Billing cycle** – You can choose between annual or monthly billing\n- **Number of seats** – You’re charged per seat, whether it’s assigned to a user or not.\n...\n*4 seats × Growth annual plan price + LeadBooster add-on price*",
+      "source": "web",
+      "title": "How does pricing work in Pipedrive? - Knowledge Base | Pipedrive",
+      "url": "https://support.pipedrive.com/en/article/how-does-pricing-work-in-pipedrive"
+     },
+     {
+      "date": "2026-12-29",
+      "id": 6,
+      "last_updated": "2026-12-30",
+      "snippet": "Pipedrive Pricing (2026): Plans and Add-ons | Opusite Blog\n...\nPipedrive pricing checked December 25, 2026: $14 to $79 a seat billed yearly, $24 to $99 monthly, add-on costs, and when Premium costs less than Growth.\n...\nPipedrive costs **$14, $39, $59 or $79 a seat a month** for Lite, Growth, Premium and Ultimate when you pay for a year, according to Pipedrive's US pricing page on December 25, 2026.\n...\n- **Growth, $39:** adds email sync with tracking, automations, email sequences and forecasts.\n...\n|Plan|Paid yearly|Paid monthly|Year, paid yearly|Year, paid monthly|\n|--|--|--|--|--|\n|Lite|$14|$24|$168|$288|\n|Growth|$39|$49|$468|$588|\n|Premium|$59|$79|$708|$948|\n|Ultimate|$79|$99|$948|$1,188|\n...\nOur guides to HubSpot CRM pricing and Zoho CRM pricing cover two other CRMs, and our CRM with project management guide compares tools that do both jobs.\n...\nOn December 25, 2026, Pipedrive's US pricing page lists Lite at $14, Growth at $39, Premium at $59 and Ultimate at $79 per seat per month, billed annually.",
+      "source": "web",
+      "title": "Pipedrive Pricing (2026): Plans and Add-ons",
+      "url": "https://www.opusite.com/blog/pipedrive-pricing"
+     },
+     {
+      "date": "2026-12-27",
+      "id": 7,
+      "last_updated": "2026-12-28",
+      "snippet": "# Pipedrive pricing\n...\nPrices on this page are taken from the official pricing page and were last verified on 27 Dec 2026 (first captured 11 Nov 2026).\n...\n|Plan|List / mo|Annual / mo|Seats|Price scale|\n|--|--|--|--|--|\n|**Lite** 14-day trial, no credit card. Annual billed as one payment of 168 USD per seat/year. VAT exclusive. Some AI features are on every plan; AI email creation and AI notifications require Premium or Ultimate (support article, updated 2 Sep 2026).Seen on www.pipedrive.com/en/pricing, checked 27 Dec 2026 (capture)|$24.00|$14.00|Per seat| |\n|**Growth** Annual billed as one payment of 468 USD per seat/year. Adds product and subscription tracking, forecasts, and a meeting scheduler.Seen on www.pipedrive.com/en/pricing, checked 27 Dec 2026 (capture)|$49.00|$39.00|Per seat| |\n|**Premium** Annual billed as one payment of 708 USD per seat/year. Adds custom lead scoring, company enrichment, and the Premium-only AI email tools.Seen on www.pipedrive.com/en/pricing, checked 27 Dec 2026 (capture)|$79.00|$59.00|Per seat| |\n|**Ultimate** Annual billed as one payment of 948 USD per seat/year.Seen on www.pipedrive.com/en/pricing, checked 27 Dec 2026 (capture)|$99.00|$79.00|Per seat| |\n...\n|**Lite** 14-day trial, no credit card.\nAnnual billed as one payment of 168 USD per seat/year.\nVAT exclusive.\n|**Growth** Annual billed as one payment of 468 USD per seat/year.\n|**Premium** Annual billed as one payment of 708 USD per seat/year.\n...\n- AI CRM for small businesses compared: HubSpot, Pipedrive, Zoho, Attio, Twenty and Close pricing",
+      "source": "web",
+      "title": "Pipedrive pricing (verified 2026-12-27) — AI Stack Tracker",
+      "url": "https://aistacktracker.com/tools/pipedrive/"
+     },
+     {
+      "date": "2026-12-26",
+      "id": 8,
+      "last_updated": "2026-12-27",
+      "snippet": "The answer below comes from the official Pipedrive pricing page (pipedrive.com/en/pricing), read on **26 December 2026**.\n...\n**No free plan.** The official pricing page, read on **26 December 2026**, lists four paid plans — Lite, Growth, Premium, and Ultimate — and offers a **free 14-day trial**.\n...\nAfter the trial, the lowest paid plan is **Lite**, at **US$14 per seat per month, billed annually**.\n...\n|Plan|Price shown|Billing line|\n|--|--|--|\n|Lite|US$14|One payment of US$168 per seat/year; per seat per month, billed annually|\n|Growth|US$39|One payment of US$468 per seat/year; per seat per month, billed annually|\n|Premium|US$59|One payment of US$708 per seat/year; per seat per month, billed annually|\n|Ultimate|US$79|One payment of US$948 per seat/year; per seat per month, billed annually|\n...\nTwo CRM records in the directory do list a free plan: HubSpot (Free CRM, 2 users, record last verified 2 December 2026) and Zoho CRM (Free Edition, 3 users, record last verified 29 November 2026).",
+      "source": "web",
+      "title": "Pipedrive free plan: none, 14-day free trial · FreeAITier",
+      "url": "https://freeaitier.com/guides/pipedrive-free-plan-limits/"
+     },
+     {
+      "date": "2026-12-25",
+      "id": 9,
+      "last_updated": "2026-12-30",
+      "snippet": "Pipedrive pricing 2026: plans, add-ons and a 10-rep bill\nComparisons\n...\nPipedrive sells four plans, priced per user and billed yearly or monthly.\nBilled annually, they cost $14, $39, $59 and $79 a month per user: Lite, Growth, Premium and Ultimate.^1^ A 10-rep team pays $1,680 to $9,480 a year on the plan alone.\n...\n|Plan|Was|Per user a month, billed annually|Per user a year|10 reps a year|What Pipedrive adds at this step|\n|--|--|--|--|--|--|\n|Lite|Essential|$14|$168|$1,680|Deal card customization, enforced two-factor sign-in, web-to-mobile calls, 2,500 leads and deals per user|\n|Growth|Advanced|$39|$468|$4,680|Forecast view and reports, sequences, contacts timeline, 5,000 leads and deals per user|\n|Premium|Professional and Power|$59|$708|$7,080|LeadBooster and Smart Docs included, custom deal scoring, team inbox, 15,000 leads and deals per company|\n|Ultimate|Enterprise|$79|$948|$9,480|LeadBooster and Smart Docs included. Custom fields, reports and teams are capped at 500, 500 and 25, all unlimited on Enterprise|\n...\nTray Free has a $100 starter credit and no time limit.",
+      "source": "web",
+      "title": "Pipedrive pricing in 2026: every plan and what it costs",
+      "url": "https://tray.ai/blog/pipedrive-pricing/"
+     },
+     {
+      "id": 10,
+      "last_updated": "2026-12-29",
+      "snippet": "|Plan|List / mo|Annual / mo|Users|Price scale|\n|--|--|--|--|--|\n|**Free** Forever free, no credit card. Essentials such as contacts, workflows, reports, APIs and mobile apps. No contract. Zia AI agents are not listed on Free.Seen on www.zoho.com/crm/zohocrm-pricing.html, checked 29 Dec 2026 (capture)|$0.00|—|Up to 3 users| |\n|**Standard** Email integration, built-in calling, multiple pipelines, forecasting, data enrichment, custom modules, HIPAA. Local taxes may apply.Seen on www.zoho.com/crm/zohocrm-pricing.html, checked 29 Dec 2026 (capture)|$20.00|$14.00|Per user| |\n|**Professional** AI agents and predictive intelligence start on this edition, plus inventory, CPQ, portals and journeys.Seen on www.zoho.com/crm/zohocrm-pricing.html, checked 29 Dec 2026 (capture)|$35.00|$23.00|Per user| |\n|**Enterprise** Extended AI capabilities, sandbox, field-level encryption, approval processes, account-based marketing.Seen on www.zoho.com/crm/zohocrm-pricing.html, checked 29 Dec 2026 (capture)|$50.00|$40.00|Per user| |\n...\n|**Standard** Email integration, built-in calling, multiple pipelines, forecasting, data enrichment, custom modules, HIPAA.\n...\nUSD per user per month from zoho.com/crm/zohocrm-pricing.html, checked 2026-11-11.\nList = Monthly; Annual = Annually.\n...\n- AI CRM for small businesses compared: HubSpot, Pipedrive, Zoho, Attio, Twenty and Close pricing",
+      "source": "web",
+      "title": "Zoho CRM pricing (verified 2026-12-29) — AI Stack Tracker",
+      "url": "https://aistacktracker.com/tools/zoho-crm/"
+     },
+     {
+      "id": 11,
+      "last_updated": "2026-11-23",
+      "snippet": "# Compare Zoho CRM Editions\n| Features | Free | Standard | Professional | Most Popular Enterprise | Ultimate |\n| --- | --- | --- | --- | --- | --- |\n| Pricing (Local taxes will be charged in addition to the prices mentioned.)\n| Features | Free | Standard | Professional | Most Popular Enterprise | Ultimate |\n| --- | --- | --- | --- | --- | --- |\n| Pricing (Local taxes will be charged in addition to the prices mentioned.) |  |  |  |  |  |\n| Billed Annually | Free for 3 users | $14/user/month | $23/user/month | $40/user/month | $52/user/month |\n| Billed Monthly | Free for 3 users | $20/user | $35/user | $50/user | $65/user |\n| Sales Force Automation |  |  |  |  |  |\n| Leads | circle | circle | circle | circle | circle |\n| Contacts | circle | circle | circle | circle | circle |\n| Accounts | circle | circle | circle | circle | circle |\n| Deals | circle | circle | circle | circle | circle |\n| Tasks, events, call log, and notes | circle | circle | circle | circle | circle |\n| CRM views | circle | circle | circle | circle | circle |\n| Sales forecasting |  | circle | circle | circle | circle |\n| BCC dropbox for email |  | circle | circle | circle | circle |\n| Email insights |  | circle | circle | circle | circle |\n| Macros |  |  | circle | circle | circle |\n| Multiple currencies |  | circle | circle | circle | circle |\n| Contextual custom related lists |  |  |  | circle | circle |\n| SalesSignals |  |  | circle | circle | circle |\n| Custom signals |  |  |  | circle | circle |\n| Advanced filters | circle | circle | circle | circle | circle |\n| Scoring rules |  | 10 fields/module | 20 fields/module | 30 fields/module | 50 fields/module |\n| Assignment rules |  |  | circle | circle | circle |\n| Reminders |  | circle | circle | circle | circle |\n| Email parser |  |  |  | circle | circle |\n...\nwww.zoho.com/crm 1\n...\n| Features | Free | Standard | Professional | Most Popular Enterprise | Ultimate |\n...\n| Features | Free | Standard | Professional | Most Popular Enterprise | Ultimate |\n| --- | --- | --- | --- | --- | --- |\n| Reviews | circle | circle | circle | circle | circle |\n| File Storage |  |  |  |  |  |\n| Free storage/org | 1 GB | 1 GB | 1 GB | 1 GB | 5 GB |\n| Free storage/user license |  | 512 MB | 512 MB | 1 GB | 1 GB |\n| Additional file storage |  | $4.60/month/5GB | $4.60/month/5GB | $4.60/month/5GB | $4.60/month/5GB |\n| Data Administration |  |  |  |  |  |\n| 1-200 user |  |  |  |  |  |\n| Data storage (all modules) | 5,000 records (10 MB) | 100,000 records (200 MB) | 10 GB (5M records approx) | 10 GB (5M records approx) | 10 GB (5M records approx) |\n| Additional Storage per user license |  |  | 20 MB | 50 MB | 100 MB |\n| Additional data storage (Price mentioned is per month. Purchase available offline.) |  |  | $4/100 MB | $4/100 MB | $4/100 MB |\n| Above 200 users |  |  |  |  |  |\n| Data storage (all modules) | 5,000 records (10 MB) | 100,000 records (200 MB) | 10 GB (5M records approx) | 15 GB (7.5M records approx) | 30 GB (15M records approx) |\n| Additional Storage per user license |  |  | 20 MB | 50 MB | 100 MB |\n| Additional data storage (Price mentioned is per month. Purchase available offline.) |  |  | $2/100 MB | $2/100 MB | $2/100 MB |\n| Import data (records/batch) | 1000 records | 10,000 records | 20,000 records | 30,000 records | 50,000 records |\n| Export module data | circle | circle | circle | circle | circle |\n| Free Data backup |  | 2 backups/month | 2 backups/month | 2 backups/month | 4 backups/month |\n| Additional data backup | $12/request | $12/request | $12/request | $12/request | $12/request |\n| De-duplicate data |  |  | circle | circle | circle |\n| Import history | circle | circle | circle | circle | circle |\n| Security Administration |  |  |  |  |  |\n| Profiles | circle | circle | circle | circle | circle |\n| Organizational hierarchy (Roles) | circle | circle | circle | circle | circle |\n| Reporting Hierarchy |  |  |  | circle | circle |\n| Field-level security |  |  | circle | circle | circle |\n...\n| Features | Free | Standard | Professional | Most Popular Enterprise | Ultimate |\n| --- | --- | --- | --- | --- | --- |\n| Support |  |  |  |  |  |\n| Basic | circle | circle | circle | circle | circle |\n| Classic |  | circle | circle | circle | circle |\n| Premium |  | $ | $ | $ | $ |\n| Enterprise |  | $ | $ | $ | $ |",
+      "source": "web",
+      "title": "Compare Zoho CRM Editions",
+      "url": "https://www.zoho.com/sites/zweb/images/crm/zohocrm-edition-comparison-usd.pdf"
+     },
+     {
+      "date": "2026-12-30",
+      "id": 12,
+      "last_updated": "2026-12-30",
+      "snippet": "Pipedrive pricing: from $14/user/month (Dec 2026)\n...\n|Plan or add-on|Price|\n|--|--|\n|Litelead, calendar and pipeline management|billed annually $14[11] per user / month|\n|Growthadds full email sync, automations and email sequences|billed annually $39[11] per user / month|\n|Premiumadds lead generation and lead routing|billed annually $59[11] per user / month|\n|Ultimateadds account security rules, data enrichment, a sandbox account and extended phone support|billed annually $79[11] per user / month|\n|LeadBoosterAdd-on to Lite, Growth, per company|$32.50[12] per company / month|\n|Web VisitorsAdd-on to all plans|$41[13] per month|\n...\nPrices checked 30 Dec 2026\n...\n### Lite\n...\n|Price|Where|Billing|Type|Channel|Source|\n|--|--|--|--|--|--|\n|$14 per user / monthpaid as $168 per user per year|United States|billed annually|List price|Vendor's own site|source [11]|\n|€14 per user / monthexcludes VAT; paid as €168 per user per year|European Union|billed annually|Local-currency price|Vendor's own site|source [1]|\n...\n### Growth\n...\n|Price|Where|Billing|Type|Channel|Source|\n|--|--|--|--|--|--|\n|$59 per user / monthpaid as $708 per user per year|United States|billed annually|List price|Vendor's own site|source [11]|\n|€59 per user / monthexcludes VAT; paid as €708 per user per year|European Union|billed annually|Local-currency price|Vendor's own site|source [1]|\n...\n## Related products\n- Alternative to Sales Hub verified^[2]^",
+      "source": "web",
+      "title": "Pipedrive pricing: from $14/user/month (Dec 2026)",
+      "url": "https://enterpricey.com/pipedrive/pipedrive/pricing"
+     },
+     {
+      "date": "2026-12-28",
+      "id": 13,
+      "last_updated": "2026-12-30",
+      "snippet": "Pipedrive Pricing December 2026\n# Pipedrive Pricing Overview\n...\nPipedrive offers **4 pricing editions**, starting from **$19** to **$89**.\n...\nLite — $19 / Per User Per Month Growth — $34 / Per User Per Month Premium — $64 / Per User Per Month Ultimate — $89 / Per User Per Month Rated 4.3 / 5\n...\nLite\n$19.00\nPer User Per Month\nThis plan is available at $14/seat/month billed annually or $24/seat/month billed monthly.\n...\nGrowth\n$34.00\nPer User Per Month\nThis plan is available at $39/seat/month billed annually or $49/seat/month billed monthly.\n...\n$64.00\nPer User Per Month\n...\nMany G2 users highlight that Pipedrive is significantly more affordable than competitors like Salesforce and HubSpot while delivering comparable core CRM functionality.\n...\nHubSpot Sales Hub",
+      "source": "web",
+      "title": "Pipedrive Pricing December 2026",
+      "url": "https://www.g2.com/products/pipedrive/pricing"
+     },
+     {
+      "date": "2026-09-09",
+      "id": 14,
+      "last_updated": "2026-12-03",
+      "snippet": "## HubSpot Sales Hub Pricing Overview\n|**Plan**|**Monthly Cost (Annual)**|**Core Seats Included**|**Deal Tags**|**Sales Automation**|**Onboarding Fee**|\n|--|--|--|--|--|--|\n|Free Tools|$0|2 seats|N/A|N/A|None|\n|Sales Hub Starter|$9/seat (annual) or $15/seat (monthly)|Per user|10 deal tags per account that apply to all pipelines|Trigger tasks and email notifications when deals change stage|None|\n|Sales Hub Professional|$90/seat (annual) or $100/seat (monthly)|Per user|10 deal tags per account with rules for specific pipelines|Up to 300 fully customizable workflows|$1,500|\n|Sales Hub Enterprise|$150/seat|Per user|10 deal tags per account with rules for specific pipelines|Up to 1,000 fully customizable workflows|$3,500|",
+      "source": "web",
+      "title": "HubSpot’s Sales Hub pricing guide — essential features for every rep",
+      "url": "https://blog.hubspot.com/sales/hubspot-sales-hub-pricing"
+     },
+     {
+      "date": "2026-11-25",
+      "id": 15,
+      "last_updated": "2026-12-23",
+      "snippet": "By Trent Powell · Updated Dec 22, 2026\n...\nIts four per-seat plans, billed annually, are Lite $14, Growth $39, Premium $59 and Ultimate $79 a month, or $168, $468, $708 and $948 a seat per year.\n...\nThis Pipedrive pricing guide uses official figures checked on December 21, 2026.\n...\n|Plan|Official rate, billed annually|Yearly total per seat|What the official page lists|\n|--|--|--|--|\n|Lite|$14 per seat per month|$168|Leads, deals, contacts, calendar and pipeline tools, AI-powered report creation, 500-plus integrations, and meeting intelligence|\n|Growth|$39 per seat per month|$468|Everything in Lite, plus full email sync and tracking, automations and nurturing sequences, subscription or installment product billing, forecasts, and a meeting scheduler|\n|Premium|$59 per seat per month|$708|Everything in Growth, plus lead generation and routing, custom scoring, company data enrichment, AI email tools, contracts and e-signatures, and deeper permissions and reporting|\n|Ultimate|$79 per seat per month|$948|The complete official suite, including stronger security rules and alerts, a sandbox account, and longer phone-support hours (listed as Monday–Friday, 7:00 a.m. to 11:00 p.m. CET/CEST)|\n...\nRead next: how to choose a CRM and GoHighLevel vs HubSpot.",
+      "source": "web",
+      "title": "Pipedrive Pricing (2026): Plans, Seats, and Fees",
+      "url": "https://howtostartanybusiness.com/money/pipedrive-pricing/"
+     }
+    ],
+    "type": "search_results"
+   },
+   {
+    "queries": [
+     "Productive agency management pricing sales CRM budgeting official 2026",
+     "monday CRM pricing Standard Pro official 2026",
+     "HighLevel official pricing Starter Unlimited agency subaccounts 2026"
+    ],
+    "results": [
+     {
+      "date": "2026-12-27",
+      "id": 16,
+      "last_updated": "2026-12-27",
+      "snippet": "HighLevel Pricing\nStart Your 14 Day Free Trial Today!\n# Learn more about our\n# Enterprise Plan\n- Dedicated Customer Success Manager and Account Manager\n- Custom development opportunities\n- Dedicated slack channel\n- Premium Support included with purchase\n- Increase API Limit by request\n- Dedicated Customer Success\n- Manager and Account Manager\n- Custom development opportunities\n- Dedicated slack channel\n- Premium Support included with purchase\n- Increase API Limit by request\n- Quarterly Business Reviews\n- Enterprise reporting\n- White Label Mobile App included in purchase\n- HIPAA compliance included in purchase\n- Full feature set of HighLevel highest available platform subscription plan\n- Quarterly Business Reviews\n- Enterprise reporting\n- White Label Mobile App included in purchase\n- HIPAA compliance included in purchase\n- Full feature set of HighLevel highest available platform subscription plan\n🎁 Replace your tool stack with one AI platform.\n50% off for 3 months.\nExpires 12/27.\n🎁\n# Start with a FREE 14-day trial on any plan below!\nUnlimited contacts, unlimited Users.\nScale your business without a tax on growth.\nStarter\n## $97 /Month\n## $970 /Year\nFor one business or a few clients\nChat and phone support\nWorkflow Builder\nCampaign Builder\n2 way SMS\n2 way Email\nApp Marketplace for Agency & Sub-accounts\nAll Core Features\nExperience it for 14 Days FREE\nMOST POPULAR\nFounder\n## $497 /Month\n## $2970 /Year\nPerfect for founders, agencies, consultants, and service providers looking to scale\n**Everything in Unlimited, plus:**\nSaaS mode with unlimited reselling\nHighLevel Partner Network *Coming soon*\nReady-made industry solutions\nProject management\nMeeting rooms\nEvents\nExclusive access to features and discounts\nExperience it for 14 Days FREE\nUnlimited\n## $297 /Month\n## $4970 /Year\nFor agencies managing unlimited clients\n**Everything in Starter Plan and...**\nWhite-label desktop app\nBasic API access\nPass-through billing for usage and add-ons\nExperience it for 14 Days FREE\nEnterprise plan\nDesigned for high volume businesses & agencies, our Enterprise plan is custom tailored to each business in order to maximize margins and deliver the best of what HighLevel has to offer.\nFeatures\n## Core features\n- Conversation AI*\n- Voice AI*\n- Content AI\n- Funnel AI\n- Reviews AI*\n- Website & Funnel Builder\n- Domain Management\n- CRM & Pipelines\n- Custom Dashboards & Reporting\n- Email + SMS Marketing*\n- Inbound & outbound calling*\n- Unified Conversations\n- Social Media Management\n- Workflow Automation\n- Forms, Surveys & Quizzes\n- Booking Calendars\n- Ad Manager\n- Online Reputation Management\n- Prospecting tool\n- Payments & Invoicing\n- HighLevel mobile app\n- Courses\n- Communities\n- API Access\n- And more!\n*Usage based charges apply.\nClick here to learn more about general usage pricing or click here to learn more about AI usage pricing.\n## Included Integrations\nHighLevel is built to integrate into the tools you're already using.\nAdd-ons\n## Optional Add-ons\nTailor HighLevel with these optional add-ons.\nEnable only the capabilities you need and expand anytime as your business grows.\nCompetitive additional charges apply for these features, most of which can be resold with your own markup in the Agency Pro plan.\nAI Employee Growth Plan\n$50/month per sub-account\nAI Employee Unlimited Plan\n$97/month per sub-account\nBranded Client Portal App\n$49/month per sub-account\nDedicated email IPs\n$59/month per IP\nDomain purchasing\nMarket leading prices\nHIPAA compliance\n$297/month\nOnline listings management\n$30/month per sub-account\nPremium prospecting tool\n$29/month per sub-account\nPremium support\n$500/month\nSEO (powered by Search Atlas)\n$79/month per sub-account\nWhatsApp integration\n$10/month per sub-account\nWhite label mobile app\n$497/month\nWordPress hosting\nStarts at $10/month per site\nPayments\n## Payment Providers\nWe integrate with all the most popular payment providers.\nPlus, our open payments infrastructure allows for custom payment providers to be added to the platform.\nStripe\nPayPal\nNMI\nAuthorize.net\nSquare\nAdyen\nRazorpay\nAnd many more!\n## Real Testimonials\nWhy I Stopped Building Custom Automations and Switched to HighLevel\nMeet Enoch Leffingwell, a founder who spent months trying to build custom automations, integrations, and workflows, only to discover that HighLevel already had everything built in.\nShould You Use HighLevel?\nHere’s an Honest Take After 4 Years\nIn this video, Jeff Bliss shares his honest experience after using HighLevel for over four years and why he continues to rely on it for tracking, analytics, and smarter marketing decisions.\nHow Martin Scaled Fast Using HighLevel: The All-in-One System Behind His Success\nMeet Martin from Germany, an entrepreneur who transformed chaos into clarity by switching to HighLevel’s all-in-one platform.\nAfter juggling multiple tools that caused confusion and slowed down growth, HighLevel helped him streamline everything into one powerful ecosystem.\n## Frequently asked questions\n#### Is there a long-term contract?\nNo. HighLevel operates on a month-to-month basis.\nThere are no long-term contracts, and you can upgrade, downgrade, or cancel your account at any time directly from your dashboard.\n#### Does HighLevel replace other tools I’m using?\nYes!\nHighLevel is an all-in-one platform designed to replace multiple subscriptions you're probably paying for now.\nMost users replace their CRM, funnel builder, email marketing software, appointment scheduler, SMS marketing tools, and review management software just to name a few.\nConsolidating these into HighLevel often saves agencies hundreds if not thousands of dollars per month.\n#### Is there a free trial?\nYes, we offer a 14-day free trial.\nYou get full access to the features of your chosen tier so you can set up your account, build funnels, and test automations before you pay a dime.\n#### Do I need to be tech-savvy to use HighLevel?\nNo!\nWhile HighLevel is a powerful enterprise-grade tool, it is built with usability in mind.\nWe provide extensive support (especially when you're just getting started), a \"Snapshot\" library of pre-built accounts for various industries (like Real Estate, Dentists and Gyms), and a massive community of users to help you get started quickly without any technical knowledge.\n#### What is the main difference between the Starter and Unlimited plans?\nThe primary difference is the number of \"Sub-Accounts\" you can manage.\nThe Agency Starter ($97/mo) includes 3 Sub-Accounts, making it perfect for a single business owner or a new agency.\nThe Agency Unlimited ($297/mo) includes unlimited Sub-Accounts, allowing you to scale your agency and add as many clients as you want without your software costs increasing.\n#### What is \"SaaS Mode\" on the Pro Plan ($497/mo)?\nSaaS Mode transforms HighLevel into your own sellable software product.\nIt allows you to sell subscriptions directly from your website, automatically creating client accounts without any manual work from you.\nYou set the price, the system handles the setup, and you earn additional recurring revenue by automatically rebilling for SMS, email usage, and other popular features like WordPress hosting.\n#### What does \"Unlimited\" actually cover?\nOn all plans, you get unlimited contacts and unlimited users (team members).\nOn the Agency Starter plan, you are limited to 3 Sub-Accounts.\nOn the Unlimited and Pro plans, you also get unlimited Sub-Accounts.\n#### Can I use my own domain and branding?\nYes.\nYou can connect custom domains for all your funnels and websites.\nPlus, you have the ability to white-label the desktop web app, meaning your clients see your logo and branding when they log in, not HighLevel's.\n#### Are there any hidden fees?\nYour subscription covers the platform features, but there are usage-based costs for telecommunications and AI services, which are standard across the industry.\nThis includes charges for phone numbers, SMS (text messaging), emails sent, and premium AI usage.\nOn the Unlimited and Pro plans, you can \"rebill\" these costs to your clients, often adding a markup to create your own profit.\n#### Can I switch plans later?\nAbsolutely!\nYou can upgrade from Starter to Unlimited (or Pro) as you sign more clients.\nIf you upgrade mid-month, you will only be charged the prorated difference.\nYou can also downgrade if your needs change.\n**Disclaimer**: HighLevel provides software-based automation and AI-powered tools designed to help support business workflows.\nAI features are software functionality only, require setup, configuration, and ongoing human oversight.\nResults, performance, cost savings, and efficiencies vary based on use case, configuration, and business practices.\nReferences to “AI Employee,” “automation,” or “unlimited” features describe platform functionality and access only.\nBilling begins automatically at the end of any free trial unless canceled, and usage-based fees for telecommunications or third-party services may apply during the trial.\nNothing on this page should be construed as a promise of earnings, cost savings, or business results.\nHIGHLEVEL VS\nHighLevel Vs ActiveCampaign\nHighLevel Vs Hubspot\nHighLevel Vs ClickFunnels\n**Corporate HQ**\n1801 N.\nLamar St.\n...\n© 2026 HighLevel LLC, a subsidiary of GoHighLevel Inc.\n| All Rights Reserved",
+      "source": "web",
+      "title": "HighLevel Pricing",
+      "url": "https://www.gohighlevel.com/pricing"
+     },
+     {
+      "date": "2026-12-20",
+      "id": 17,
+      "last_updated": "2026-11-18",
+      "snippet": "GoHighLevel - It's time to take your Agency to the Next Level\n...\n# HighLevel Subscription Plans & Features\n# Starter\n# $97 /month\nStart a 14 Day Free Trial\nGet Started with our affordable starter plan for essential features and seamless functionality.\n- **Unlimited Contacts & Users**\n- **Up To Three Sub-Accounts**\n...\nCourses & Memberships\nCommunities\nCRM\nDocument Management\nEmail Builder\nEmail Templates\nFacebook, Instagram, GMB & TikTok\nForms & Surveys\nFunnel Templates\nGmail & Outlook\nInvoices & Estimates\n...\nPayments\n...\n# Unlimited\n# $297 /month\nStart a 14 Day Free Trial\nBoundless features, limitless potential.\nchoose our unlimited plan for unlimited possibilities.\n- **Unlimited Contacts & Users**\n- **Unlimited Sub-Accounts**\n...\nEverything in **Starter+**\nUnlimited Sub-Accounts\n...\n# Founder\n# $497 /month\n...\n- **Unlimited Sub-Accounts**\n...\n# Basic API\n# Available on Starter & Unlimited\n($97/month & $297/month respectively)\n...\n© 2026 HighLevel LLC | All Rights Reserved",
+      "source": "web",
+      "title": "GoHighLevel - It's time to take your Agency to the Next Level",
+      "url": "https://www.gohighlevel.com/pricing-plan"
+     },
+     {
+      "id": 18,
+      "last_updated": "2026-11-29",
+      "snippet": "monday CRM pricing: find the plan that works for you\n# The AI-First CRM your team will love\n...\nYearly SAVE 33%\nMonthly\n### Basic\nManage all your team's leads, contacts, & deals\n18\nseat /\nmonth\nAI Usage\n...\n20 quotes & invoices /month\n### Standard\nAutomate sales processes and streamline communication\n$\n25\nseat /\nmonth\nStandard AI\nLead sourcer agent\n...\n### Pro\nFor growing teams ready to scale with advanced tools.\n41\nseat /\nmonth\nPro AI\nOutreach caller agent\nLead sourcer agent\n...\nmonth\n...\nManage all your team's leads, contacts, & deals\n$18\n$\n12\nseat /\nmonth\n...\n### Standard\nAutomate sales processes and streamline communication\n$25\n$\n17\nseat /\nmonth\n...\nFor growing teams ready to scale with advanced tools.\n$41\n$\n28\nseat /\nmonth\n...\nAutomate sales processes and streamline communication\n$25\n$\n17\nseat /\nmonth\n...\n$41\n$\n28\nseat /\nmonth\n...\nCustom price, tailored to your organization\n...\nWhite-glove migration\n### Ultimate\n* Prices do not include tax.\nThe price is determined by the user’s billing country.\nThe final price can be seen on the purchase page before payment is completed.\n...\nProductivity\n...\n## Frequently Asked Questions\nHow much does monday CRM cost?\nmonday CRM cost depends on the plan you choose and your team size.\nPlans start from 3 users.\nIf you want to sign up more than 40 users, you can request a quote from our sales team to get an exact price.\n...\nAll of our pricing, including our other products, is based on 2 variables: the features you’d like to use, and the number of users.\n...\nChoosing yearly plan for monday CRM pricing results in a 33% discount.",
+      "source": "web",
+      "title": "monday CRM pricing: find the plan that works for you",
+      "url": "https://mondaycrm.ai/pricing"
+     },
+     {
+      "date": "2026-04-01",
+      "id": 19,
+      "last_updated": "2026-12-13",
+      "snippet": "monday.com pricing and plans\n# Plans for every team, people and agents included.\n...\nBasic\n$\n9\nseat /\nmonth\nTotal of $90\n...\nStandard\n$\n12\nseat /\nmonth\nTotal of $120 $140\n$12 x 10 seats = $120\n2,000 credits = $20\n...\nTotal = $120\n/ month, billed annually\n...\nPro\n$\n19\nseat /\nmonth\nTotal of $190 $220\n$19 x 10 seats = $190\n3,000 credits = $30\nSpecial monthly discount = -$30\nTotal = $190\n/ month, billed annually\n...\n* Prices do not include tax.\nThe price is determined by the user's billing country.\nThe final price can be seen on the purchase page before payment is completed.\n## Complete features list\nmonday CRM pricing\nChoose team size:\n3 Seats\nYearly SAVE 33%\n|\nMonthly\nBasic\nOrganize all your team’s leads, contacts, & deals\n$18\n$\n12\nseat /\nmonth\n...\nStandard\nAutomate sales processes and streamline communication\n$25\n$\n17\nseat /\nmonth\nStandard AI\n...\nPro\nFor growing teams ready to scale with advanced tools.\n$41\n$\n28\nseat /\nmonth\n...\n- Standard\nAutomate sales processes and streamline communication\n$25\n$\n17\nseat /\nmonth\n...\n$41\n$\n...\n$\n31\nseat /\nmonth\nTotal $93/ month\n...\n45\nseat /\nmonth\nTotal $135/ month",
+      "source": "web",
+      "title": "monday.com pricing and plans",
+      "url": "https://monday.com/pricing"
+     },
+     {
+      "date": "2026-12-21",
+      "id": 20,
+      "last_updated": "2026-11-03",
+      "snippet": "Go High Level Pricing Plans | High Level Price Options\n...\n# How Much Does GoHighLevel Cost?\n# Check Out Our Pricing Options\n###### Explore and compare our flexible pricing options for optimal value.\n###### STARTER\n# $97 /MO\nGet Started With Our Affordable Starter Plan For Essential Features And Seamless Functionality.\n...\n- **Setup Up to Three Sub-Accounts**\n...\n###### UNLIMITED\n# $297 /MO\nBoundless Features, Limitless Potential.\nChoose Our Unlimited Plan For Unlimited Possibilities.\n...\n- **API Access - Integrate With Anything**\n- **Unlimited Sub-Accounts as Many Client Accounts as You Need for One Price!**\n...\n# Save 17% With Annual Plans\n## What is HighLevel?\nHighLevel is the go-to white-label marketing CRM for agencies, consultants, and marketers looking to scale.\nWith flat monthly pricing, you can add as many contacts & users to the system without seeing your monthly fee increase!\n...\n## What is a sub-account?\nSub-accounts (also refered to as ‘Client Accounts’ or ‘Locations’) are where everything lives for each of the businesses you manage (including your own agency).\n...\n## What plans do you offer?\nWe have three plans :\n1. Agency StarterAccount - $97/month (2 sub-accounts, limited feature set)\n2. Agency Unlimited Account - $297/month (unlimited sub-accounts, robust feature set)\n3. Founder - $497/month (Everything You Need To Start Generating Recurring SaaS Revenue)",
+      "source": "web",
+      "title": "Go High Level Pricing Plans | High Level Price Options",
+      "url": "https://www.gohighlevel.com/pricing-11"
+     },
+     {
+      "date": "2026-12-20",
+      "id": 21,
+      "last_updated": "2026-11-26",
+      "snippet": "## PRICING PLANS\n## Start with a FREE 14-day trial on any plan below!\n...\n### Starter\n#### $97\nPER MONTH\nPerfect for freelancers & solo marketers\n- Unlimited Contacts\n- Unlimited Users\n- Unlimited Funnels and Websites\n- Workflows and Automations\n- CRM and Calendars\n- Email and SMS Marketing\n...\n## MOST POPULAR\n### Founder\n#### $497\nPER MONTH\nPerfect for founders, agencies, consultants, and service providers looking to scale\n- Everything in Starter\n- Unlimited Sub-Accounts\n- SaaS Mode Access\n...\n### Unlimited\n#### $297\nPER MONTH\nIdeal for agencies or growing businesses\n- Everything in Starter\n- Unlimited Sub-Accounts\n- Membership and Course Builder\n- Reputation Management\n- Advanced Reporting\n- API Access",
+      "source": "web",
+      "title": "Start with a FREE 14-day trialon any plan below!",
+      "url": "https://www.gohighlevel.com/CcYQhGEz2h?fp_ref=details"
+     },
+     {
+      "id": 22,
+      "last_updated": "2026-12-29",
+      "snippet": "# HighLevel Subscription Plans\nAt the core of the HighLevel service is our subscription plans which are in three tiers.\n**Starter, Unlimited, and Founder Plan**.\n...\n## How to Manage Your Billing\nWe even break down charges by a sub-account, it's a critical tool when discussing or reviewing HighLevel charges or pricing.\n...\n## AI Employee Pricing\nHighLevel offers AI Assistants at no additional cost for **agency users** on all agency plans ($97, $297, and $497), subject to fair use*.\n...\n- **AI Employee Unlimited Plan:** Available for $97/month per enabled location.\n...\n## Reselling Services Pricing\n|Service|Pricing|\n|--|--|\n|Ad Manager|$0/mo|\n|Branded Client Portal App|$49/mo*|\n|Dedicated IP Address|$59/mo|\n|Domain Purchases|Varies based on domain and TLD|\n|Email Validation|$2.50 per 1,000 validations|\n|Online Listings|$30/mo|\n|Premium Prospecting Tool|$29/mo|\n|SEO (Powered by Search Atlas)|$79/mo*|\n|WhatsApp Integration|$10/mo* and usage based|\n|WordPress Hosting|$10-497/mo based on plan|\n|Workflow - External AI Models|Varies based on model and usage|\n|Workflow - Premium Features|$0.01 per execution|\n|Workflow Pro Plan|$10-50/mo* based on plan|\n...\n### Branded Client Portal App\n**Pricing:** $49/mo per enabled sub-account.\n...\n### Premium Prospecting Tool\nPremium Prospecting supports reports, weekly report refreshes, AI-powered prospecting, website performance audits, SEO heat-maps, lead generation widgets, CRM and outreach integrations, and automation support.\n**Pricing:** $29/mo per enabled sub-account.\n...\n### SEO (Powered by Search Atlas)\n**Pricing:** $79/mo per enabled sub-account.\n...\n### WordPress Hosting\n- *Truly Unlimited*: $497/mo for unlimited WordPress sites ($4,968/yr)\n...\n## Frequently Asked Questions\n- **Rebilling without markup is available on the $297/mo Unlimited plan and $497/mo Founder Plan** for supported services, except where a product has separate requirements.",
+      "source": "web",
+      "title": "HighLevel Pricing & Billing: Wallets, Charges, Rebilling : HighLevel Support Portal",
+      "url": "https://help.gohighlevel.com/support/solutions/articles/155000001156-highlevel-pricing-guide"
+     },
+     {
+      "id": 23,
+      "last_updated": "2026-06-22",
+      "snippet": "STARTER\n### $ 48.50 ( $ 97 )\n3 months for $48.50/mo\n**Ideal for solo marketers** and small agencies ready to consolidate their tools and start scaling.\n- 3 Sub-accounts\n- Unlimited contacts\n- Unlimited users\n- 24/7 support\n- All core features\n3 months for $48.50/mo\nUNLIMITED\n### $ 148.50 ( $ 297 )\n3 months for $148.50/mo\n**Ideal for growing businesses ** managing multiple brands or client accounts who need room to scale with fewer limits.\nEverything in the Starter, and…\n- Unlimited sub-accounts\n- User/agent Reporting\n- Rebill phone & email (no markup)\n- Basic API access\n3 months for $148.50/mo\n...\n### $ 248.50 ( $ 497 )\n3 months for $248.50/mo\n**Ideal for businesses** ready to productize their services and build recurring SaaS revenue.\n...\n- Automated sub-account creation\n- Rebill phone & email with markup\n...\n3 months for $248.50/mo",
+      "source": "web",
+      "title": "Save 50% on HighLevel + Free Conversation AI",
+      "url": "https://www.gohighlevel.com/ai/june?fp_sid=summer2"
+     },
+     {
+      "id": 24,
+      "last_updated": "2026-12-22",
+      "snippet": "### Professional\n$25 **/month**\n**total $240/month for 10 users**\nbilled yearly\n...\nFor growing companies ready to scale their operations",
+      "source": "web",
+      "title": "Pricing & Plans - Productive",
+      "url": "https://productive.io/pricing/"
+     },
+     {
+      "date": "2026-11-25",
+      "id": 25,
+      "last_updated": "2026-12-22",
+      "snippet": "Monday CRM Pricing (2026): Plans, Seats, and Fees\n...\n# Monday CRM Pricing (2026): Plans, Seats, and Fees\n...\nmonday CRM publishes official per-seat prices of $12, $17, and $28 a month billed yearly, or $18, $25, and $41 billed monthly, for Basic, Standard, and Pro.\n...\n|Plan|Billed yearly|Billed monthly|What the official CRM cards list|\n|--|--|--|--|\n|Basic|$12 per seat per month|$18 per seat per month|1 workspace, 1 custom dashboard, 1,000 active contacts and deals, 5 columns per board, and 20 quotes or invoices a month|\n|Standard|$17 per seat per month|$25 per seat per month|3 workspaces, 5 dashboards, 10,000 contacts and deals, 15 columns, 50 quotes or invoices, 250 custom automations a month, plus the official Standard AI tools|\n|Pro (listed as most popular)|$28 per seat per month|$41 per seat per month|15 workspaces, 50 dashboards, 100,000 contacts and deals, 75 columns, 250 quotes or invoices, 25,000 custom automations a month, mass email, and email sequences|\n|Ultimate|Custom quote|Custom quote|Official copy says Ultimate is the new name for the former Enterprise tier, with unlimited workspaces, contacts, dashboards, and quotes, plus added security and HIPAA compliance|",
+      "source": "web",
+      "title": "Monday CRM Pricing (2026): Plans, Seats, and Fees",
+      "url": "https://howtostartanybusiness.com/money/monday-crm-pricing/"
+     },
+     {
+      "id": 26,
+      "last_updated": "2026-12-25",
+      "snippet": "GoHighLevel Starter vs Unlimited: $97 or $297 by Client Count\n# GoHighLevel Starter vs Unlimited: $97 or $297 by Client Count\nGoHighLevel Starter vs Unlimited comes down to sub-accounts: Starter costs $97 a month with 3 sub-accounts, and Unlimited costs $297 a month with unlimited sub-accounts, on the pricing page read 29 November 2026.\n...\nThe pricing FAQ gives the limits: \"On the Agency Starter plan, you are limited to 3 Sub-Accounts.\nOn the Unlimited and Pro plans, you also get unlimited Sub-Accounts.\"\n...\n|--|\n...\n|Clients Starter cost per client Unlimited cost per client|\n|--|\n|1 $97.00 $297.00|\n|3 $32.33 $99.00|\n|4 Not possible $74.25|\n|10 Not possible $29.70|\n|20 Not possible $14.85|\n...\nThe vendor help center names the Unlimited annual figure in its dedicated IP article as \"$297/$2970\".\n...\nFor the larger plan the page said: \"The Unlimited Plan gives you unlimited client accounts and everything in Starter, for $148.50/month for your first 3 months.\"",
+      "source": "web",
+      "title": "GoHighLevel Starter vs Unlimited: $97 or $297 by Client Count",
+      "url": "https://gamma.app/docs/GoHighLevel-Starter-vs-Unlimited-97-or-297-by-Client-Count-e3mu6kyioyvgp9c"
+     },
+     {
+      "id": 27,
+      "last_updated": "2026-12-28",
+      "snippet": "Monday Sales CRM Pricing 2026: Plans, Seats and AI Agents\n...\nYearly billing runs $12 to $28 per seat per month before the quoted Ultimate tier, seats are sold in bundles starting at 3, and mass email, sequences and larger automation limits start on Pro.\n...\nPublished pricing**$12 to $28/seat/mo yearly; $18 to $41 monthly**\n...\n**What it costs:** on November 21, 2026, the official monday CRM pricing page listed Basic at $12, Standard at $17 and Pro at $28 per seat per month on yearly billing, or $18, $25 and $41 per seat on monthly billing.\n...\n## Monday Sales CRM pricing\nUSD list prices per seat per month, checked November 21, 2026 on the official monday CRM pricing page.\n...\nBasic\n...\nStandard\n$17 yearly or $25 monthly\n...\nPro\n$28 yearly or $41 monthly",
+      "source": "web",
+      "title": "Monday Sales CRM Pricing 2026: Plans, Seats and AI Agents",
+      "url": "https://saleshive.com/vendors/monday-sales-crm"
+     },
+     {
+      "date": "2026-11-30",
+      "id": 28,
+      "last_updated": "2026-12-30",
+      "snippet": "## The short answer\n- **ProductiveBest for agency finances**\nPick Productive if you want budgets, retainers, rate cards and invoicing in one publicly priced plan, with clients free.\nProfessional is $25 a seat billed yearly: $7,500 a year for 25 staff.",
+      "source": "web",
+      "title": "Best Project Management Software for Agencies: 7 Picks Priced at 10, 25 and 50 Staff",
+      "url": "https://decisionsage.com/buyers-guides/best-project-management-agencies/"
+     },
+     {
+      "date": "2026-12-09",
+      "id": 29,
+      "last_updated": "2026-12-11",
+      "snippet": "## How much does each HighLevel plan cost per month?\nAs of December 8, 2026, HighLevel lists three public plans: Starter at $97 a month, Unlimited at $297 and Founder at $497.\nStarter includes 3 sub-accounts, while Unlimited and Founder include unlimited sub-accounts.\nAll three include unlimited contacts and users.\nA fourth tier, Enterprise, is custom, and HighLevel publishes no price for it.",
+      "source": "web",
+      "title": "GoHighLevel Cost Per Sub-Account: 5, 10 and 25 Clients",
+      "url": "https://subaccounthq.com/pricing/gohighlevel-cost-per-sub-account/"
+     },
+     {
+      "id": 30,
+      "last_updated": "2026-12-17",
+      "snippet": "monday CRM Pricing 2026: Every Plan, Per-Seat Cost and Fees\nCRM · monday.com\nLast checked Nov 19, 2026 on the official pricing page.\n...\n# monday CRM pricing\n**Quick answer:** monday CRM costs $12 to $28 per seat per month in the US on its public plans, at the best billing option shown.\n...\n### Basic\n$12\n...\n10 seats$120 / mo\n...\n### Standard\nMost teams\n$17\nper seat / mo, billed yearly3-seat minimum\n10 seats$170 / mo\nOnboardingnone\nFirst year$2,040 - AI credits variant available\n### Pro\n$28\nper seat / mo, billed yearly3-seat minimum\n10 seats$280 / mo\nOnboardingnone\nFirst year$3,360 - AI credits variant available",
+      "source": "web",
+      "title": "monday CRM Pricing 2026: Every Plan, Per-Seat Cost and Fees",
+      "url": "https://youpaythat.com/tools/monday-crm/"
+     }
+    ],
+    "type": "search_results"
+   },
+   {
+    "content": [
+     {
+      "annotations": [],
+      "text": "For a 20-person marketing agency, **I’d start with Pipedrive Growth for your own sales pipeline, Productive if you also want to manage client delivery and profitability, or HighLevel if you’re running CRM and follow-up campaigns for clients.** Those are three different jobs, and the best tool depends on which one you need.\n\n| CRM | Best fit | Current US pricing |\n|---|---|---|\n| **[Pipedrive](https://www.pipedrive.com/en/pricing)** | **Best default for agency sales.** A visual pipeline for referrals, pitches, and proposals. Growth adds email sync and follow-up automation. Keep your existing project management tool. | Lite **$14**, Growth **$39** per seat/month, billed annually. Five Growth seats: **$195/month** equivalent. |\n| **[HubSpot Sales Hub](https://www.hubspot.com/pricing/sales)** | **Best for an inbound-led agency.** Worth a look if connecting your own marketing activity to deals matters more than keeping the CRM lean. Price Marketing Hub separately if you need it. | Professional starts at **$90 per sales seat/month** with annual billing, plus **$1,500** in required onboarding. Free view-only seats are available. |\n| **[Productive](https://productive.io/pricing/)** | **Best for sales-to-delivery handoff.** Shortlist it if you want to carry a won deal into project budgets, retainers, time tracking, and profitability reporting without re-entering the details. | Professional is **about $25 per user/month**, billed annually. Confirm the 20-user quote. |\n| **[HighLevel](https://www.gohighlevel.com/pricing)** | **Best for managing campaigns on behalf of clients.** Separate client accounts, funnels, booking, and SMS/email follow-up. More platform than you need for internal deal tracking alone. | Starter **$97/month** for up to three sub-accounts; Unlimited **$297/month** for unlimited sub-accounts. Messaging and other usage can cost extra. |\n| **[Zoho CRM](https://www.zoho.com/en-us/crm/zohocrm-pricing.html)** | **Best budget option if many staff need CRM access.** Good value for deal tracking and reporting if someone can own the setup and customization. | Standard **$14**, Professional **$23** per user/month, billed annually. Twenty Standard seats: **$280/month** equivalent. |\n\n**My recommendation:** If your delivery tools already work, pilot **Pipedrive Growth** with the people who actually own deals and follow-ups. Don’t buy 20 seats just because you have 20 employees. Run one real opportunity from inquiry through proposal to handoff. If the handoff still means copying scope, budget, and retainer details into another tool, trial **Productive** before committing.",
+      "type": "output_text"
+     }
+    ],
+    "id": "msg_b9703158-369d-49fa-b9bd-fc53c28d518b",
+    "role": "assistant",
+    "status": "completed",
+    "type": "message"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "reasoning": null,
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "store": true,
+  "temperature": 1,
+  "text": {
+   "format": {
+    "type": "text"
+   }
+  },
+  "tool_choice": "auto",
+  "tools": [
+   {
+    "type": "web_search"
+   }
+  ],
+  "top_logprobs": 0,
+  "top_p": 1,
+  "truncation": "",
+  "usage": {
+   "cost": {
+    "cache_creation_cost": 0.03208,
+    "currency": "USD",
+    "input_cost": 0.00112,
+    "output_cost": 0.00759,
+    "tool_calls_cost": 0.005,
+    "tool_calls_cost_details": {
+     "search_web": 0.005
+    },
+    "total_cost": 0.04579
+   },
+   "input_tokens": 13391,
+   "input_tokens_details": {
+    "cache_creation_input_tokens": 12831,
+    "cache_read_input_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 759,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "tool_calls_details": {
+    "search_web": {
+     "cost_usd": 0.005,
+     "invocation": 2
+    }
+   },
+   "total_tokens": 14150
+  },
+  "user": null
+ }
+}

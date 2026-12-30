@@ -1,0 +1,249 @@
+{
+ "_why": "Sonar with web_search and no instructions: one search_results item, 15 results, and an answer with NO citation markers and no links. Perplexity's app cites; raw Sonar does not.",
+ "_collected": "2026-12-30",
+ "_request": {
+  "model": "perplexity/sonar",
+  "max_output_tokens": 8192,
+  "input": [
+   {
+    "role": "user",
+    "content": "What are the best CRM tools for a 20-person marketing agency right now?"
+   }
+  ],
+  "tools": [
+   {
+    "type": "web_search"
+   }
+  ]
+ },
+ "_http_status": 200,
+ "response": {
+  "background": false,
+  "completed_at": 1798659311,
+  "created_at": 1798659311,
+  "error": null,
+  "frequency_penalty": 0,
+  "id": "resp_01867fa7-4b79-4ce3-ad8e-6bb9981dd57e",
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": 8192,
+  "max_tool_calls": null,
+  "metadata": {},
+  "model": "perplexity/sonar",
+  "object": "response",
+  "output": [
+   {
+    "queries": [
+     "best CRM for marketing agency 2026 HubSpot Pipedrive Zoho pricing",
+     "CRM software marketing agency client management 2026 reviews",
+     "HubSpot CRM pricing 2026 official"
+    ],
+    "results": [
+     {
+      "date": "2026-10-05",
+      "id": 1,
+      "last_updated": "2026-12-30",
+      "snippet": "Best CRM for a marketing agency in 2026: real prices\nHome / Shortlists / Best CRM for a marketing agency in 2026\n# Best CRM for a marketing agency in 2026\nAn agency CRM has to do something a normal CRM does not: hold the client's own pipeline, not just yours.\nThat is the difference between a per-seat tool and a sub-account model, and it is where the price per client is decided.\nThese are the real numbers for the four tools we track that can do it, re-checked from the vendors' own pages.\nPrices last re-checked 2026-10-05.\nEvery number below is read\nfrom the vendor's own pricing page.\n## Which one should you pick?\n- **Pick GoHighLevel** if you need the cheapest per client account.\nVisit GoHighLevel\n- **Pick HubSpot** if you need the best free CRM for your own pipeline.\nVisit HubSpot\n- **Pick Zoho CRM** if you need the cheapest option for a sales team of three or fewer.\nVisit Zoho CRM\nSome buttons are affiliate links — how this works.\n## The short answer\n**Short answer:** Cheapest per client account: GoHighLevel Starter is $97/mo with 3 sub-accounts, unlimited contacts and unlimited users - so the first three clients cost $32 each per month, and Unlimited at $297/mo removes the cap.\nIt is the only tool here with a sub-account model, which is what running a client's pipeline actually requires.\n### Cheapest per client account: GoHighLevel\nGoHighLevel Starter is $97/mo with 3 sub-accounts, unlimited contacts and unlimited users - so the first three clients cost $32 each per month, and Unlimited at $297/mo removes the cap.\nIt is the only tool here with a sub-account model, which is what running a client's pipeline actually requires.\nThe trade-off: add-ons bill per sub-account, so the sticker price is not the monthly bill.\nSee GoHighLevel pricing\n### Best free CRM for your own pipeline: HubSpot\nHubSpot's CRM is free for up to two users and 1,000 contacts, with a deal pipeline.\nStarter is $20 per seat per month ($15/mo billed annually).\nIf the agency only needs its own sales pipeline, that is the cheapest real answer here - but there is no sub-account model, so a client cannot log in.\n### Cheapest for a sales team of three or fewer: Zoho CRM\nZoho CRM is free for up to 3 users, then $14 per user per month on Standard ($20 monthly) and $23 on Professional, billed annually.\nFor a three-person agency that is $42/mo for the whole team - a third of GoHighLevel's entry price, without the client-account model.\n## The prices, plan by plan\n## GoHighLevel\n**Starter is $97 a month and $970 a year.\nThe Unlimited card prints $297 a month and $4,970 a year.\nThe $497 card is labeled Founder and prints $2,970 a year.\n...\n|Plan|Price|What you get|\n|--|--|--|\n|Starter|$97/mo|3 sub-accounts, unlimited contacts, unlimited users, all core features|\n|Unlimited|$297/mo|The card prints $4,970 for the year next to $297 a month. That year costs more than paying $297 each month. White-label desktop app, basic API, pass-through billing. The FAQ still says unlimited sub-accounts.|\n|Founder|$497/mo|The card is labeled Founder and prints $2,970 for the year next to $497 a month. The FAQ still says Pro Plan. The add-on paragraph still says Agency Pro. This page does not pick one name. The card lists SaaS mode.|\n|Enterprise|custom quote|Custom quote. The Enterprise section says the white-label mobile app, HIPAA compliance, and premium support are included with that purchase.|\nThat year costs more than paying $297 each month.\n...\nThe Enterprise section says the white-label mobile app, HIPAA compliance, and premium support are included with that purchase.|\n**What to watch:** Every plan price, annual total and add-on price on this page was read from gohighlevel.com/pricing itself.\nGoHighLevel does not publish a free plan.\nOn 2026-10-11 the plan cards said 14 days free, and the page's own disclaimer said billing starts automatically unless you cancel, and phone, text, email, and AI usage fees can apply during the trial.\nAdd-ons are extra.\nSome are billed per sub-account, some are a flat monthly fee, and WordPress hosting is per site.\nThe same page also lists the certification program at $97 a month, online listings at $30 a month per sub-account, the premium prospecting tool at $29 a month per sub-account, and WordPress hosting from $10 a month per site.\nOn 2026-10-12 the Unlimited card carried GoHighLevel's own Most Popular badge.\nOn 2026-11-08 that badge is on the card labeled Founder.\nStarter still prints $97 a month and $970 a year.\nThe Unlimited card prints $297 a month and $4,970 a year.\nThe $497 card is labeled Founder and prints $2,970 a year.\nThe FAQ still calls that $497 price the Pro Plan, and the add-on line still says Agency Pro, so this page does not pick one name.\nThose yearly totals are not ten times the monthly price on the same card.\nThis page does not treat that badge as a count of customers.\nSource: https://www.gohighlevel.com/pricing, read 2026-12-15.\n## HubSpot\n**HubSpot's free tools cover up to two users and up to 1,000 contacts.\nA Starter Core Seat is $20 per seat per month.\nOn Professional, a Core Seat is $50 a month and a Sales Seat is $100 per seat per month.\nFull Sales Hub Professional requires the Sales Seat.\nHubSpot's own sales pricing page lists a required one-time $1,500 onboarding fee on Professional (read 2026-12-27).**\n|Plan|Price|What you get|\n|--|--|--|\n|Free|$0/mo (no annual discount published)|Up to 2 users and up to 1,000 contacts, deal pipeline, contact management. The catalog's 1 million figure is for other standard objects, not contacts.|\n|Starter|$20/mo, or $15/mo billed annually|Per seat. Simple automation, 2 paid seats, email tracking, 1,000 marketing contacts|\n|Professional|$100/mo, or $90/mo billed annually|Per seat. This row is the Sales Seat for full Sales Hub Professional. A Core Seat on Professional is $50 a month. Sequences, forecasting, custom reporting, and 2,000 marketing contacts were not re-opened on 2026-11-06. HubSpot's own sales pricing page lists a required one-time $1,500 onboarding fee on Professional (read 2026-12-27).|\n|Enterprise|$150/mo (no annual discount published)|Per seat. This $150 row is the Sales Seat for full Sales Hub Enterprise. The catalog also prints an Enterprise Core Seat at $75 a month. Custom objects, predictive scoring, and 10,000 marketing contacts were not re-opened on 2026-11-06.|\nThe catalog's 1 million figure is for other standard objects, not contacts.|\nSimple automation, 2 paid seats, email tracking, 1,000 marketing contacts|\nThis row is the Sales Seat for full Sales Hub Professional.\nA Core Seat on Professional is $50 a month.\nSequences, forecasting, custom reporting, and 2,000 marketing contacts were not re-opened on 2026-11-06.\nHubSpot's own sales pricing page lists a required one-time $1,500 onboarding fee on Professional (read 2026-12-27).|\nThis $150 row is the Sales Seat for full Sales Hub Enterprise.\nThe catalog also prints an Enterprise Core Seat at $75 a month.\nCustom objects, predictive scoring, and 10,000 marketing contacts were not re-opened on 2026-11-06.|\n**What to watch:** HubSpot's free tools cap at two users and 1,000 contacts.\nThe Product and Services Catalog, read 2026-11-06, prices a Starter Core Seat at $20 a month, a Professional Core Seat at $50 a month, an Enterprise Core Seat at $75 a month, and a Sales Seat at $100 a month for full Sales Hub Professional.\nHubSpot's own sales pricing page lists a required one-time $1,500 onboarding fee on Professional (read 2026-12-27).\nAnnual rates were not in that table, so the $15 and $90 figures stay the 2026-09-27 reading.\nMarketing-contact limits were not re-opened on this read.\nSource: https://www.hubspot.com/pricing/crm, read 2026-09-27.\n## Pipedrive\n**Pipedrive starts at $14 per seat per month on Lite, $39 on Growth, $59 on Premium and $79 on Ultimate, billed annually (US$168 / $468 / $708 / $948 per seat per year); monthly billing costs more.\nEach card offers a 14-day trial and says no credit card is required.**\n|Plan|Price|What you get|\n|--|--|--|\n|Lite|$24/mo, or $14/mo billed annually|Per seat. Lead, deal and activity management, 3,000 open deals, 10 pipelines. US$168 per seat/year billed annually.|\n|Growth|$49/mo, or $39/mo billed annually|Per seat. Email sync, workflow automation, 100,000 open deals, 15 pipelines. US$468 per seat/year billed annually.|\n|Premium|$79/mo, or $59/mo billed annually|Per seat. Revenue forecasts, team goals, projects, 30 pipelines. US$708 per seat/year billed annually.|\n|Ultimate|$99/mo, or $79/mo billed annually|Per seat. Project templates, 5-minute sync, phone support, 100 pipelines. US$948 per seat/year billed annually.|\nLead, deal and activity management, 3,000 open deals, 10 pipelines.\nUS$168 per seat/year billed annually.|\nEmail sync, workflow automation, 100,000 open deals, 15 pipelines.\nUS$468 per seat/year billed annually.|\nRevenue forecasts, team goals, projects, 30 pipelines.\nUS$708 per seat/year billed annually.|\nProject templates, 5-minute sync, phone support, 100 pipelines.\nUS$948 per seat/year billed annually.|\n**What to watch:** Pipedrive prints the annual per-seat rate by default.\nOn 2026-10-13 those cards still showed Lite $14, Growth $39, Premium $59 and Ultimate $79.\nThe monthly toggle was not opened, so the monthly column stays the 2026-10-05 reading.\nEach card says a 14-day trial with no credit card.\nThe Premium card carries Pipedrive's own Most Popular badge.\nThis page does not treat that badge as a count of customers.\nAdd-on starting prices were read on the annual view.\nPrices are per seat, so a 5-person team pays five times the seat rate.\nSource: https://www.pipedrive.com/en/pricing, read 2026-11-10.\n## Zoho CRM\n**Zoho CRM is free for up to 3 users, then $14 per user per month on Standard, $23 on Professional and $40 on Enterprise, billed annually.\nUltimate is a custom quote; Zoho no longer prints a price for it.**\n|Plan|Price|What you get|\n|--|--|--|\n|Free|$0/mo (no annual discount published)|Up to 3 users, 5,000 records, basic lead and deal management|\n|Standard|$20/mo, or $14/mo billed annually|Per user. 100,000 records, scoring rules, mass email, workflows|\n|Professional|$35/mo, or $23/mo billed annually|Per user. SalesSignals, inventory management, 25,000 records per module|\n|Enterprise|$50/mo, or $40/mo billed annually|Per user. CommandCenter, multi-user portals, custom modules, 100,000 records|\n|Ultimate|custom quote|Bespoke deployments with the highest feature limits, consultation-based pricing (contact Zoho)|\n100,000 records, scoring rules, mass email, workflows|\nSalesSignals, inventory management, 25,000 records per module|\nCommandCenter, multi-user portals, custom modules, 100,000 records|\nPrices checked 2026-09-27.\n**What to watch:** Zoho prints the annual per-user rate by default; the monthly-billing rates come from the page's monthly toggle.\nZoho's free tier caps at 3 users, which is the lowest free-user cap in this cluster.\nSource: https://www.zoho.com/crm/zohocrm-pricing.html, read 2026-10-05.\n## Questions people ask\nWhat is the cheapest option here?\nHubSpot's CRM is free for up to two users and Zoho CRM is free for up to 3 users, so both cost $0/mo to start.\nIf you need client accounts, GoHighLevel Starter at $97/mo is the cheapest tool here that can actually do the job - $32 per client account for the first three.\nWhat is the difference between a sub-account and a seat?\nA sub-account is a separate account a client can log into and run themselves; GoHighLevel is the only tool here that has them.\nA seat is one person inside your own account - HubSpot, Pipedrive and Zoho CRM all price that way, so a client's pipeline has to live inside your account.\nAre these prices first-party?\nEvery number on this page is read from the vendor's own pricing page or from the source named under each tool.\nWhere a vendor renders prices in JavaScript, the caveat under that tool says so and names the source we used instead.\nHow often are these prices re-checked?\nThe date at the top of this page is the last read.\nDo you take payment for placement?\nNo. Some links are affiliate links and we may earn a commission if you buy through one, at no extra cost to you.\nThe order of the picks is set by price and fit, not by commission.\n...\nEvery plan above is priced for one account.",
+      "source": "web",
+      "title": "Best CRM for a marketing agency in 2026",
+      "url": "https://ai-tool-authority.com/best/best-crm-for-a-marketing-agency"
+     },
+     {
+      "date": "2026-11-03",
+      "id": 2,
+      "last_updated": "2026-11-14",
+      "snippet": "Best CRM for Marketing Agencies in 2026: 6 Compared | Dovio\n...\nIf the CRM is for winning and keeping your own clients, HubSpot is the pick for an agency that wants sales, marketing and service on one platform as it grows, Pipedrive for a sales pipeline that is easy to run, monday CRM for new business and delivery on the same boards, and Zoho CRM for heavy customization at a low price per seat.\n...\n|CRM|Best for|Entry plan, billed annually|Meeting notes|Proposals and e-signature|Invoices|\n|--|--|--|--|--|--|\n|HubSpot|Agencies that want sales, marketing and service on one platform as they grow|Sales Hub Starter, $20 per seat list ($7 for new customers, limited time)|Notetaker on every Sales Hub plan, drafts follow-up emails|Quotes with e-signature need Revenue Hub Pro, $95 per seat list|Yes, in the free tools|\n|Pipedrive|Agencies that win clients on a visual sales pipeline|Growth, $39 per seat (first plan with email sync)|Nova notetaker on every plan|Smart Docs included from Premium, paid add-on on Lite and Growth|Sends invoices to QuickBooks or another invoicing app|\n|monday CRM|Agencies that want new business and client delivery on the same boards|Standard, $17 per seat, minimum 3 seats|AI Notetaker, uses AI credits|Quotes on every plan, signed contracts through the Docusign app|Yes, inside quotes and invoices|\n|Zoho CRM|Agencies that want deep customization for a low price per seat|Standard, $14 per user (quotes from Professional, $23)|Through Zoho Meeting, a paid add-on|Quotes from Professional, e-signature through Zoho Sign, a separate subscription|From Professional|\n|HighLevel|Agencies that run lead generation for clients and resell it under their own brand|Starter, $970 a year for the account, unlimited users, usage billed on top|In its own video tool, Meeting Room|Documents and contracts with e-signature built in|Yes|\n|Dovio|Small agencies whose client work runs through meetings, email and contracts|Starter, about $16 per user|Own notetaker on every plan, follow-up saved as a draft|Contracts with a price table and e-signature on both plans|No, use your accounting software|\n...\nAll prices are in US dollars per month billed annually, excluding tax, unless the row says otherwise.\n...\nSales Hub Starter lists at $20 per seat a month.\n...\nGrowth, at $39 per seat a month billed annually, is the first plan with email sync and automations.\n...\nStandard is $14 per user a month billed annually, or $20 monthly.\n...\n|CRM and plan|Five seats|What usually comes on top|\n|--|--|--|\n|HubSpot Sales Hub Starter|$100 at list price, $35 on the new-customer offer|Revenue Hub Pro seats for quotes with e-signature. Professional is $450 plus $1,500 onboarding|\n|Pipedrive Growth|$195|Smart Docs and Projects add-ons, or move to Premium|\n|monday CRM Standard|$85|Pro at $140 if automations and email sync carry real volume. AI credits|\n|Zoho CRM Standard|$70|Professional at $115 for quotes. Zoho Sign and Zoho Meeting|\n|HighLevel Starter|$970 a year for the account (about $81 a month, our conversion), at any team size|Usage for phone, text, email and AI|\n|Dovio Starter|about $79 a month ($950 a year)|More meeting hours if you need them|\n...\nAI credits|",
+      "source": "web",
+      "title": "Best CRM for Marketing Agencies in 2026: 6 Compared",
+      "url": "https://dovio.io/blog/best-crm-for-marketing-agencies"
+     },
+     {
+      "date": "2026-12-21",
+      "id": 3,
+      "last_updated": "2026-12-29",
+      "snippet": "Quick answer\n...\n### 8. Zoho CRM\nBest for agencies that want broad CRM features at a low per-user price, with room to customise\n**zoho.com**\nZoho CRM official homepageCaptured 21 Dec 2026\nZoho CRM Standard costs $14 a user a month billed annually, and the Zoho CRM free edition covers 3 users.\nZoho CRM Professional costs $23 a user a month billed annually, Zoho CRM Enterprise costs $40, and Zoho CRM Ultimate costs $52.\nThe ladder is gentle compared with HubSpot, where Sales Hub Professional starts at $90 a seat a month billed annually plus onboarding.",
+      "source": "web",
+      "title": "9 Best CRM for Digital Marketing Agency in 2026",
+      "url": "https://tekenza.com/blog/best-crm-for-digital-marketing-agency/"
+     },
+     {
+      "date": "2026-11-05",
+      "id": 4,
+      "last_updated": "2026-12-30",
+      "snippet": "Best CRM for Marketing Agencies (2026): 5 Honest Picks Compared\n...\n# Best CRM for Marketing Agencies (2026): 5 Picks for Every Agency Model\n...\n|#|Tool|Best for|Starts at|Free plan| |\n|--|--|--|--|--|--|\n|1|GoHighLevel|Agencies that run client marketing inside the CRM|$97/mo flat|Trial only|Visit site|\n|2|HubSpot|Agencies selling to B2B clients and partners|Free; Starter $20/seat|Yes, 2 users|Visit site|\n|3|Pipedrive|Winning new retainers with a clean sales pipeline|$14/seat/mo yearly|Trial only|Visit site|\n|4|Zoho CRM|Agencies that want a full suite on a budget|$14/user/mo yearly|Yes, 3 users|Visit site|\n|5|Salesforce Starter|Larger agencies planning to scale|$25/user/mo|Free Suite, 2 users|Visit site|\n...\nWe compared five CRMs that agencies most often shortlist, using each vendor’s official pricing page on **5 November 2026**.\n...\nFree CRM for 2 users · Starter **$20/seat/mo**\n...\nFrom **$14/seat/mo** billed yearly · 14-day trial\n...\nPlans are Lite ($14), Growth ($39), Premium ($59) and Ultimate ($79) per seat, billed yearly; Growth adds automations and sequences, Premium adds a team inbox and Projects for post-sale onboarding.\n...\nFree for 3 users · paid from **$14/user/mo** billed yearly\n...\nMany small agencies start free or at $14 to $25 per user a month billed yearly.",
+      "source": "web",
+      "title": "Best CRM for Marketing Agencies (2026): 5 Picks for Every Agency Model",
+      "url": "https://websourcelab.com/best-crm-for-marketing-agencies/"
+     },
+     {
+      "date": "2026-09-21",
+      "id": 5,
+      "last_updated": "2026-12-22",
+      "snippet": "11 Best CRM Software for Marketing Agencies in 2026\n...\nWe evaluated pricing, agency-relevant capabilities (campaign and marketing automation, multi-account organization, client-facing reporting, integrations with ad and email platforms), and SaaSworthy’s own SW Score and aggregated user ratings, along with what reviewers say they like and dislike about each platform, as of September 2026.\n...\n|**Segment**|**Winner**|\n|--|--|\n|Best Overall for Marketing Agencies|HubSpot CRM|\n|Best for Multi-Client Segmentation & Scaling Agencies|Zoho CRM|\n|Best for Gmail-Native Client Relationship Management|Streak|\n|Best for CRM Plus Marketing Automation Combined|Keap|\n|Best for No-Code Client Workflow Automation|Creatio|\n|Best for New Business & Sales Pipeline Visibility|Pipedrive CRM|\n|Best for Outbound-Led Agency Business Development|Close|\n|Best for Relationship-Based Client Acquisition & Social Selling|Nimble|\n|Best for AI-Powered Lead Scoring Across Campaigns|Freshsales (Freshworks CRM)|\n|Best for Agencies Running on Google Workspace|Copper CRM|\n|Best Purpose-Built CRM for Agencies on a Flat-Rate Budget|Growtheon|\n...\n### Key Facts\n- Starting price: Free CRM tier; Marketing/Sales Hub paid tiers start at $20/seat/month (Starter), scaling to $100 (Professional) and $150 (Enterprise) (as of September 2026)\n...\n- Starting price: $14/month; free trial available (as of September 2026)\n...\n- Starting price: $24.90/month; free trial available (as of September 2026)\n...\n|**Product**|**Best For**|**Starting Price (as of Sep 2026)**|**Free Plan / Trial**|**Rating**|\n|--|--|--|--|--|\n|HubSpot CRM|Overall agency CRM + marketing suite|Free CRM; $20-$150/seat/mo (Hub tiers)|Free CRM tier|4.1/5 (SaaSworthy); 4.4/5 (SaaSworthy, Sales Hub)|\n|Zoho CRM|Multi-client segmentation at scale|$14/month|Free trial only|4.3/5 (98% SW Score)|\n|Streak|Gmail-native client relationship management and agency sales pipelines|$49/user/month (Pro+ plan, billed annually)|Free plan with basic email tools; 14-day Pro+ trial|4.9/5 (92% SW Score)|\n|Keap|CRM plus marketing automation|$249/month|Free trial only|4.3/5 (90% SW Score)|\n|Creatio|No-code client workflow automation|$40/month|No free trial|4.6/5 (90% SW Score)|\n|Pipedrive CRM|New business pipeline visibility|$14/month|Free trial only|4.4/5 (91% SW Score)|\n|Close|Outbound-led business development|$49/month|Free trial only|4.8/5 (90% SW Score)|\n|Nimble|Relationship-based client acquisition|$24.90/month|Free trial only|4.7/5 (91% SW Score)|\n|Freshsales (Freshworks CRM)|AI-powered lead scoring|$9/month|Free-forever plan|4.5/5 (92% SW Score)|\n|Copper CRM|Google Workspace-native agencies|$9/month|Free trial only|3.1/5 (91% SW Score)|\n|Growtheon|Purpose-built, flat-rate agency CRM|$97/month flat|Free trial only|Not yet rated (72% SW Score)|\n|Bigin by Zoho CRM (bonus mention)|Solo consultants & freelance marketers|$7/month|Free-forever plan|4.5/5 (93% SW Score)|\n|LinkedCRM AI (bonus mention)|LinkedIn-based lead generation|$6/month|No free trial|Not yet rated (82% SW Score)|",
+      "source": "web",
+      "title": "Best CRM Software for Marketing Agencies (2026): Top 11 Picks for Client Management, Campaign Reporting & New Business Growth",
+      "url": "https://www.saasworthy.com/blog/best-crm-software-for-marketing-agencies"
+     },
+     {
+      "date": "2026-10-19",
+      "id": 6,
+      "last_updated": "2026-12-29",
+      "snippet": "HighLevel is the best for white-label agency operations; HubSpot is the best mainstream CRM; Pipedrive is the best simple pipeline CRM; Vendasta is the best for reselling to local businesses; HoneyBook is the best polished client management; Dubsado is the best low-cost customization.\nPrices and ratings were checked in December 2026 and change often.\n...\n|Tool|Best for|Editorial score|Review-site ratings|Pricing|\n|--|--|--|--|--|\n|HighLevel|Best for white-label agency operations|4.4 / 5|G2 4.6|14-day free trial. Starter $97, Unlimited $297 and Founder $497 per month; annual billing is cheaper.|\n|HubSpot|Best mainstream CRM|4.4 / 5|G2 4.4|Free tools for up to 2 users. Sales Hub Starter $7 and Professional $90 per seat per month on annual billing ($20 and $100 monthly); Enterprise starts at $150 per seat.|\n|Pipedrive|Best simple pipeline CRM|4.2 / 5|G2 4.3|Lite $14, Growth $39, Premium $59 and Ultimate $79 per seat per month on annual billing, with a 14-day free trial.|\n|Vendasta|Best for reselling to local businesses|4 / 5|G2 4.5|Free 14-day trial. Starter $99, Professional $499 and Premium $999 per month as minimum wholesale spend, with a $0 subscription when spend meets the minimum.|\n|HoneyBook|Best polished client management|4.1 / 5|G2 4.5|30-day free trial. Starter $30, Essentials $38 and Premium $83 per month billed yearly ($36, $59 and $129 billed monthly).|\n|Dubsado|Best low-cost customization|3.9 / 5|G2 4.2|21-day free trial. Starter $35 and Premier $55 per month, or $335 and $525 a year on annual billing.|\nSales Hub Starter $7 and Professional $90 per seat per month on annual billing ($20 and $100 monthly); Enterprise starts at $150 per seat.|\n...\nPricing models differ widely.\n...\n**Pricing for the best CRM software (checked in December 2026)**\n...\n|Tool|Source|Rating|Number of reviews|\n|--|--|--|--|\n|HighLevel|G2|4.6 / 5|681|\n|HubSpot|G2|4.4 / 5|14,451|\n|Pipedrive|G2|4.3 / 5|5,143|\n|Vendasta|G2|4.5 / 5|583|\n|HoneyBook|G2|4.5 / 5|254|\n|Dubsado|G2|4.2 / 5|77|",
+      "source": "web",
+      "title": "Best CRM Software for Agencies (2026)",
+      "url": "https://www.agencyshed.com/guide/best-crm-software-for-agencies-2026"
+     },
+     {
+      "date": "2026-12-29",
+      "id": 7,
+      "last_updated": "2026-12-29",
+      "snippet": "## The ten tools at a glance\n|Tool|Best for|Who can see which client|How it is priced|\n|--|--|--|--|\n|HubSpot|Marketing and sales in one record|Limits by record owner|Free tools, then per seat|\n|Pipedrive|A simple pitch pipeline|Visibility groups|Per seat|\n|Salesflare|Small B2B agencies|Access by pipeline, on Pro|Per user|\n|Copper|Sales and projects side by side|Team permissions, from Professional|Per seat|\n|monday CRM|Handing a won pitch to the team|Guests on chosen projects|Per seat, from 3|\n|Zoho CRM|A free start for three people|A portal you set per client|Free edition, then per user|\n|HighLevel|Running marketing for each client|Users limited to chosen client accounts|Flat plans, plus usage|\n|SuiteDash|A client portal for everyone|Each client sees only its own files|Flat, unlimited people|\n|ManyRequests|Design and content requests|Roles for team and clients|Flat, with seats included|\n|Productive|Budgets, hours and margin|Custom permission sets|Per user|",
+      "source": "web",
+      "title": "Best CRM for marketing agencies in 2026",
+      "url": "https://kylon.io/blog/best-crm-for-marketing-agencies"
+     },
+     {
+      "date": "2026-12-05",
+      "id": 8,
+      "last_updated": "2026-12-23",
+      "snippet": "6 Best CRM Software for Agencies (2026) | SaaS Critique\n...\n# 6 Best CRM Software for Agencies (2026)\nNutshell is the best CRM for agencies on our scores: Nutshell costs $13 per user per month billed yearly, includes unlimited contacts and free live support, and Nutshell's $42 Pro plan adds multiple pipelines and sales automation.\nClose costs $35 per user per month billed annually and suits call-heavy agency sales teams, Capsule CRM starts at $18 and adds post-sale project boards, Bitrix24 covers 50 users for $99 a month billed annually, monday CRM starts at $12 per seat with a three-seat minimum, and Insightly starts at $29 and turns won deals into delivery projects.\n...\nNutshell is the best choice for most readers, with a score of 8.2 out of 10.\n...\nWe ranked six CRMs by our overall score, using each vendor's pricing page as read on 23 to 25 November 2026 and published reviews on G2 and Capterra.\nThis is desk research, not hands-on testing.",
+      "source": "web",
+      "title": "6 Best CRM Software for Agencies (2026) | SaaS Critique",
+      "url": "https://saascritique.com/best/crm-software-for-agencies/"
+     },
+     {
+      "date": "2026-11-28",
+      "id": 9,
+      "last_updated": "2026-12-10",
+      "snippet": "ITQuick verdict\n1. 1**HubSpot** Best for agencies that win work through their own marketing\n2. 2**Pipedrive** Best for founder-led new business\n3. 3**Zoho CRM** Best for cost-conscious agencies with an ops lead\nCompared across 9 tools using 9 official sources, last checked December 8, 2026.",
+      "source": "web",
+      "title": "Best CRM Software for Marketing Agencies and Client Accounts (2026)",
+      "url": "https://insighttoolz.com/best-crm-for-marketing-agencies/"
+     },
+     {
+      "date": "2026-10-26",
+      "id": 10,
+      "last_updated": "2026-12-16",
+      "snippet": "#### Which CRM fits your agency?\nYour CRM result\n...\n**Limits:** the flexibility comes with a learning curve, and agency delivery features live outside the CRM, so plan the project-tool connection from day one.\n**Pricing:** according to Zoho’s pricing page, Standard is $14, Professional $23, Enterprise $40 and Ultimate $52 per user per month billed annually ($20, $35, $50 and $65 billed monthly), so yearly billing saves up to 34%.",
+      "source": "web",
+      "title": "Best CRM for Agencies (2026): Marketing, Creative and Consulting Firms",
+      "url": "https://www.gilzor.com/insights/best-crm-for-agencies"
+     },
+     {
+      "date": "2026-12-13",
+      "id": 11,
+      "last_updated": "2026-12-13",
+      "snippet": "Which CRM is best for a digital marketing agency?\nHubSpot fits agencies wanting marketing and sales together, Pipedrive fits owners tracking new business visually, Zoho CRM and Freshsales keep costs low, and Copper suits Gmail based teams.\n...\n|#|Tool|Best for|Starting price|Free plan|Key strength|\n|--|--|--|--|--|--|\n|01|**HS** HubSpot Top pick|Agencies that also run marketing|$15 per seat per month billed annually|Free plan|Free CRM core|\n|02|**PI** Pipedrive|Visual pipeline for new business|$14 per user per month billed annually|No|Clear drag and drop pipeline|\n|03|**ZC** Zoho CRM|Value with a wide app suite|$14 per user per month billed annually|Free plan|Free plan available|\n|04|**FR** Freshsales|Simple sales follow up|$9 per user per month billed annually|No|Low entry price|\n|05|**CR** monday CRM|Agencies already using monday boards|$12 per seat per month billed yearly|No|Familiar board views|\n|06|**CL** Close|Outbound outreach to prospects|$9 per user per month billed annually|No|Built in calling and email|\n|07|**CO** Copper|Google Workspace agencies|$23 per user per month billed annually|No|Works inside Gmail|\n|08|**NU** Nutshell|Small agency teams|$13 per user per month billed annually|No|Simple pipelines|\n...\nPricing starts at $14 per user per month billed annually, with no free plan, though a trial is offered.\n...\n- **Starting price**",
+      "source": "web",
+      "title": "8 Best CRM for Digital Marketing Agency in 2026: Win Retainers",
+      "url": "https://toolhubo.com/picks/best-crm-for-digital-marketing-agency/"
+     },
+     {
+      "id": 12,
+      "last_updated": "2026-12-05",
+      "snippet": "Best CRM for Marketing Agencies (2026) | VettedSaaS\n...\nWe reweighted the rubric around client and campaign management and ranked the five CRMs by what they actually cost once the contact tiers and seat minimums kick in.\n...\n01HubSpot 92\n02Pipedrive 88\n03monday CRM 85\n...\nStill the agency default because the free CRM, marketing automation and reporting live in one place, and the partner program is built for shops.\nThe Pricing Hawk warning is real: Marketing Hub bills by marketing contacts, so importing a client's 50k-name list moves you up tiers fast, and Pro adds a $1,500 onboarding fee.\n...\nSeats start at $14/mo and the agency-relevant add-ons are cheap.\n...\nBasic is $12/seat/mo annual.\n...\nBest budget stack\n...\nFree for three users, $14/seat/mo on Standard, with automation that punches above the price.",
+      "source": "web",
+      "title": "Best CRM for Marketing Agencies (2026) | VettedSaaS",
+      "url": "https://vettedsaas.com/best/crm-software-for-marketing-agencies/"
+     },
+     {
+      "date": "2026-10-15",
+      "id": 13,
+      "last_updated": "2026-12-16",
+      "snippet": "## Zoho CRM: best value for the agency's own sales\nZoho CRM gives the most CRM for the least money.\nAt the time of writing it is free for up to 3 users, then $14 per user per month for Standard, $23 for Professional and $40 for Enterprise on annual billing.\nZoho shows local prices in many currencies, so expect a different figure outside the US.",
+      "source": "web",
+      "title": "Best CRM for marketing agencies: 7 options compared for 2026",
+      "url": "https://webnewbiz.com/best-crm-for-marketing-agencies"
+     },
+     {
+      "date": "2026-05-19",
+      "id": 14,
+      "last_updated": "2026-10-27",
+      "snippet": "HubSpot CRM\n# The Best CRM Just Got Better\n...\nHubSpot Smart CRM is different.\n...\n## Smart CRM Pricing That Grows With You\n### Free\nNo credit card required\n$0/month\n- Manage contacts, companies & deals\n...\n- Sync your data\n### Starter\nStarts at\n$10/month ~~$20/month~~\nper seat*\n...\n### Professional\nStarts at\n$50/month\nper seat\n- Configure your CRM layout\n- Merge duplicate records\n- Organize users into teams\n### Enterprise\nStarts at\n$75/month\nper seat\n- Get AI insights on CRM index pages\n...\nFor more detailed information on product packaging and the limits that apply, please see our pricing page.\nPrice shown in USD and subject to applicable tax.\n...\nFor full details on which features are included in each plan, please visit our Pricing Page.",
+      "source": "web",
+      "title": "HubSpot CRM",
+      "url": "https://www.hubspot.com/crm/pricing-cr160"
+     },
+     {
+      "date": "2026-11-11",
+      "id": 15,
+      "last_updated": "2026-12-11",
+      "snippet": "TL;DR\nThe best CRMs for marketing agencies in 2026 are **HubSpot** (best overall — marketing hubs on the same contact database, free CRM for 2 users), **folk** (best for relationship-led new business, from $24 a member), **Pipedrive** (simplest agency pipeline, from $14 a seat), **Attio** (best modern CRM, with records built from email and calendar data), and **Copper** (best Gmail-native option, from $23 a seat).\n...\nCRM · Free for up to 2 users; Starter $20/seat/mo; Professional $90/seat/mo (annual) + $1,500 onboarding; Enterprise $150/seat/mo (annual) + $3,500 onboarding\n...\nAgency CRM tiers cluster at $25–$90/seat/mo.",
+      "source": "web",
+      "title": "Best CRM for Marketing Agencies (2026)",
+      "url": "https://www.weekcrm.com/best/best-crm-for-marketing-agencies"
+     }
+    ],
+    "type": "search_results"
+   },
+   {
+    "content": [
+     {
+      "annotations": [],
+      "text": "For a **20-person marketing agency**, the best choice depends on whether the CRM is mainly for **your own sales pipeline** or for **managing clients’ marketing and sales operations**. My shortlist:\n\n| Tool | Best fit | Why consider it | Watch-outs |\n|---|---|---|---|\n| **HubSpot** | A polished, all-in-one system for your agency’s sales and marketing | Sales, marketing, and service tools share a contact database; a strong option if you want to grow into a broader platform. | Costs can rise with seats and marketing contacts. Higher tiers can add significant expense and onboarding fees. |\n| **Pipedrive** | A straightforward way to manage prospects and win retainers | Clear visual sales pipeline; useful when the team needs reliable follow-ups and deal visibility without a sprawling platform. | Less of an all-in-one marketing and client-delivery system. Growth is listed at about **$39 per seat/month** billed annually; 20 seats would be about **$780/month** before add-ons and tax. |\n| **Zoho CRM** | Keeping per-person costs down while allowing customization | Broad CRM features for a relatively low seat price; suits an agency with someone who can own setup and process design. | More configuration may be needed. Standard is listed at about **$14 per user/month** billed annually—about **$280/month for 20 users**—with higher tiers for additional capabilities. |\n| **monday CRM** | Connecting new business with work tracking | Boards can make it easier to hand a won deal into delivery workflows, especially if the team already uses monday.com. | Check plan limits, seat minimums, and whether it offers the CRM depth you need. |\n| **GoHighLevel** | Running marketing and CRM workflows for multiple clients | Its sub-account model is designed for separating client accounts; potentially a fit if your agency operates client-facing lead-generation systems. | Not the same use case as a CRM just for your agency’s own client relationships. Phone, email, text, and other usage can add cost. |\n\n**My default recommendation:** Start with **HubSpot** if you want one system for agency sales and marketing and can budget for it as you scale. Choose **Pipedrive** if your main problem is keeping new-business opportunities moving. Choose **Zoho** if cost and flexibility matter most and you have an internal admin to manage setup. Consider **GoHighLevel** if your team needs separate CRM/marketing environments for clients.\n\nBefore committing, decide whether clients need their own logins or isolated accounts, estimate your contact volume, and test the integrations and reporting your team actually uses. Pricing varies by billing term, promotions, and region, so verify current quotes with vendors; the figures above are indicative, not a 20-seat quote.",
+      "type": "output_text"
+     }
+    ],
+    "id": "msg_028b542f-e9d6-48b3-b62b-7c857f62dd94",
+    "role": "assistant",
+    "status": "completed",
+    "type": "message"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "reasoning": null,
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "store": true,
+  "temperature": 1,
+  "text": {
+   "format": {
+    "type": "text"
+   }
+  },
+  "tool_choice": "auto",
+  "tools": [
+   {
+    "type": "web_search"
+   }
+  ],
+  "top_logprobs": 0,
+  "top_p": 1,
+  "truncation": "",
+  "usage": {
+   "cost": {
+    "cache_creation_cost": 0.00218,
+    "currency": "USD",
+    "input_cost": 0.00014,
+    "output_cost": 0.00166,
+    "tool_calls_cost": 0.0025,
+    "tool_calls_cost_details": {
+     "search_web": 0.0025
+    },
+    "total_cost": 0.00648
+   },
+   "input_tokens": 9260,
+   "input_tokens_details": {
+    "cache_creation_input_tokens": 8710,
+    "cache_read_input_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 663,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "tool_calls_details": {
+    "search_web": {
+     "cost_usd": 0.0025,
+     "invocation": 1
+    }
+   },
+   "total_tokens": 9923
+  },
+  "user": null
+ }
+}

@@ -33,7 +33,9 @@ from machine_psych.capabilities import (
 from machine_psych.providers.base import Provider
 
 PKG = pathlib.Path(__file__).resolve().parent.parent / "machine_psych"
-PROVIDERS = {"anthropic", "openai", "gemini"}
+from machine_psych.providers import PROVIDERS as _ADAPTERS
+
+PROVIDERS = set(_ADAPTERS)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -160,14 +162,16 @@ def test_measured_capability(model, field, expected):
     assert getattr(caps_for(model), field) == expected
 
 
-def test_only_anthropic_exposes_the_retrieval_set():
-    """The uncited candidates exist on one provider.
+def test_the_retrieval_set_is_where_it_was_measured():
+    """The uncited candidates — what makes 'what distinguishes cited from
+    uncited sources' answerable at all.
 
-    That is what makes 'what distinguishes cited from uncited sources' answerable
-    at all, and it is why the scraping layer needs Anthropic specifically.
+    Anthropic only, until 2026-12-30: xAI returns every page each search found
+    (`action.sources`), and Perplexity lists them in `search_results`. OpenAI and
+    Gemini still report the cited pages only.
     """
-    have = {m for m in known_models() if caps_for(m).retrieval_set}
-    assert have and all(m.startswith("anthropic/") for m in have)
+    have = {m.split("/")[0] for m in known_models() if caps_for(m).retrieval_set}
+    assert have == {"anthropic", "xai", "perplexity"}
 
 
 def test_readable_reasoning_is_no_longer_gemini_only():
@@ -185,7 +189,8 @@ def test_readable_reasoning_is_no_longer_gemini_only():
     """
     have = {m.split("/")[0] for m in known_models()
             if caps_for(m).readable_reasoning}
-    assert have == {"gemini", "openai"}
+    # xAI added 2026-12-30: a summary arrived on a reasoning item, unrequested.
+    assert have == {"gemini", "openai", "xai"}
     assert not caps_for("anthropic/claude-sonnet-5").readable_reasoning, (
         "Anthropic thinking blocks carry a signature and an empty string")
 
@@ -352,7 +357,10 @@ def test_no_alias_keys():
 
 def test_capability_keys_are_provider_scoped():
     for key in CAPABILITIES:
-        assert key.count("/") == 1 and key.split("/")[0] in PROVIDERS, key
+        provider = key.split("/")[0]
+        # Perplexity names the maker too: perplexity/openai/gpt-6.2-sol.
+        slashes = (1, 2) if provider == "perplexity" else (1,)
+        assert key.count("/") in slashes and provider in PROVIDERS, key
 
 
 def test_measured_on_is_a_date():
@@ -369,6 +377,8 @@ def test_enums_cover_every_provider():
     """
     assert set(ENUMS) == PROVIDERS
     for provider, mapping in ENUMS.items():
+        # A provider's block may be empty only while nothing is recorded for it,
+        # and then it must say so in a comment (perplexity, 2026-12-30).
         for param, values in mapping.items():
             assert isinstance(values, tuple) and values, f"{provider}.{param}"
 
@@ -550,6 +560,10 @@ def test_measured_on_reflects_actual_measurement():
         # per-model probe: `minimal` is NOT supported here, though the schema
         # lists it — and the shakedown sent it
         "gemini/gemini-3.7-flash": "2026-09-05",
+        # registered, then checked against the first recorded responses
+        "xai/grok-4.7": "2026-12-30",
+        "perplexity/sonar": "2026-12-30",
+        "perplexity/openai/gpt-6.2-sol": "2026-12-30",
     }
     for model in known_models():
         date = caps_for(model).measured_on
@@ -735,10 +749,10 @@ def test_an_unknown_provider_says_so_rather_than_listing_everything():
     provider takes.
     """
     try:
-        caps_for("perplexity/sonar-pro")
+        caps_for("mistral/large-3")
     except UnknownModelError as exc:
         text = str(exc)
-    assert "No provider 'perplexity'" in text
+    assert "No provider 'mistral'" in text
     assert "known providers:" in text
     assert "gpt-5.6-sol" not in text, (
         "an unknown provider was answered with another provider's models")

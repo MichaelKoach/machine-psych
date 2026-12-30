@@ -5,12 +5,10 @@ request and response shapes: `input`, `instructions`, `reasoning.effort`,
 `output` items of type `message`, `reasoning` and `web_search_call`, and
 `url_citation` annotations with character offsets. What differs is kept here.
 
-**Written from the documentation, not yet from a recorded response.** Every
-difference below comes from docs.x.ai as of December 2026. The first
-registration (`mp.ensure_registered("xai/grok-4.7")`) is the first real call,
-and its notes say what the probes found; the recorded fixtures that test this
-parser come after that. Until then, a parse that comes back empty is more
-likely this module's mistake than the model's behaviour.
+Written from docs.x.ai (December 2026) and corrected against the first recorded
+responses (2026-12-30, `tests/fixtures/xai`), which differed from the docs in
+three ways: reasoning came with a readable summary, annotations had no positions,
+and the answer had no inline citations.
 
 The differences:
 
@@ -21,13 +19,14 @@ match the other providers' single web tool. X activity arrives as
 `custom_tool_call` items, and its counts in `usage.server_side_tool_usage_details`
 are kept in `extra`.
 
-**No reasoning-off arm, and no readable reasoning.** grok-4.7 takes `low`,
-`medium`, `high` (its default) and `xhigh`; only grok-4.3 accepts `none`. Its
-reasoning comes back encrypted only.
+**No reasoning-off arm.** grok-4.7 takes `low`, `medium`, `high` (its default)
+and `xhigh`; `none` is rejected (measured). Its reasoning is encrypted, but a
+reasoning item can also carry a short readable summary (measured).
 
-**Inline citations are in the answer text** by default, as `[[1]](url)` markdown
-links, with `url_citation` annotations whose `title` is the number. That is the
-app's format, so it is left on.
+**Citations.** The docs promise inline `[[1]](url)` links with positioned
+`url_citation` annotations. The first grounded answer had neither: 32
+annotations, all at position 0, listing the pages consulted. Those are kept as
+sources, not counted as citations.
 
 **Errors may be a string.** `{"error": "message"}` as well as OpenAI's
 `{"error": {"type": ..., "message": ...}}`.
@@ -144,18 +143,30 @@ class XAI(OpenAI):
         output = body.get("output") or []
         usage = body.get("usage") or {}
 
+        # MEASURED 2026-12-30: every `url_citation` annotation came at
+        # start=end=0, with no marker in the text, and the 32 URLs were the
+        # pages the searches returned. So an annotation with no span is a
+        # source CONSULTED, not a citation of a claim; only one with a span is
+        # a citation. Counting the others inflated n_citations to 32 on an
+        # answer that cites nothing inline.
+        citations = [c for c in parsed.citations
+                     if isinstance(c.get("start"), int) and isinstance(c.get("end"), int)
+                     and c["end"] > c["start"]]
+        unpositioned = len(parsed.citations) - len(citations)
+
         sources, n_retrieved = list(parsed.sources), parsed.n_sources_retrieved
         retrieved = self._retrieved(output)
-        # Only once the table says this model reports a retrieval set. Until a
-        # recorded response shows `action.sources` arriving as documented, the
-        # count stays in `extra`, and the side table makes no claim.
         caps = self.caps(body.get("model") or "grok-4.7")
-        if retrieved and caps.retrieval_set:
+        if caps.retrieval_set and any(i.get("type") == "web_search_call"
+                                      for i in output):
+            cited = {c["url"] for c in citations}
             seen = {r["url"] for r in retrieved}
-            sources = [{**row, "retrieved": row["url"] in seen} for row in sources]
-            cited = {row["url"] for row in sources}
-            sources += [row for row in retrieved if row["url"] not in cited]
+            sources = ([{**row, "cited": row["url"] in cited} for row in retrieved]
+                       + [row for row in sources
+                          if row["url"] in cited and row["url"] not in seen])
             n_retrieved = len(retrieved)
+        elif not citations:
+            sources = []
 
         # X searches are `custom_tool_call` items, one per function the model
         # chose (keyword search, user search, thread fetch...).
@@ -167,15 +178,16 @@ class XAI(OpenAI):
                     else parsed.grounded or bool(x_calls))
 
         return dataclasses.replace(
-            parsed, sources=sources, n_sources_retrieved=n_retrieved,
+            parsed, citations=citations, sources=sources,
+            n_sources_retrieved=n_retrieved,
             queries=queries, grounded=grounded,
             extra={**parsed.extra,
                    "n_x_search_calls": len(x_calls),
+                   "n_unpositioned_annotations": unpositioned,
                    "server_side_tool_usage": (
                        usage.get("server_side_tool_usage_details")
                        or body.get("server_side_tool_usage")),
-                   "citations_all": body.get("citations"),
-                   "n_action_sources": len(retrieved)})
+                   "citations_all": body.get("citations")})
 
     @staticmethod
     def _retrieved(output: list) -> list[dict]:

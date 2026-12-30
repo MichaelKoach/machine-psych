@@ -653,6 +653,105 @@ CAPABILITIES: dict[str, ModelCaps] = {
         **_GEMINI_COMMON,
         notes="The only Pro. There is no Pro at the current tier — the lineup "
               "splits by release cadence rather than capability."),
+
+    # ── xAI ──────────────────────────────────────────────────────────────────
+    # Registered 2026-12-30, then corrected from the first recorded responses
+    # (tests/fixtures/xai). Fields marked `documented` come from docs.x.ai and
+    # were not observed.
+    "xai/grok-4.7": ModelCaps(
+        reasoning_off=False,
+        reasoning_levels=("low", "medium", "high", "xhigh"),
+        # Observed: a reasoning item carried a one-line summary with no request
+        # for one. The docs say reasoning is encrypted only.
+        readable_reasoning=True,
+        verbosity=False, combined_token_budget=False,
+        search=True, search_conditional=True, domain_filter="param",
+        max_tool_calls=False, page_age=False,
+        # Observed: `action.sources` on every web_search_call, 33 pages for
+        # three searches.
+        retrieval_set=True,
+        # Documented as character offsets. NOT observed: every annotation came
+        # at start=end=0, with no inline markers in the text.
+        citation_offsets="char",
+        answer_extraction="structural", cross_turn="question_dependent",
+        sampling_meaningful=False, sampling_silently_ignored=False,
+        in_tok_processed_field="input_tokens", thinking_in_output_tokens=True,
+        tokens_per_query=8000,
+        measured_on="2026-12-30",
+        evidence={
+            "reasoning_off": "single", "search": "single", "page_age": "single",
+            "readable_reasoning": "single", "retrieval_set": "single",
+            "tokens_per_query": "single",
+            **dict.fromkeys(
+                ("reasoning_levels", "verbosity", "combined_token_budget",
+                 "search_conditional", "domain_filter", "max_tool_calls",
+                 "citation_offsets", "answer_extraction", "cross_turn",
+                 "sampling_meaningful", "sampling_silently_ignored",
+                 "in_tok_processed_field", "thinking_in_output_tokens"),
+                "inherited:xai-documented")},
+        notes="The Grok app's Expert mode. `reasoning_effort: none` is rejected. "
+              "temperature is accepted; whether it does anything is unmeasured, "
+              "so the harness refuses it. tokens_per_query from one battery: "
+              "24,672 input tokens over three searches."),
+
+    # ── Perplexity ───────────────────────────────────────────────────────────
+    # Registered 2026-12-30 and checked against the first recorded responses
+    # (tests/fixtures/perplexity).
+    "perplexity/sonar": ModelCaps(
+        # Observed: `reasoning.effort: none` accepted. No reasoning levels are
+        # documented, so none are offered.
+        reasoning_off=True, reasoning_levels=(),
+        readable_reasoning=False, verbosity=False, combined_token_budget=False,
+        search=True, search_conditional=True, domain_filter="param",
+        max_tool_calls=False, page_age=False,
+        # Observed: every search_results result, 15 for one search.
+        retrieval_set=True,
+        citation_offsets="char", answer_extraction="structural",
+        cross_turn="question_dependent",
+        sampling_meaningful=False, sampling_silently_ignored=False,
+        in_tok_processed_field="input_tokens", thinking_in_output_tokens=True,
+        tokens_per_query=9300,
+        measured_on="2026-12-30",
+        evidence={
+            "reasoning_off": "single", "search": "single", "page_age": "single",
+            "retrieval_set": "single", "tokens_per_query": "single",
+            **dict.fromkeys(
+                ("reasoning_levels", "readable_reasoning", "verbosity",
+                 "combined_token_budget", "search_conditional", "domain_filter",
+                 "max_tool_calls", "citation_offsets", "answer_extraction",
+                 "cross_turn", "sampling_meaningful", "sampling_silently_ignored",
+                 "in_tok_processed_field", "thinking_in_output_tokens"),
+                "inherited:perplexity-documented")},
+        notes="Perplexity's own model, closest to the free app. With web_search "
+              "and no instructions it cited NOTHING — no markers, no links — "
+              "where the app cites every claim. temperature accepted, effect "
+              "unmeasured, so refused."),
+    "perplexity/openai/gpt-6.2-sol": ModelCaps(
+        reasoning_off=True, reasoning_levels=(),
+        readable_reasoning=False, verbosity=False, combined_token_budget=False,
+        search=True, search_conditional=True, domain_filter="param",
+        max_tool_calls=False, page_age=False, retrieval_set=True,
+        citation_offsets="char", answer_extraction="structural",
+        cross_turn="question_dependent",
+        sampling_meaningful=False, sampling_silently_ignored=False,
+        in_tok_processed_field="input_tokens", thinking_in_output_tokens=True,
+        tokens_per_query=9300,
+        measured_on="2026-12-30",
+        evidence={
+            "reasoning_off": "single", "search": "single", "page_age": "single",
+            "retrieval_set": "single",
+            **dict.fromkeys(
+                ("reasoning_levels", "readable_reasoning", "verbosity",
+                 "combined_token_budget", "search_conditional", "domain_filter",
+                 "max_tool_calls", "citation_offsets", "answer_extraction",
+                 "cross_turn", "sampling_meaningful", "sampling_silently_ignored",
+                 "in_tok_processed_field", "thinking_in_output_tokens",
+                 "tokens_per_query"),
+                "inherited:perplexity/sonar")},
+        notes="GPT 6.2 Sol on Perplexity's search, for holding the model fixed "
+              "while the search system varies. Cites with markdown links to "
+              "result URLs. Reasoning levels are not offered: the registration "
+              "probe has no way to list them for Perplexity yet."),
 }
 
 
@@ -746,6 +845,17 @@ ENUMS: dict[str, dict[str, tuple[str, ...]]] = {
         # `output_config.effort` remains the one in use: it needs no companion
         # field and its enum matches OpenAI's minus `none`.
         "thinking.type": ("adaptive", "disabled", "enabled"),
+    },
+    "xai": {
+        # DOCUMENTED (docs.x.ai, December 2026), not yet recovered by a bogus
+        # value. grok-4.7 rejected `none` on 2026-12-30: "This model does not
+        # support `reasoning_effort` value `none`", which names no valid set.
+        "reasoning.effort": ("low", "medium", "high", "xhigh"),
+    },
+    "perplexity": {
+        # Nothing recorded yet. The Agent API passes reasoning settings to the
+        # model it routes to, so its accepted values differ by model; a bogus
+        # value on perplexity/sonar has not been sent.
     },
 }
 
