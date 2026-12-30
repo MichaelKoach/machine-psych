@@ -511,6 +511,22 @@ around a capability.
   `thinking_tok` can be large while `thought_text` is null, because the provider
   bills the reasoning without exposing it. Check `readable_reasoning` in
   `caps_for`.
+- **Perplexity: use the app preset, not bare Sonar.** Measured 2026-12-30
+  against the free app on 8 recommendation questions: bare `perplexity/sonar`
+  shared ~8% of the app's searched sources and cited nothing; Perplexity's
+  published `fast` preset shared ~71% and cited at the app's rate. The arm:
+
+  ```python
+  from machine_psych.providers.perplexity import APP_PRESET
+  "perplexity/openai/gpt-6-luna": {"search": True, "max_tokens": 8192,
+                                   "perplexity": {"app": APP_PRESET}}
+  ```
+
+  `APP_PRESET` pins the preset's version. It matches the app's **search**, not
+  its writing: app answers ran ~2.3x longer, with headers. Which model the app
+  answers with is untested. Re-check against the app before a new study.
+- **Grok: `xai/grok-4.7` is the app's Expert mode,** a paid tier; the free
+  Fast mode's model is not on the API. Not yet compared with the app.
 - **Repetition counts come from measured variance, not taste.** Six of six
   distinct answers has been measured on a one-sentence prompt. Any difference
   between arms must clear that floor. **8 reps is a reasonable default; 2 is not
