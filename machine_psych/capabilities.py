@@ -753,7 +753,7 @@ CAPABILITIES: dict[str, ModelCaps] = {
               "result URLs. Reasoning levels are not offered: the registration "
               "probe has no way to list them for Perplexity yet."),
     # The model behind Perplexity's published `fast` preset, which the free app
-    # matched best (claude/perplexity-app-parity.md, 2026-12-30). Run it through
+    # matched best (the Perplexity app-parity test, 2026-12-30). Run it through
     # the preset — see providers.perplexity.APP_PRESET — not bare.
     "perplexity/openai/gpt-6-luna": ModelCaps(
         reasoning_off=True, reasoning_levels=(),

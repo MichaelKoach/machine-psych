@@ -8,7 +8,7 @@ same model, two search stacks.
 
 **To stand in for the free app, use `APP_PRESET`** on
 `perplexity/openai/gpt-6-luna`. Measured 2026-12-30 against the app
-(claude/perplexity-app-parity.md): Perplexity's published `fast` preset shared
+(the project's Perplexity app-parity note): Perplexity's published `fast` preset shared
 ~71% of the app's searched sources; bare Sonar shared ~8% and cited nothing.
 The preset is pinned to a version so a Perplexity update cannot change the arm
 partway through a study. Re-check it against the app before a new study.

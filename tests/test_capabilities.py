@@ -564,6 +564,8 @@ def test_measured_on_reflects_actual_measurement():
         "xai/grok-4.7": "2026-12-30",
         "perplexity/sonar": "2026-12-30",
         "perplexity/openai/gpt-6.2-sol": "2026-12-30",
+        # auto-registered, then measured over the app-parity battery
+        "perplexity/openai/gpt-6-luna": "2026-12-30",
     }
     for model in known_models():
         date = caps_for(model).measured_on
