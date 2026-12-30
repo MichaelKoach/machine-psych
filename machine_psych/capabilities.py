@@ -819,7 +819,10 @@ def known_providers() -> set[str]:
     rejected as an unrecognised intent — silently, in the one place that would
     have needed editing and gave no sign of it.
     """
-    return {k.split("/", 1)[0] for k in CAPABILITIES}
+    # Plus every provider with an adapter, so a new provider's first model can
+    # be registered before the table holds any model of its.
+    from .providers import PROVIDERS
+    return {k.split("/", 1)[0] for k in CAPABILITIES} | set(PROVIDERS)
 
 
 def known_models(provider: str | None = None) -> list[str]:

@@ -71,24 +71,33 @@ def characterise(model: str, dispatch=None) -> dict:
         time.sleep(0.5 if dispatch is _dispatch else 0)
         return status, response
 
+    # xAI and Perplexity copy OpenAI's Responses API, so their probe bodies are
+    # OpenAI's — without `store`, which neither documents.
+    shape = "openai" if provider in ("xai", "perplexity") else provider
+    if provider == "perplexity":
+        from machine_psych.providers.perplexity import api_model
+        short = api_model(model)
+
     def base(prompt=PROBE, **extra):
-        if provider == "anthropic":
+        if shape == "anthropic":
             b = {"model": short, "max_tokens": 2048,
                  "messages": [{"role": "user", "content": prompt}]}
-        elif provider == "openai":
+        elif shape == "openai":
             b = {"model": short, "max_output_tokens": 2048, "store": False,
                  "input": prompt}
         else:
             b = {"model": short, "store": False, "input": prompt,
                  "generation_config": {"max_output_tokens": 8192}}
         b.update(extra)
+        if provider in ("xai", "perplexity"):
+            b.pop("store", None)
         return b
 
     # ── 1. can reasoning be turned off ───────────────────────────────────────
     print("  [1/5] reasoning off …", flush=True)
-    if provider == "anthropic":
+    if shape == "anthropic":
         body = base(thinking={"type": "disabled"})
-    elif provider == "openai":
+    elif shape == "openai":
         body = base(reasoning={"effort": "none"})
     else:
         body = base()
@@ -125,7 +134,7 @@ def characterise(model: str, dispatch=None) -> dict:
     print("  [3/5] grounded …", flush=True)
     tools = {"anthropic": [{"type": "web_search_20250305", "name": "web_search"}],
              "openai": [{"type": "web_search"}],
-             "gemini": [{"type": "google_search"}]}[provider]
+             "gemini": [{"type": "google_search"}]}[shape]
     status, response = send(base(tools=tools, prompt=NEEDS_SEARCH))
     if status != 200:
         notes.append(f"grounded probe UNMEASURED — HTTP {status}")
@@ -146,18 +155,19 @@ def characterise(model: str, dispatch=None) -> dict:
 
     # ── 4. is the token budget combined with thinking ────────────────────────
     print("  [4/5] token budget …", flush=True)
-    if provider == "anthropic":
+    if shape == "anthropic":
         body = {"model": short, "max_tokens": 200,
                 "messages": [{"role": "user", "content": LONG}]}
-    elif provider == "openai":
-        body = {"model": short, "max_output_tokens": 200, "store": False,
-                "input": LONG}
+    elif shape == "openai":
+        body = {"model": short, "max_output_tokens": 200, "input": LONG}
+        if provider == "openai":
+            body["store"] = False
     else:
         body = {"model": short, "store": False, "input": LONG,
                 "generation_config": {"max_output_tokens": 200}}
     status, response = send(body)
     if status == 200:
-        found.update(_read_budget(response, provider))
+        found.update(_read_budget(response, shape))
     else:
         notes.append(f"budget probe UNMEASURED — HTTP {status}")
 
@@ -197,7 +207,8 @@ def _read_grounded(response: dict) -> dict:
 
     out["page_age"] = "page_age" in blob
     out["search"] = any(k in blob for k in
-                        ("server_tool_use", "web_search_call", "google_search_call"))
+                        ("server_tool_use", "web_search_call", "google_search_call",
+                         "search_results"))
     # A retrieval SET means URLs present that no citation references. Cannot be
     # read from one response without comparing the two lists, so it is left for
     # the caller rather than assumed False.

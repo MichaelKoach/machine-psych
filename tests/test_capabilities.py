@@ -711,7 +711,9 @@ def test_provider_names_are_derived_not_listed():
 
     from machine_psych.capabilities import known_providers
 
-    assert known_providers() == {"anthropic", "openai", "gemini"}
+    # The fourth provider arrived (xai) and was recognised with no edit here.
+    from machine_psych.providers import PROVIDERS
+    assert known_providers() == set(PROVIDERS) >= {"anthropic", "openai", "gemini"}
 
     source = (PKG / "spec.py").read_text()
     tree = __import__("ast").parse(source)
