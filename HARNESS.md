@@ -525,8 +525,14 @@ around a capability.
   `APP_PRESET` pins the preset's version. It matches the app's **search**, not
   its writing: app answers ran ~2.3x longer, with headers. Which model the app
   answers with is untested. Re-check against the app before a new study.
-- **Grok: `xai/grok-4.7` is the app's Expert mode,** a paid tier; the free
-  Fast mode's model is not on the API. Not yet compared with the app.
+- **Grok: use `xai/grok-4.7` at `reasoning: "low"` with `search: True`.**
+  Compared 2026-12-30 with the free app (Fast mode, whose model is not on the
+  API) on the same 8 questions: the API found ~half of the app's source domains,
+  about 70% of its own repetition-to-repetition overlap, so Grok's search is
+  noisy on both sides. Low reasoning read about as many sites as the app (~35
+  against ~29; high read ~55) at half the cost; high found slightly more of the
+  app's domains (58% against 51%). Neither the app nor any API arm searched X
+  on these questions. Answer length and headers matched the app.
 - **Repetition counts come from measured variance, not taste.** Six of six
   distinct answers has been measured on a one-sentence prompt. Any difference
   between arms must clear that floor. **8 reps is a reasonable default; 2 is not
