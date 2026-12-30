@@ -15,7 +15,7 @@ import pytest
 import machine_psych as mp
 from machine_psych import capabilities, paths
 from machine_psych.providers import get_provider
-from machine_psych.providers.perplexity import api_model
+from machine_psych.providers.perplexity import APP_PRESET, api_model
 
 SONAR = "perplexity/sonar"
 GPT = "perplexity/openai/gpt-6.2-sol"
@@ -134,6 +134,28 @@ def test_a_registered_sonar_runs_end_to_end_and_files_have_no_folders(base):
     assert corpus.status.tolist() == ["ok"]
     assert corpus.attrs["reparsed"] == {}
     assert json.loads((run_dir / names[0]).read_text())["n_citations"] == 2
+
+
+def test_the_app_arm_runs_unregistered_and_sends_the_pinned_preset(base):
+    """The free app's stand-in is in the table, so it needs no registration,
+    and the preset reaches the request as written."""
+    import machine_psych.runner as R
+    luna = "perplexity/openai/gpt-6-luna"
+    spec = {"investigation_id": "app", "studies": [{
+        "study_id": "s", "probes": [{"probe_id": "q", "prompt_paths": [["best crm?"]]}],
+        "providers": {luna: {"search": True, "max_tokens": 8192,
+                             "perplexity": {"app": APP_PRESET}}}}]}
+    run = _quiet(R.load_investigation, spec, register=False)
+    sent = []
+
+    def dispatch(cfg):
+        sent.append(cfg)
+        return _response("openai/gpt-6-luna")
+
+    _quiet(R.run_investigation, run, dispatch=dispatch, verbose=False, export=False)
+    body = json.dumps(sent[0], default=str)
+    assert '"effort": "fast@2026-11-11.0"' in body
+    assert '"openai/gpt-6-luna"' in body and "web_search" in body
 
 
 # ── recorded responses (2026-12-30) ──────────────────────────────────────────

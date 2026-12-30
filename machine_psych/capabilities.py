@@ -752,6 +752,38 @@ CAPABILITIES: dict[str, ModelCaps] = {
               "while the search system varies. Cites with markdown links to "
               "result URLs. Reasoning levels are not offered: the registration "
               "probe has no way to list them for Perplexity yet."),
+    # The model behind Perplexity's published `fast` preset, which the free app
+    # matched best (claude/perplexity-app-parity.md, 2026-12-30). Run it through
+    # the preset — see providers.perplexity.APP_PRESET — not bare.
+    "perplexity/openai/gpt-6-luna": ModelCaps(
+        reasoning_off=True, reasoning_levels=(),
+        readable_reasoning=False, verbosity=False, combined_token_budget=False,
+        search=True, search_conditional=True, domain_filter="param",
+        max_tool_calls=False, page_age=False,
+        # Observed over 24 fast-preset records: ~10 search_results each.
+        retrieval_set=True,
+        citation_offsets="char", answer_extraction="structural",
+        cross_turn="question_dependent",
+        sampling_meaningful=False, sampling_silently_ignored=False,
+        in_tok_processed_field="input_tokens", thinking_in_output_tokens=True,
+        tokens_per_query=8200,
+        measured_on="2026-12-30",
+        evidence={
+            "reasoning_off": "single", "search": "single", "page_age": "single",
+            "retrieval_set": "single", "tokens_per_query": "single",
+            **dict.fromkeys(
+                ("reasoning_levels", "readable_reasoning", "verbosity",
+                 "combined_token_budget", "search_conditional", "domain_filter",
+                 "max_tool_calls", "citation_offsets", "answer_extraction",
+                 "cross_turn", "sampling_meaningful", "sampling_silently_ignored",
+                 "in_tok_processed_field", "thinking_in_output_tokens"),
+                "inherited:perplexity/sonar")},
+        notes="The free app's stand-in. Through the fast preset it shared ~71% of "
+              "the app's searched sources (vs ~10% bare or on the low preset) and "
+              "cited at the app's rate, ~11 per answer. Its search was the same "
+              "whichever model was attached, so model parity with the app is "
+              "untested. App answers ran ~2.3x longer, with headers; the preset's "
+              "did not. tokens_per_query from 24 fast-preset records."),
 }
 
 

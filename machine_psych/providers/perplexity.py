@@ -1,10 +1,17 @@
 """Perplexity (the Agent API).
 
 Perplexity is a search system that runs several models, so a model here is
-named twice over: `perplexity/sonar` is Perplexity's own model, the one the
-free app answers with; `perplexity/openai/gpt-6.2-sol` is OpenAI's model
-answering from Perplexity's search. The second is what separates the search
-system from the model: the same model, two search stacks.
+named twice over: `perplexity/sonar` is Perplexity's own model;
+`perplexity/openai/gpt-6.2-sol` is OpenAI's model answering from Perplexity's
+search. The second is what separates the search system from the model: the
+same model, two search stacks.
+
+**To stand in for the free app, use `APP_PRESET`** on
+`perplexity/openai/gpt-6-luna`. Measured 2026-12-30 against the app
+(claude/perplexity-app-parity.md): Perplexity's published `fast` preset shared
+~71% of the app's searched sources; bare Sonar shared ~8% and cited nothing.
+The preset is pinned to a version so a Perplexity update cannot change the arm
+partway through a study. Re-check it against the app before a new study.
 
 The Agent API (`POST /v1/agent`) follows OpenAI's Responses format, so this is
 built on the OpenAI adapter. What differs:
@@ -37,11 +44,19 @@ import re
 from ..capabilities import CAPABILITIES, ModelCaps, UnknownModelError, model_of
 from .openai import OpenAI
 
-__all__ = ["Perplexity"]
+__all__ = ["APP_PRESET", "Perplexity"]
 
 API_URL = "https://api.perplexity.ai/v1/agent"
 
 SEARCH_TOOL = {"type": "web_search"}
+
+# The free app's stand-in, as raw request fields for a spec's `perplexity` key:
+#   "perplexity/openai/gpt-6-luna": {"search": True, "max_tokens": 8192,
+#                                    "perplexity": {"app": APP_PRESET}}
+# `effort` sent with `model` keeps the preset's search settings and
+# instructions; the version pin keeps them fixed. Every parity-test response
+# reported this version back.
+APP_PRESET = {"effort": "fast@2026-11-11.0"}
 
 # `[3]` from the fast preset, `[web:3]` from others; both name a result id.
 MARKER = re.compile(r"\[(?:web:)?(\d+)\]")
