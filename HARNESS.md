@@ -1,9 +1,9 @@
 # machine-psych — harness briefing
 
 **What it is.** An instrument for running designed experiments on language models.
-You specify prompts and conditions; it dispatches across Anthropic, OpenAI and
-Gemini with repetitions and returns one corpus where results are comparable
-across providers.
+You specify prompts and conditions; it dispatches across Anthropic, OpenAI,
+Gemini, xAI and Perplexity with repetitions and returns one corpus where results
+are comparable across providers.
 
 **The model is the research subject. The harness has no opinion about what you
 study with it.** What you vary and what you measure is the study design. The
@@ -65,12 +65,13 @@ something false.
 | state | means | how you get there |
 |---|---|---|
 | **provider-available** | the API lists it | `tier1.run()` shows it |
-| **harness-qualified** | a complete `CAPABILITIES` entry exists | A4 below |
+| **harness-qualified** | an entry exists, in `CAPABILITIES` or the registry | A4 below |
 | **study-ready** | qualified, AND the capabilities THIS study uses have been seen to work | A4 |
 
-**Available is not qualified.** `load_investigation` refuses any model without a
-capability entry, however many providers list it — correctly, because an
-unmeasured model produces arms whose conditions are guesses.
+**Available is not qualified.** `load_investigation` will not run a model without
+a capability entry, however many providers list it, because an unmeasured model
+produces arms whose conditions are guesses. It offers to register the model
+instead (A4), and refuses if you say no.
 
 **Study-ready is scoped to the study, not to the model.** It does not require all
 22 fields re-measured. Verify what the study depends on — the exact model id,
