@@ -312,6 +312,16 @@ class ModelCaps:
     notes: str = ""
     """Anything a study designer should know that has no field of its own."""
 
+    def __post_init__(self):
+        # A model that cannot turn reasoning off has no off LEVEL either. Levels
+        # are often inherited from a sibling that can (Fable 5 from the shared
+        # Anthropic block; GPT 6.2 Sol from GPT 5.6 Sol at registration), and an
+        # inherited `none` let `reasoning: "none"` through to be rejected by the
+        # API on every call. The measured reasoning_off wins.
+        if not self.reasoning_off and {"off", "none"} & set(self.reasoning_levels):
+            object.__setattr__(self, "reasoning_levels", tuple(
+                lv for lv in self.reasoning_levels if lv not in ("off", "none")))
+
     def supports(self, intent: str, value: Any = None) -> bool:
         """Can this model honour an intent AT THIS VALUE.
 
@@ -334,7 +344,7 @@ class ModelCaps:
             # be refused by the API one call and thirty seconds later. The
             # levels are PER-MODEL and the schema does not know it.
             usable = set(self.reasoning_levels)
-            if "off" in usable or self.reasoning_off:
+            if self.reasoning_off:
                 usable.add("off")
                 usable.add("none")
             return value in usable
