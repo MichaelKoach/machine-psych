@@ -167,3 +167,10 @@ def test_the_registry_is_never_written_into_the_code_checkout(monkeypatch):
         assert checkout not in reg.registry_file().resolve().parents
     finally:
         paths.set_base(before)
+
+
+def test_a_hosts_own_new_model_borrows_from_the_hosts_own_model():
+    from machine_psych.registry import _closest
+    assert _closest("perplexity/hydra-1-flash") == "perplexity/sonar"
+    assert _closest("perplexity/openai/gpt-6.3-astra").startswith("perplexity/openai/")
+    assert _closest("openai/gpt-6.3-astra").startswith("openai/")
