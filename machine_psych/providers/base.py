@@ -227,9 +227,9 @@ class Provider(ABC):
     def dispatch(self, body: dict, timeout: int = 1800) -> dict:
         """POST the body, return the response unchanged.
 
-        Concrete, not abstract. All three providers are the same `requests.post`;
-        the differences are URL construction and auth headers, and two small
-        hooks beat three copies of identical try/except — copies are what drifted
+        Concrete, not abstract. Every provider is the same `requests.post`; the
+        differences are URL construction and auth headers, and two small
+        hooks beat a copy per provider of identical try/except — copies are what drifted
         last time, in seven of ten shared functions.
 
         NO RETRY HERE. Retry lives in the runner so that `latency` measures a
@@ -396,9 +396,9 @@ class Provider(ABC):
         becomes: Anthropic is one message, Gemini is every step verbatim
         including thought signatures.
 
-        NOTE: the spec gives two signatures — §2 has `passback(history, body)`
-        returning the whole history, §6b calls `provider.passback(body)` and
-        appends. This is the second, because a function that takes a list and
+        NOTE: the original design gave two signatures — `passback(history, body)`
+        returning the whole history, or `provider.passback(body)` with the
+        caller appending. This is the second, because a function that takes a list and
         returns a modified copy invites the caller to forget the assignment,
         and because 'what does this response contribute' is the smaller and more
         testable question. §2 should be corrected to match.

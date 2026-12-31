@@ -1,4 +1,4 @@
-"""Rate-limit headers, normalised across three providers.
+"""Rate-limit headers, normalised across providers.
 
 Every provider reports remaining capacity on every response, and this project
 threw all of it away. That left one question — *how hard can a battery run* —
@@ -7,8 +7,9 @@ account.
 
 **Three schemas, one shape.** Anthropic sends `anthropic-ratelimit-*` and splits
 input from output tokens. OpenAI sends `x-ratelimit-*` and counts input and
-output TOGETHER. Gemini sends neither, and reports quota only through its own
-console.
+output TOGETHER. xAI sends OpenAI's names and one combined pool (measured
+2026-12-30). Perplexity sent only a reset time, as a Unix timestamp. Gemini
+sends nothing, and reports quota only through its own console.
 
 ### What the headers can and cannot tell you
 
@@ -24,8 +25,8 @@ theory:
   raise. Gemini currently sends none at all.
 - **Anthropic rounds remaining token counts to the nearest thousand**, so treating
   the number as exact overstates headroom on small requests.
-- **Reset fields are formatted differently** — seconds, durations like `6m0s`, and
-  RFC-3339 timestamps all appear. Parsed to seconds-from-now, or left None.
+- **Reset fields are formatted differently** — seconds, durations like `6m0s`,
+  RFC-3339 timestamps and Unix timestamps all appear. Parsed to seconds-from-now, or left None.
 """
 
 from __future__ import annotations
@@ -89,16 +90,22 @@ def _int(headers: dict, *names) -> int | None:
 
 
 def _seconds(headers: dict, *names) -> float | None:
-    """Reset fields in any of the three formats providers actually send."""
+    """Reset fields in any of the formats providers actually send."""
     for n in names:
         v = headers.get(n) or headers.get(n.lower())
         if v is None:
             continue
         s = str(v).strip()
         try:
-            return float(s)                       # plain seconds
+            n = float(s)
         except ValueError:
             pass
+        else:
+            # A plain number is seconds from now, unless it is a Unix timestamp
+            # (Perplexity, measured 2026-12-30). No reset window is 30 years long.
+            if n > 1e9:
+                return max(0.0, n - datetime.now(timezone.utc).timestamp())
+            return n
         # Go-style durations: `6m0s`, `1m30s`, `500ms`
         m = re.fullmatch(r"(?:(\d+)h)?(?:(\d+)m(?!s))?(?:([\d.]+)s)?(?:(\d+)ms)?", s)
         if m and any(m.groups()):

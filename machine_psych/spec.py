@@ -355,8 +355,8 @@ def resolve(model: str, passed: dict, on_unmet: str = "error"
             ) -> tuple[dict, dict, list[tuple[str, Any]]]:
     """Intent dict -> (resolved, config_passed, unmet).
 
-    ORDER IS THE SPECIFICATION. Each step is numbered to match §5, and each
-    number is a place where getting the sequence wrong produces a silent defect
+    ORDER IS THE SPECIFICATION. Each step is numbered, and each number is a
+    place where getting the sequence wrong produces a silent defect
     rather than an error.
 
     **The escape hatch replaces, it does not deep-merge.** A provider block

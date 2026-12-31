@@ -868,7 +868,7 @@ ENUMS: dict[str, dict[str, tuple[str, ...]]] = {
         # sonnet-5, opus-5 and opus-4-8, all returning
         # "thinking.enabled.budget_tokens: Field required".
         #
-        # So the OLD control still exists. Appendix F recorded `thinking.type.
+        # So the OLD control still exists. The 2026-08-27 refresh recorded `thinking.type.
         # enabled` as rejected on 2026-08-27, and that finding drove the whole
         # migration to `output_config.effort` — but the rejection was for sending
         # `enabled` WITHOUT its required companion field, not for the tag being

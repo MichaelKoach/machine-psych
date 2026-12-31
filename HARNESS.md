@@ -470,21 +470,24 @@ into it.
 
 ## 2. Models, and what they actually take
 
-| model | reasoning levels |
-|---|---|
-| `anthropic/claude-sonnet-5` | off, low, medium, high, xhigh, max |
-| `openai/gpt-5.6-sol` | none, low, medium, high, xhigh, max |
-| `openai/gpt-5.5` | none, low, medium, high, xhigh — **no `max`** |
-| `gemini/gemini-3.7-flash` | low, medium, high — **no `minimal`** |
+| provider | models in the table | reasoning levels |
+|---|---|---|
+| Anthropic | `claude-opus-5-5` | low, medium, high, xhigh, max — **no off** |
+| | `claude-sonnet-5`, `claude-opus-5`, `claude-fable-5` | off, low, medium, high, xhigh, max |
+| OpenAI | `gpt-5.6-sol`, `gpt-5.6-luna`, `gpt-5.6-terra` | none, low, medium, high, xhigh, max |
+| | `gpt-5.5` | none, low, medium, high, xhigh — **no `max`** |
+| Gemini | `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.1-pro-preview` | minimal, low, medium, high |
+| | `gemini-3.7-flash` | low, medium, high — **no `minimal`** |
+| xAI | `grok-4.7` | low, medium, high, xhigh — **no off** |
+| Perplexity | `sonar`, `openai/gpt-6-luna`, `openai/gpt-6.2-sol` | none offered |
 
-Also available: `claude-opus-5`, `claude-fable-5`, `gpt-5.6-luna`, `gpt-5.6-terra`,
-`gemini-3.6-flash`, `gemini-3.1-pro-preview`.
+A model not in the table registers on first use (A4) and is saved for later.
 
 **Levels are per-model, not per-provider, and the table above is a summary.**
 `mp.caps_for(model)` carries the measured values with a `measured_on` date and an
 `evidence` marker saying whether each field was swept across cases or seen once.
-Three models were re-measured on 2026-09-05; the other seven inherit older family
-dates and are **recorded rather than verified**. Check before designing an arm
+Each model's date is when it was last checked; models carrying an older family
+date are **recorded rather than verified**. Check before designing an arm
 around a capability.
 
 **Traps that will otherwise produce a broken study:**

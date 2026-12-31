@@ -1,6 +1,6 @@
 """Provider registry.
 
-An explicit dict rather than auto-registration. There are three providers, all
+An explicit dict rather than auto-registration. There are five providers, all
 imported here by name, so a hook that registered them on class creation bought
 nothing a literal cannot do — and a literal is greppable, which the hook was not.
 """

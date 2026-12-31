@@ -34,7 +34,10 @@ diff is the point, and overwriting destroys the thing you are comparing against.
 python drift/collect_fixtures.py --out /tmp/fresh
 ```
 
-~40 calls, a few dollars. Needs `set_api_key` for all three providers.
+~40 calls, a few dollars. Needs `set_api_key` for Anthropic, OpenAI and Gemini,
+the providers it collects. xAI and Perplexity fixtures were recorded from their
+first real calls (`tests/fixtures/xai`, `tests/fixtures/perplexity`) and are
+refreshed by hand the same way.
 
 **2. Diff the shapes.** This is what `drift/printer.py` is for.
 

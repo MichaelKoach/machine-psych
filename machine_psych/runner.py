@@ -839,8 +839,8 @@ def run_investigation(run: pd.DataFrame, persist: bool = True,
                       dispatch=None) -> tuple[pd.DataFrame, list]:
     """Execute a loaded investigation. Returns (results, raw).
 
-    `dispatch` overrides the provider's own, for tests. Everything else follows
-    §6b; the numbered comments mark orderings, not preferences.
+    `dispatch` overrides the provider's own, for tests. The numbered comments
+    mark orderings, not preferences; `tests/test_runner.py` asserts each one.
 
     **`concurrency` is per provider, not global**, and a dict sets it per
     provider by name: `{"anthropic": 8, "gemini": 2}`. Anything unnamed falls

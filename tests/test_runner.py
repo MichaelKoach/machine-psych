@@ -1,4 +1,4 @@
-"""Runner tests: the sixteen orderings from §6b, as assertions.
+"""Runner tests: the sixteen orderings the runner guarantees, as assertions.
 
 Each test names what breaks if the sequence is wrong, because with the runner the
 ORDER is the specification and every one of these corresponds to a bug this
