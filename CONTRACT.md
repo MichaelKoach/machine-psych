@@ -2,7 +2,7 @@
 
 **This is the document to review. Not the code.**
 
-The package is ~4,700 lines. This is the ~40 promises it makes. If these are the
+The package is ~8,600 lines, comments included. This is the ~40 promises it makes. If these are the
 right promises and the verification below holds, the implementation is a detail —
 the same trade you already make with any third-party library. You do not read
 `pandas`; you trust its contract.
@@ -17,8 +17,8 @@ code. Here it partly is not, and where it is not is marked.
 | layer | independent of the author? | what it caught |
 |---|---|---|
 | **ruff** (lint, CI) | **yes** — external tool | 114 findings first run, incl. a dead local a hand-written sweep missed |
-| **coverage** (CI) | **yes** — measurement, not judgement | 91%; `paths.py` at 60% is the honest weak spot |
-| **the 400 tests** | **no** — same author as the code | real bugs, but they share the author's blind spots |
+| **coverage** (CI) | **yes** — measurement, not judgement | 92%; `paths.py` at 74% is the honest weak spot |
+| **the 587 tests** | **no** — same author as the code | real bugs, but they share the author's blind spots |
 | **the seven audit passes** | **no** | mostly the author's own earlier work |
 
 **The tests are a self-portrait wherever they assert what the code does rather
@@ -34,19 +34,21 @@ Not everything deserves equal attention. Ordered by what breaks if it is wrong.
 ### Tier 1 — a wrong answer that looks right
 
 **`caps_for(model)` → `ModelCaps`**
-Promises: every capability is MEASURED, never guessed. Raises on an unknown model
-rather than defaulting.
+Promises: every capability is MEASURED or labelled as borrowed, never guessed. An
+unknown model is registered (asked first) or refused, never defaulted; a
+registered model's unmeasured fields say `inherited:<model>`.
 *If wrong:* a study arm's condition is a fiction, and the corpus looks fine.
 *Verified by:* `_validate_capabilities()` at import; `measured_on` per model;
 tier 2 probes the live API against this table.
-**Known gap:** three models carry `2026-09-05`; seven inherit older family dates
-and are recorded rather than re-verified.
+**Known gap:** most entries rest on one registration's measurements, with the
+rest borrowed from a sibling; table entries from 2026-08 and 2026-09 carry family
+dates and are recorded rather than re-verified.
 
 **`Provider.parse(body)` → `ParsedResponse`**
 Promises: identical fields from every provider. `None` means the provider CANNOT;
 `0` means it did not.
 *If wrong:* every downstream number is wrong, silently.
-*Verified by:* 46 recorded API responses, several collected specifically so a
+*Verified by:* 52 recorded API responses across five providers, several collected specifically so a
 WRONG parser fails — the Gemini fixture contains en-dashes because byte and
 character offsets agree on ASCII.
 
@@ -110,11 +112,12 @@ Stated plainly, because an unverified thing presented as verified is the failure
 this document exists to prevent.
 
 - **The `unavailable` status branch** is tested synthetically on every provider.
-  No genuine transient failure was ever captured in ~400 live calls.
-- **Seven of ten models** have inherited capability dates, not fresh measurements.
+  No genuine transient failure has been captured in any live call so far.
+- **Borrowed fields.** Every registered model measures reasoning, sampling and
+  search; everything else is borrowed from a sibling until something measures it.
 - **`compare_capabilities()`** is a stub. Largely superseded by tier 2.
-- **No research has been done with any of this.** Every finding to date is about
-  the APIs, not about models as subjects.
+- **No finding is claimed here.** The harness has been used for studies; this
+  document promises only how it collects and parses, not what any study found.
 
 ---
 
@@ -122,7 +125,7 @@ this document exists to prevent.
 
 ```bash
 ruff check machine_psych drift tests          # external judgement
-pytest tests/ -q --cov=machine_psych          # 400 tests, 91%
+pytest tests/ -q --cov=machine_psych          # 587 tests, 92%
 python drift/tier1.py                         # free: has anything changed?
 python drift/tier2.py                         # ~40 calls: does the table still hold?
 ```
