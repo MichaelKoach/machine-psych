@@ -123,6 +123,11 @@ def _closest(model: str) -> str | None:
 
     `gpt-6.2-sol` shares more with `gpt-6-astra` than with `gpt-5.6-sol`; a tie
     goes to the most recently measured, which is the likelier successor.
+
+    On a provider that hosts other makers' models (Perplexity), a sibling from
+    the same maker comes first: `perplexity/hydra-1-flash` shares no letters
+    with anything, and should borrow from `perplexity/sonar`, Perplexity's own,
+    not from `perplexity/openai/gpt-6.2-sol`.
     """
     provider, short = model.split("/", 1)
     siblings = [m for m in known_models(provider) if m in CAPABILITIES]
@@ -138,7 +143,12 @@ def _closest(model: str) -> str | None:
             n += 1
         return n
 
-    return max(siblings, key=lambda m: (shared(m), CAPABILITIES[m].measured_on))
+    def maker(name: str) -> str | None:
+        """`openai` for `openai/gpt-6-luna`; None for a provider's own model."""
+        return name.split("/", 1)[0] if "/" in name else None
+
+    return max(siblings, key=lambda m: (maker(m.split("/", 1)[1]) == maker(short),
+                                        shared(m), CAPABILITIES[m].measured_on))
 
 
 def _characterise():
