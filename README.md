@@ -1,6 +1,6 @@
 # machine-psych
 
-An experiment harness for studying how language models judge and recommend. You design a battery of prompts and decide which details to vary. The harness runs it against models from Anthropic, OpenAI and Google, many times over, and saves every raw response with everything the provider reported about how it was produced.
+An experiment harness for studying how language models judge and recommend. You design a battery of prompts and decide which details to vary. The harness runs it against models from Anthropic, OpenAI, Google, xAI and Perplexity, many times over, and saves every raw response with everything the provider reported about how it was produced.
 
 The model is the research subject. The harness is the lab.
 
@@ -100,7 +100,7 @@ corpus (DataFrame)          one row per record, plus side tables: queries, sourc
 
 Nothing is normalized on the way in. Every record is written the moment its call returns, so a run that stops halfway keeps every response it received.
 
-## Intents: one setting, three APIs
+## Intents: one setting, every API
 
 A spec says what you want in provider-neutral terms: `reasoning`, `search`, `max_tokens`, `verbosity`, `system`, `max_tool_calls`. The harness translates each intent into whatever the model's API needs. Here is `{"reasoning": "low", "search": True, "max_tokens": 16384}` sent to three models (prompt omitted):
 
@@ -216,7 +216,7 @@ Clone rather than install from GitHub: `drift/` is not installed by pip, because
 import machine_psych as mp
 from machine_psych import paths
 
-for provider in ("anthropic", "openai", "gemini"):
+for provider in ("anthropic", "openai", "gemini", "xai", "perplexity"):
     paths.set_api_key(provider, "...")       # or set ANTHROPIC_API_KEY etc.
 mp.set_base("research")                      # where specs and records are saved
 

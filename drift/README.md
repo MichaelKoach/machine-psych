@@ -31,6 +31,11 @@ python drift/characterise.py openai/gpt-5.7    # ~6 calls, adds a model
 python drift/collect_fixtures.py --out /tmp/fresh   # a refresh; see REFRESH.md
 ```
 
+**Coverage.** Tier 1 and `collect_fixtures.py` cover Anthropic, OpenAI and
+Gemini only. Tier 2 and `characterise.py` handle all five providers, but tier 2's
+default models are the original three; name others to probe them
+(`python drift/tier2.py xai/grok-4.7`).
+
 Both tiers exit `0` clean, `1` differences found, `2` **incomplete**. The third
 matters: a run that could not reach a provider has found no differences for it,
 and that must not read as a pass.

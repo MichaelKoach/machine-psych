@@ -80,6 +80,15 @@ def test_reset_fields_parse_in_every_format_providers_send():
 # Capture — the columns reach the corpus
 # ═══════════════════════════════════════════════════════════════════════════════
 
+def test_a_unix_timestamp_reset_is_converted_to_seconds_from_now():
+    """Perplexity sent `x-ratelimit-reset: 1798663063`, which was read as 57
+    years until reset."""
+    import time
+    r = parse_headers("perplexity", {"x-ratelimit-reset": str(int(time.time()) + 30)})
+    assert 25 <= r.reset_in <= 31
+    assert parse_headers("perplexity", {"x-ratelimit-reset": "100"}).reset_in == 100
+
+
 def test_every_record_carries_the_columns_even_with_no_headers():
     """All-None rather than absent. `None` means "the provider did not say",
     which is not zero remaining — and a column that appears only sometimes cannot

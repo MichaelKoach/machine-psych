@@ -67,7 +67,7 @@ def check_record(parsed, status: str, intent: dict, caps) -> list[Issue]:
 
     # ── the model that answered is not the one requested ─────────────────────
     #
-    # All three providers currently echo the requested name exactly, so a
+    # Every provider currently echoes the requested name, so a
     # divergence is signal rather than noise. This is the one deterministic
     # indicator that a model changed underneath a stable name — an alias
     # resolving to a different build changes the SUBJECT of every record while

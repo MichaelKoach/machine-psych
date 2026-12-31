@@ -40,6 +40,8 @@ from machine_psych import paths
 paths.set_api_key("anthropic", "sk-ant-...")
 paths.set_api_key("openai",    "sk-...")
 paths.set_api_key("gemini",    "...")
+paths.set_api_key("xai",       "...")
+paths.set_api_key("perplexity", "...")
 
 mp.set_base("/path/that/persists")
 ```
