@@ -925,3 +925,18 @@ def test_a_model_never_measured_itself_reports_every_field_as_inherited():
     assert caps_for("openai/gpt-5.6-luna").evidence["search_conditional"].startswith(
         "inherited:openai-family")
     assert caps_for("openai/gpt-5.6-sol").evidence["search_conditional"] == "swept"
+
+
+def test_a_model_that_cannot_turn_reasoning_off_has_no_off_level():
+    """Registered 2026-12-31: GPT 6.2 Sol rejects `none` but inherited it as a
+    level from GPT 5.6 Sol, so `reasoning: "none"` passed the spec check."""
+    import dataclasses
+
+    from machine_psych.capabilities import CAPABILITIES, caps_for
+    sol = dataclasses.replace(caps_for("openai/gpt-5.6-sol"), reasoning_off=False)
+    assert "none" not in sol.reasoning_levels
+    assert not sol.supports("reasoning", "none")
+    assert sol.supports("reasoning", "low")
+    for model, caps in CAPABILITIES.items():
+        if not caps.reasoning_off:
+            assert not {"off", "none"} & set(caps.reasoning_levels), model
