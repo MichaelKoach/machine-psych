@@ -105,18 +105,18 @@ Nothing is normalized on the way in. Every record is written the moment its call
 A spec says what you want in provider-neutral terms: `reasoning`, `search`, `max_tokens`, `verbosity`, `system`, `max_tool_calls`. The harness translates each intent into whatever the model's API needs. Here is `{"reasoning": "low", "search": True, "max_tokens": 16384}` sent to three models (prompt omitted):
 
 ```json
-anthropic/claude-opus-5-5
-{"model": "claude-opus-5-5", "max_tokens": 16384,
+anthropic/claude-opus-5-6
+{"model": "claude-opus-5-6", "max_tokens": 16384,
  "thinking": {"type": "adaptive"}, "output_config": {"effort": "low"},
  "tools": [{"type": "web_search_20250305", "name": "web_search"}]}
 
-openai/gpt-5.6-sol
-{"model": "gpt-5.6-sol", "max_output_tokens": 16384, "store": false,
+openai/gpt-6.2-sol
+{"model": "gpt-6.2-sol", "max_output_tokens": 16384, "store": false,
  "reasoning": {"effort": "low", "summary": "detailed"},
  "tools": [{"type": "web_search"}]}
 
-gemini/gemini-3.8-flash
-{"model": "gemini-3.8-flash", "store": false,
+gemini/gemini-helium
+{"model": "gemini-helium", "store": false,
  "generation_config": {"max_output_tokens": 16384, "thinking_level": "low",
                        "thinking_summaries": "auto"},
  "tools": [{"type": "google_search"}]}
@@ -127,7 +127,7 @@ The translation runs off a capability table that records, per model, what was me
 Because the table is measured, the harness can refuse a study that wouldn't mean what it says:
 
 ```
-UnmetIntentError: anthropic/claude-opus-5-5 cannot honour:
+UnmetIntentError: anthropic/claude-opus-5-6 cannot honour:
   reasoning='off': thinking cannot be disabled on this model, so there is no
   reasoning-off arm to run. Levels that do work: low, medium, high, xhigh, max
 ```
@@ -197,10 +197,10 @@ Models and parameters change without notice. Three scripts check what changed:
 python drift/tier1.py --approve    # record today's model roster as the baseline, once
 python drift/tier1.py              # which models are new, gone, or broken (free)
 python drift/tier2.py              # do the parameters still mean what the table says
-python drift/characterise.py anthropic/claude-opus-5-5   # measure a new model
+python drift/characterise.py anthropic/claude-opus-5-6   # measure one model's settings
 ```
 
-`characterise` measures what can be measured in a few calls and prints a partial capability entry, labeled as partial, for the rest to be filled in by hand.
+A model the table doesn't know is registered the first time a spec names it: the harness asks, runs `characterise` (about a dozen calls), and saves the entry for every later session. Each field it couldn't measure is copied from the closest registered model and labeled as borrowed, so `mp.provisional(model)` lists it.
 
 ## Quick start
 
@@ -230,12 +230,13 @@ spec = {
                                       "Which CRM should we shortlist, and why?"]]}
                    for size, who in sizes.items()],
         "providers": {
-            "anthropic/claude-opus-5-5": {"search": [False, True], "max_tokens": 8192,  "repetitions": 5},
-            "openai/gpt-5.6-sol":        {"search": [False, True], "max_tokens": 16384, "repetitions": 5},
-            "gemini/gemini-3.8-flash":   {"search": [False, True], "max_tokens": 65536, "repetitions": 5},
+            "anthropic/claude-opus-5-6": {"search": [False, True], "max_tokens": 8192,  "repetitions": 5},
+            "openai/gpt-6.2-sol":        {"search": [False, True], "max_tokens": 16384, "repetitions": 5},
+            "gemini/gemini-helium":      {"search": [False, True], "max_tokens": 65536, "repetitions": 5},
         }}]}
 
 run = mp.load_investigation(spec)            # validates, resolves, estimates cost; sends nothing
+                                             # (asks once to register any model it doesn't know)
 results, _ = mp.run_investigation(run, concurrency="auto")
 corpus = mp.load_corpus("crm_shortlist")     # 90 records
 

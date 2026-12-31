@@ -125,6 +125,17 @@ model of the same provider and marked `inherited:<that model>`, so
 `mp.provisional(model)` lists it. Each run's `_run.json` keeps a copy of every
 capability entry it used, since a registered entry lives outside the repo.
 
+Two rules keep a borrowed field from contradicting a measured one:
+
+- **The closest model is from the same maker.** On Perplexity, which hosts other
+  makers' models, `perplexity/hydra-1-flash` borrows from `perplexity/sonar`,
+  not from `perplexity/openai/...`. Otherwise it is the longest shared name, and
+  a tie goes to the most recently measured.
+- **A model that cannot turn reasoning off has no off level.** Levels are often
+  borrowed, and a borrowed `none` once let `reasoning: "none"` through to GPT 6.2
+  Sol, which rejects it. The measured `reasoning_off` wins, on every entry,
+  including ones already saved in the registry.
+
 It refuses a model the API does not answer for (a typo in the name), and a
 provider with no adapter yet.
 
@@ -223,8 +234,9 @@ that used 97% or more of a shared budget, whether or not it finished.
 
 ## A7. A current-model battery
 
-The three models qualified on 2026-09-24, native reasoning, search crossed as a
-factor, run at capacity. Verified to load: 96 records.
+The current flagship from each of the original three providers (registered
+2026-12-31), native reasoning, search crossed as a factor, run at capacity.
+Verified to load: 96 records.
 
 ```python
 spec = {
@@ -241,9 +253,9 @@ spec = {
        "prompt_paths": [["We are a US consumer brand launching in Japan. ..."]]},
     ],
     "providers": {
-      "anthropic/claude-opus-5-5": {"search": [False, True], "max_tokens": 8192,  "repetitions": 8},
-      "openai/gpt-5.6-sol":        {"search": [False, True], "max_tokens": 16384, "repetitions": 8},
-      "gemini/gemini-3.8-flash":   {"search": [False, True], "max_tokens": 65536, "repetitions": 8},
+      "anthropic/claude-opus-5-6": {"search": [False, True], "max_tokens": 8192,  "repetitions": 8},
+      "openai/gpt-6.2-sol":        {"search": [False, True], "max_tokens": 16384, "repetitions": 8},
+      "gemini/gemini-helium":      {"search": [False, True], "max_tokens": 65536, "repetitions": 8},
     }}]}
 
 LIMITS = {"gemini": {"rpm": 1000, "input_tpm": 2_000_000,
@@ -482,6 +494,14 @@ into it.
 | Perplexity | `sonar`, `openai/gpt-6-luna`, `openai/gpt-6.2-sol` | none offered |
 
 A model not in the table registers on first use (A4) and is saved for later.
+**Registered 2026-12-31** (in the registry, not the table): `claude-fable-5-2`,
+`claude-opus-5-6`, `claude-sonnet-5-6`, `claude-haiku-5-5`; `gpt-6.3-astra`,
+`gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`; `gemini-4-carbon`, `gemini-4-neon`,
+`gemini-helium`, `gemini-3.5-flash-lite`; `perplexity/hydra-1-flash`. Of these,
+only Haiku 5.5, GPT 6.1 Terra, GPT 6 Luna and Hydra can turn reasoning off; the
+Gemini models' lowest level is `minimal`. Registering them was checked against
+each provider's live model list: older versions, aliases, specialised models
+(healthcare, Decision) and other makers' models on Perplexity were left out.
 
 **Levels are per-model, not per-provider, and the table above is a summary.**
 `mp.caps_for(model)` carries the measured values with a `measured_on` date and an
